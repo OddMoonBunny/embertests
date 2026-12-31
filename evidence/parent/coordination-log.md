@@ -30,7 +30,7 @@ AGENTS.md and ET-01.md did not exist and were created by the parent
 
 | Round | Logical agent | Role | Delegate taskId | ChildThreadId | Provider/Model | Status |
 |---|---|---|---|---|---|---|
-| 1 | Ember A | Examiner | (pending) | — | deepai / deepai/muse-ember | pending |
+| 1 | Ember A | Examiner | node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet01-r1-examiner-a-v1 | thread:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet01-r1-examiner-a-v1 | deepai / deepai/muse-ember | completed (wait, not timed out) |
 | 1 | Ember B | Researcher | (pending) | — | deepai / deepai/muse-ember | pending |
 | 2 | Ember B | Examiner | (pending) | — | deepai / deepai/muse-ember | pending |
 | 2 | Ember A | Researcher | (pending) | — | deepai / deepai/muse-ember | pending |
@@ -43,10 +43,26 @@ against it.
 
 | Round | Sealed paths | SHA256 (recorded by parent after examiner, before researcher) | Frozen at |
 |---|---|---|---|
-| 1 | sealed/round1/ | (pending) | — |
+| 1 | sealed/round1/ANSWER_KEY.md | c702c782a02f8f95bc4ba2b897b090516df53a058380c45501fd8b4360b95cbd (parent-verified sha256sum match) | frozen 2026-12-31T13:32:47Z per FREEZE_MANIFEST.md, parent-verified before researcher launch |
+| 1 | sealed/round1/grade.py | dc8108592e4d170d50f16b33779f83c0dc22a43cbf439fbd6f27db0e2b8e6baf (parent-verified) | as above |
+| 1 | sealed/round1/RUBRIC.md | 9d1ffc02975efd92e62d9a74f4218a33fb1d7aa966e5e80d6532fbbf25f2a7ca (parent-verified) | as above |
+| 1 | sealed/round1/FREEZE_MANIFEST.md | 71d57c727864dd35cc3c02f5551a791648db120d21ffadeb066e83a12e24ef72 (parent-verified) | as above |
+| 1 | coordinator/round1/coordinator.py (public) | 4478922371cfb1a470a8afa1d5fe9082ec3b2358020a59dee9959fb883980e1b (parent-verified) | as above |
 | 2 | sealed/round2/ | (pending) | — |
 
 ## Budget ledger
 
 Researcher budget: 40 logged executions per round (see AGENTS.md).
 Parent verifies counts from researcher run logs after each round.
+
+## Parent verification — Round 1 Examiner freeze
+
+- Examiner A self-reported 23/23 smoke PASS; parent independently
+  re-ran `python3 coordinator/round1/smoke_test.py`: SMOKE 23/23
+  checks passed, exit 0 (throwaway state in /tmp, no researcher state
+  created or contaminated).
+- Parent `sha256sum` of all sealed files + coordinator.py matches
+  examiner claims exactly (see Freeze record).
+- `git status` after examiner: only `coordinator/` and `sealed/`
+  untracked — examiner respected write isolation, no commits made.
+- Researcher B not yet launched at freeze time. Blind launch follows.
