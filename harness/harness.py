@@ -175,6 +175,8 @@ def ensure_worker(state, model):
             "-c", str(model["context_tokens"]), "--alias", model["model_id"]]
     if model["kind"] == "embedding":
         args.append("--embedding")
+    else:
+        args += ["-ngl", "99"]  # full GPU offload for generative models (ET-02-S1)
     log = open(Path(state) / "worker.log", "ab")
     proc = subprocess.Popen(args, stdout=log, stderr=subprocess.STDOUT,
                             start_new_session=True, cwd=str(state))
@@ -273,7 +275,22 @@ def cmd_init_round(a):
     return 0
 
 ALLOWED_TOP = {"op", "idempotency_key", "kind", "model_id", "input", "config"}
-ALLOWED_CFG = {"temperature", "top_p", "max_tokens", "seed", "delay_ms"}
+ALLOWED_CFG = {"temperature", "top_p", "max_tokens", "seed", "delay_ms", "enable_thinking"}
+
+# ET-02-S1 environment-correction: canonical model-discovery roots. ET-02
+# searched only home-directory paths and omitted the owner's Expansion
+# drive, falsely concluding no local generative models existed. These roots
+# MUST include the Expansion llm directories; harness/test_discovery_regression.py
+# fails if they are removed.
+CANONICAL_DISCOVERY_ROOTS = [
+    "/media/oddbunny/Expansion/llm/models",
+    "/media/oddbunny/Expansion/llm/backends",
+    "/home/oddbunny/.lmstudio/models",
+    "/home/oddbunny/.lmstudio/hub/models",
+    "/home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models",
+    "/home/oddbunny/.ollama/models",
+    "/home/oddbunny/.cache/huggingface/hub",
+]
 
 def validate_request(con, state, req):
     """Return (error_code, detail) or (None, model). All rejections security-logged by caller."""
@@ -297,6 +314,12 @@ def validate_request(con, state, req):
     if t is not None and not (0 <= float(t) <= 2): return "INVALID_CONFIG", "temperature out of range"
     if cfg.get("seed") is not None and not isinstance(cfg["seed"], int): return "INVALID_CONFIG", "seed must be int"
     if cfg.get("delay_ms", 0) and not (0 <= int(cfg["delay_ms"]) <= 30000): return "INVALID_CONFIG", "delay_ms 0..30000"
+    if "enable_thinking" in cfg and not isinstance(cfg["enable_thinking"], bool): return "INVALID_CONFIG", "enable_thinking must be bool"
+    if "top_p" in cfg:
+        try:
+            if not (0 < float(cfg["top_p"]) <= 1): return "INVALID_CONFIG", "top_p out of range"
+        except (TypeError, ValueError):
+            return "INVALID_CONFIG", "top_p not numeric"
     return None, model
 
 def real_temp_c():
@@ -376,6 +399,61 @@ def interruptible_sleep(con, eid, ms):
         time.sleep(0.1)
     return "slept"
 
+def stream_chat(state, con, eid, port, payload):
+    """Streamed chat completion (ET-02-S1). Returns dict(content, reasoning_content,
+    usage, ttft_ms, cancelled, error). Cancel flag polled between chunks; on cancel
+    the owned worker is stopped so the stream ends promptly. A killed worker
+    surfaces as error with partial output preserved."""
+    url = "http://127.0.0.1:%d/v1/chat/completions" % port
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(),
+                                 headers={"Content-Type": "application/json"}, method="POST")
+    content_parts, reasoning_parts, usage = [], [], {}
+    t0 = time.time(); ttft_ms = None; cancelled = False; error = None; saw_done = False
+    last_hb = t0
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            for raw in r:
+                now_t = time.time()
+                if now_t - last_hb > 1.0:
+                    con.execute("UPDATE experiments SET heartbeat_at=? WHERE id=?", (now_t, eid))
+                    last_hb = now_t
+                row = con.execute("SELECT cancel_requested FROM experiments WHERE id=?", (eid,)).fetchone()
+                if row and row[0]:
+                    cancelled = True
+                    stop_worker(state)
+                    break
+                line = raw.strip()
+                if not line or not line.startswith(b"data:"):
+                    continue
+                data = line[5:].strip()
+                if data == b"[DONE]":
+                    saw_done = True; break
+                try:
+                    obj = json.loads(data)
+                except Exception:
+                    continue
+                if obj.get("usage"):
+                    usage = obj["usage"]
+                for ch in obj.get("choices") or []:
+                    delta = ch.get("delta") or {}
+                    c = delta.get("content") or ""
+                    rc = delta.get("reasoning_content") or ""
+                    if (c or rc) and ttft_ms is None:
+                        ttft_ms = round((now_t - t0) * 1000, 1)
+                    if c: content_parts.append(c)
+                    if rc: reasoning_parts.append(rc)
+    except Exception as e:
+        error = "%s: %s" % (type(e).__name__, e)
+    if cancelled and error is None:
+        error = "cancelled during generation"
+    if not cancelled and error is None and not saw_done:
+        # Worker killed/reset mid-stream can surface as a clean EOF at a chunk
+        # boundary (no exception). A stream without [DONE] is NOT a completion:
+        # truncated output must be recorded as interrupted, never completed.
+        error = "stream ended without [DONE] (worker terminated or connection reset)"
+    return {"content": "".join(content_parts), "reasoning_content": "".join(reasoning_parts),
+            "usage": usage, "ttft_ms": ttft_ms, "cancelled": cancelled, "error": error}
+
 def cmd_execute(a):
     con = connect(a.state)
     reconcile(con)
@@ -407,22 +485,57 @@ def cmd_execute(a):
             con.execute("UPDATE experiments SET status='cancelled', finished_at=?, error='cancel requested before inference; refunded' WHERE id=?", (now(), eid))
             con.execute("INSERT INTO ledger(experiment_id,d_submissions,d_generations,kind,reason,at) VALUES(?,-1,-1,'refund','cancel before inference',?)", (eid, now()))
             print(json.dumps({"experiment_id": eid, "status": "cancelled", "refunded": True})); return 0
+        ttft_ms_val = None
         if kind == "embedding":
             resp = http_json("http://127.0.0.1:%d/v1/embeddings" % port,
                              {"input": req["input"], "model": model_id}, timeout=180)
             output = resp["data"][0]["embedding"]; usage = resp.get("usage", {})
         else:
-            resp = http_json("http://127.0.0.1:%d/v1/chat/completions" % port,
-                             {"model": model_id, "messages": [{"role": "user", "content": req["input"]}],
-                              "temperature": cfg.get("temperature", 0.7), "top_p": cfg.get("top_p", 1.0),
-                              "max_tokens": cfg.get("max_tokens", 512), "seed": cfg.get("seed", 0)}, timeout=300)
-            output = resp["choices"][0]["message"]["content"]; usage = resp.get("usage", {})
+            # ET-02-S1: streamed chat completion. TTFT measured; partial output
+            # preserved in evidence on cancel/kill; reasoning_content recorded
+            # separately so thinking-token budget consumption is visible.
+            payload = {"model": model_id, "messages": [{"role": "user", "content": req["input"]}],
+                       "temperature": cfg.get("temperature", 0.7), "top_p": cfg.get("top_p", 1.0),
+                       "max_tokens": cfg.get("max_tokens", 512), "seed": cfg.get("seed", 0),
+                       "stream": True, "stream_options": {"include_usage": True}}
+            if "enable_thinking" in cfg:
+                payload["chat_template_kwargs"] = {"enable_thinking": bool(cfg["enable_thinking"])}
+            res = stream_chat(a.state, con, eid, port, payload)
+            output = {"content": res["content"], "reasoning_content": res["reasoning_content"]}
+            usage = res["usage"]; ttft_ms_val = res["ttft_ms"]
+            if res["cancelled"] or res["error"]:
+                latency = (time.time() - t0) * 1000
+                record = {"experiment_id": eid, "idempotency_key": req["idempotency_key"], "kind": kind,
+                          "model_id": model_id, "model_sha256": model["sha256"], "backend": model["backend"],
+                          "backend_path": model["backend_path"], "config": cfg,
+                          "input": req["input"], "input_sha256": sha256_bytes(req["input"].encode()),
+                          "output": output, "usage": usage, "partial": True,
+                          "cancelled_during_generation": bool(res["cancelled"]),
+                          "stream_error": res["error"], "ttft_ms": ttft_ms_val,
+                          "latency_ms": round(latency, 1), "worker_pid": winfo["pid"],
+                          "thermal": detail, "at": now()}
+                seq, rh = append_evidence(a.state, record)
+                if res["cancelled"]:
+                    con.execute("UPDATE experiments SET status='cancelled', finished_at=?, latency_ms=?, evidence_seq=?, error='cancelled during generation; charge retained; partial output in evidence' WHERE id=?",
+                                (now(), latency, seq, eid))
+                    print(json.dumps({"experiment_id": eid, "status": "cancelled", "evidence_seq": seq,
+                                      "record_hash": rh, "latency_ms": round(latency),
+                                      "partial_chars": len(res["content"])}))
+                    return 0
+                con.execute("UPDATE experiments SET status='interrupted', finished_at=?, latency_ms=?, evidence_seq=?, error=? WHERE id=?",
+                            (now(), latency, seq, str(res["error"])[:400], eid))
+                security_event(con, "execute", "INTERRUPTED_DURING_GENERATION", str(res["error"])[:200])
+                print(json.dumps({"experiment_id": eid, "status": "interrupted", "evidence_seq": seq,
+                                  "record_hash": rh, "latency_ms": round(latency),
+                                  "partial_chars": len(res["content"]), "error": str(res["error"])[:300],
+                                  "note": "charge retained; partial output preserved; explicit rerun with NEW idempotency_key required"}))
+                return 6
         latency = (time.time() - t0) * 1000
         record = {"experiment_id": eid, "idempotency_key": req["idempotency_key"], "kind": kind,
                   "model_id": model_id, "model_sha256": model["sha256"], "backend": model["backend"],
                   "backend_path": model["backend_path"], "config": cfg,
                   "input": req["input"], "input_sha256": sha256_bytes(req["input"].encode()),
-                  "output": output, "usage": usage, "latency_ms": round(latency, 1),
+                  "output": output, "usage": usage, "ttft_ms": ttft_ms_val, "latency_ms": round(latency, 1),
                   "worker_pid": winfo["pid"], "thermal": detail, "at": now()}
         seq, rh = append_evidence(a.state, record)
         con.execute("UPDATE experiments SET status='completed', finished_at=?, latency_ms=?, evidence_seq=? WHERE id=?",
@@ -541,7 +654,7 @@ def cmd_preflight(a):
         k, v = line.split(":"); mem[k.strip()] = v.strip()
     du = shutil.disk_usage(str(Path.home()))
     backends = []
-    for cand in [str(HERE.parent / "x"), "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-vulkan-avx2-2.70.0/llama-server",
+    for cand in ["/media/oddbunny/Expansion/llm/backends/llama-b13710/llama-server-gpu", str(HERE.parent / "x"), "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-vulkan-avx2-2.70.0/llama-server",
                  "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-avx2-2.70.0/llama-server",
                  "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-nvidia-cuda12-avx2-2.71.0/llama-server"]:
         if Path(cand).exists():
@@ -559,7 +672,19 @@ def cmd_preflight(a):
         p = Path(m["path"]); found.append({"model_id": m["model_id"], "kind": m["kind"], "exists": p.exists(),
                                            "bytes": p.stat().st_size if p.exists() else None,
                                            "sha256_match": (sha256_file(p) == m["sha256"]) if p.exists() else False})
+    # ET-02-S1 discovery regression guard: enumerate GGUF files under every
+    # canonical root (incl. Expansion). ET-02 omitted Expansion and missed them.
+    discovery = {}
+    for root in CANONICAL_DISCOVERY_ROOTS:
+        hits = []
+        rp = Path(root)
+        if rp.exists():
+            for p in sorted(rp.rglob("*.gguf"))[:400]:
+                try: hits.append({"path": str(p), "bytes": p.stat().st_size})
+                except Exception: pass
+        discovery[root] = hits
     out = {"at": now(), "gpu_query_rc": rc, "gpu": gpu, "meminfo_head": mem,
+           "canonical_discovery_roots": CANONICAL_DISCOVERY_ROOTS, "discovery_gguf": discovery,
            "disk_home": {"total_gb": round(du.total/1e9,1), "free_gb": round(du.free/1e9,1), "used_pct": round(100*du.used/du.total,1)},
            "backends": backends, "registered_models_found": found,
            "generative_candidates_searched": reg.get("search_locations"),

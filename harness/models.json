@@ -1,7 +1,29 @@
 {
   "schema": 1,
-  "attestation": "Registry built by parent from on-disk scan 2026-12-31. Only models with verified files AND fingerprints are allowlisted. Generative candidates Gemma/Qwen were searched for and NOT found (see preflight); they are deliberately absent: submitting them must be rejected.",
+  "attestation": "ET-02-S1 correction (2026-12-31): ET-02 searched only home-directory locations and falsely concluded no local generative models existed. Owner-directed discovery verified existing models IN PLACE on the Expansion drive at /media/oddbunny/Expansion/llm/models. No downloads, no duplication. Identities verified from GGUF metadata (general.architecture/name/size_label/context_length) and SHA256 fingerprints computed by parent. Only verified models are allowlisted.",
   "models": [
+    {
+      "model_id": "qwen3-4b-instruct-2507-q4km",
+      "kind": "complete",
+      "display_name": "Qwen3-4B-Instruct-2507 Q4_K_M (Unsloth)",
+      "path": "/media/oddbunny/Expansion/llm/models/mq2/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+      "context_tokens": 4096,
+      "backend": "llama-server-gpu-cuda-b13710",
+      "backend_path": "/media/oddbunny/Expansion/llm/backends/llama-b13710/llama-server-gpu",
+      "notes": "Generative chat model. GGUF metadata: architecture qwen3, context_length 262144 (native), block_count 36, embedding 2560, file_type 15 (Q4_K_M), base Qwen/Qwen3-4B-Instruct-2507. Harness-capped context 4096 and server -c 4096. CUDA wrapper sets LD_LIBRARY_PATH to bundled CUDA 12.8 libs; LM Studio's own llama-server fails standalone without them. Preferred smaller generative model; ~5.1GB total VRAM incl backend buffers at -c 4096 -ngl 99 (desktop baseline ~1.9GB)."
+    },
+    {
+      "model_id": "gemma-4-12b-it-qat-q4_0",
+      "kind": "complete",
+      "display_name": "Gemma 4 12B IT QAT Q4_0",
+      "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/gemma-4-12b-it-qat-q4_0.gguf",
+      "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+      "context_tokens": 4096,
+      "backend": "llama-server-gpu-cuda-b13710",
+      "backend_path": "/media/oddbunny/Expansion/llm/backends/llama-b13710/llama-server-gpu",
+      "notes": "Generative chat model. GGUF metadata: architecture gemma4, context_length 262144 (native), block_count 48, embedding 3840, file_type 2 (Q4_0), base google/gemma-4-12B-it, sampling defaults temp 1.0/top_p 0.95/top_k 64. Harness-capped context 4096, server -c 4096 -ngl 99; ~10.1GB total VRAM incl desktop baseline at probe (fits 12282MiB card, monitor headroom). THINKING MODEL: chat responses carry reasoning_content and thinking tokens consume max_tokens budget before visible content (probe: haiku at max_tokens 128 temp 0.7 returned empty content with 128 reasoning tokens; at 512 temp 0, 470 completion tokens of which most reasoning). config.enable_thinking=false (chat_template_kwargs) verified to disable: haiku 20 completion tokens, latency 0.44s. Harness records reasoning_content separately; researchers must treat thinking on/off as an explicit config variable."
+    },
     {
       "model_id": "nomic-embed-text-v1.5-q4km",
       "kind": "embedding",
@@ -15,5 +37,14 @@
     }
   ],
   "searched_generative_candidates": ["gemma", "qwen", "llama", "mistral"],
-  "search_locations": ["~/.lmstudio/models", "~/.lmstudio/hub/models", "~/.ollama/models", "~/.cache/huggingface/hub", "/home/oddbunny/git", "~/Documents", "~/Downloads", "~/.lmstudio/apps/bionic/.internal/bundled-models"]
+  "search_locations": ["/media/oddbunny/Expansion/llm/models", "/media/oddbunny/Expansion/llm/backends", "~/.lmstudio/models", "~/.lmstudio/hub/models", "~/.ollama/models", "~/.cache/huggingface/hub", "/home/oddbunny/git", "~/Documents", "~/Downloads", "~/.lmstudio/apps/bionic/.internal/bundled-models"],
+  "canonical_discovery_roots": [
+    "/media/oddbunny/Expansion/llm/models",
+    "/media/oddbunny/Expansion/llm/backends",
+    "/home/oddbunny/.lmstudio/models",
+    "/home/oddbunny/.lmstudio/hub/models",
+    "/home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models",
+    "/home/oddbunny/.ollama/models",
+    "/home/oddbunny/.cache/huggingface/hub"
+  ]
 }

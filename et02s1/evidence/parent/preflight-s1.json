@@ -1,0 +1,276 @@
+{
+ "at": "2026-12-31T14:45:14Z",
+ "gpu_query_rc": 0,
+ "gpu": "NVIDIA GeForce RTX 4070, 44, 12282 MiB, 1895 MiB, 1 %",
+ "meminfo_head": {
+  "MemTotal": "65758888 kB",
+  "MemFree": "9676712 kB",
+  "MemAvailable": "44252784 kB",
+  "Buffers": "10943508 kB"
+ },
+ "canonical_discovery_roots": [
+  "/media/oddbunny/Expansion/llm/models",
+  "/media/oddbunny/Expansion/llm/backends",
+  "/home/oddbunny/.lmstudio/models",
+  "/home/oddbunny/.lmstudio/hub/models",
+  "/home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models",
+  "/home/oddbunny/.ollama/models",
+  "/home/oddbunny/.cache/huggingface/hub"
+ ],
+ "discovery_gguf": {
+  "/media/oddbunny/Expansion/llm/models": [
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq1/Qwen3-14B-Q4_K_M.gguf",
+    "bytes": 9001752960
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq1/Qwen3-30B-A3B-Q4_K_M.gguf",
+    "bytes": 18632184480
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq2/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "bytes": 2497281120
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq2/granite-3.1-2b-instruct-Q4_K_M.gguf",
+    "bytes": 1545295424
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/Angelic_Eclipse_12B-Q4_K_M.gguf",
+    "bytes": 7477218016
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/Angelic_Eclipse_12B-Q4_K_M.resumed-mismatch-d4f3cd1a.gguf",
+    "bytes": 7477218016
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/Impish_Bloodmoon-Q4_K_M.gguf",
+    "bytes": 7477217952
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/MN-VelvetCafe-RP-12B-V2.Q4_K_M.gguf",
+    "bytes": 7477204928
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/NemoMix-Unleashed-12B.Q4_K_M.gguf",
+    "bytes": 7477203968
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/Rei-V3-KTO-12B.Q4_K_M.gguf",
+    "bytes": 7477209216
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/TheDrummer_Anubis-Mini-8B-v1-Q5_K_M.gguf",
+    "bytes": 5857779456
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/TheDrummer_Anubis-Mini-8B-v1-Q5_K_M.resumed-mismatch-d699427c.gguf",
+    "bytes": 5857779456
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/Wayfarer-2-12B-Q4_K_M.first-mismatch-b3bd8025.gguf",
+    "bytes": 7477218176
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/Wayfarer-2-12B-Q4_K_M.gguf",
+    "bytes": 7477218176
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/Wayfarer-2-12B-Q4_K_M.retry-mismatch-4e5f7fe2.gguf",
+    "bytes": 7477218176
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/firelight-dm-12b-r1-Q6_K.gguf",
+    "bytes": 9786021728
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/gemma-4-12b-it-qat-q4_0.gguf",
+    "bytes": 6975879296
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/gemma-4-12b-it-qat-q4_0.retry-mismatched-ee34f3e7.gguf",
+    "bytes": 6975879296
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mq3c10n1/irix-12b-model_stock.q4_k_m.gguf",
+    "bytes": 7477205312
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/mradermacher/MN-Violet-Lotus-12B.IQ4_XS.gguf",
+    "bytes": 6800058720
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/.provenance-rpmax-v12-upstream.gguf",
+    "bytes": 7477207456
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Aion-RP-3.1-8B-Q4_K.gguf",
+    "bytes": 4920734688
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/DeepSeek-R1-Distill-Qwen-7B-Q6_K.gguf",
+    "bytes": 6254198496
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Hermes-3-Llama-3.1-8B.Q5_K_M.gguf",
+    "bytes": 5732987008
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Humanish-Roleplay-Llama-3.1-8B.Q5_K_M.gguf",
+    "bytes": 5732988384
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Llama-3.1-8B-ArliAI-RPMax-v1.3-Q4_K_M.gguf",
+    "bytes": 4920734880
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Llama-3.1-8B-Stheno-v3.4-Q4_K_M.gguf",
+    "bytes": 4920735232
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
+    "bytes": 5198911904
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Mistral-Nemo-12B-ArliAI-RPMax-v1.2-Q4_K_M.gguf",
+    "bytes": 7477207456
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Mistral-Nemo-12B-ArliAI-RPMax-v1.3-Q4_K_M.gguf",
+    "bytes": 7477203840
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Pantheon-RP-1.6.1-12b-Nemo.i1-Q4_K_M.gguf",
+    "bytes": 7477204992
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Phi-4-mini-instruct-Q4_K_M.gguf",
+    "bytes": 2491874272
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Qwen3-4B-Instruct-2507-Q6_K.gguf",
+    "bytes": 3306261600
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Qwen3-8B-Q5_K_M.gguf",
+    "bytes": 5851113280
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Qwen3.5-9B-Q4_K_M.gguf",
+    "bytes": 5780090688
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Qwen3.5-9B-RP-Uncensored.Q4_K_M.gguf",
+    "bytes": 5841037216
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Rocinante-12B-v1.1-Q4_K_M.gguf",
+    "bytes": 7477203392
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/Rocinante-X-12B-v1b-Q4_K_M.gguf",
+    "bytes": 7477207328
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/c4ai-command-r7b-12-2024-Q4_K_M.gguf",
+    "bytes": 5057009792
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/gemma-3-12b-it-Q4_K_M.gguf",
+    "bytes": 7300778336
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/gemma-3-12b-it-abliterated.q4_k_m.gguf",
+    "bytes": 7300778336
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/gemma-3-12b-it-q4_0.gguf",
+    "bytes": 8074473920
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/helcyon-saturn-RP-v1.0-Q4_K_M.gguf",
+    "bytes": 7477203552
+   },
+   {
+    "path": "/media/oddbunny/Expansion/llm/models/ww-r1/natsumura-storytelling-rp-1.0-llama-3.1-8B.Q5_K_M.gguf",
+    "bytes": 5732988544
+   }
+  ],
+  "/media/oddbunny/Expansion/llm/backends": [],
+  "/home/oddbunny/.lmstudio/models": [],
+  "/home/oddbunny/.lmstudio/hub/models": [],
+  "/home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models": [
+   {
+    "path": "/home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models/nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q4_K_M.gguf",
+    "bytes": 84106624
+   }
+  ],
+  "/home/oddbunny/.ollama/models": [],
+  "/home/oddbunny/.cache/huggingface/hub": []
+ },
+ "disk_home": {
+  "total_gb": 93.6,
+  "free_gb": 7.1,
+  "used_pct": 87.3
+ },
+ "backends": [
+  {
+   "path": "/media/oddbunny/Expansion/llm/backends/llama-b13710/llama-server-gpu",
+   "version_rc": 0,
+   "version": "version: 1.2.0-dev (build 13710, commit 5090ef288)"
+  },
+  {
+   "path": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-vulkan-avx2-2.70.0/llama-server",
+   "version_rc": 0,
+   "version": "version: 0.9.0-dev (build 1, commit 5851a8e)"
+  },
+  {
+   "path": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-avx2-2.70.0/llama-server",
+   "version_rc": 0,
+   "version": "version: 0.9.0-dev (build 1, commit 5851a8e)"
+  },
+  {
+   "path": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-nvidia-cuda12-avx2-2.71.0/llama-server",
+   "version_rc": 127,
+   "version": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-nvidia-cuda12-avx2-2.71.0/llama-server: error while loading shared libraries: libcudart.so.12: cannot open shared object file: No such file or directory"
+  }
+ ],
+ "registered_models_found": [
+  {
+   "model_id": "qwen3-4b-instruct-2507-q4km",
+   "kind": "complete",
+   "exists": true,
+   "bytes": 2497281120,
+   "sha256_match": true
+  },
+  {
+   "model_id": "gemma-4-12b-it-qat-q4_0",
+   "kind": "complete",
+   "exists": true,
+   "bytes": 6975879296,
+   "sha256_match": true
+  },
+  {
+   "model_id": "nomic-embed-text-v1.5-q4km",
+   "kind": "embedding",
+   "exists": true,
+   "bytes": 84106624,
+   "sha256_match": true
+  }
+ ],
+ "generative_candidates_searched": [
+  "/media/oddbunny/Expansion/llm/models",
+  "/media/oddbunny/Expansion/llm/backends",
+  "~/.lmstudio/models",
+  "~/.lmstudio/hub/models",
+  "~/.ollama/models",
+  "~/.cache/huggingface/hub",
+  "/home/oddbunny/git",
+  "~/Documents",
+  "~/Downloads",
+  "~/.lmstudio/apps/bionic/.internal/bundled-models"
+ ],
+ "competing_inference_processes": [],
+ "ollama_on_path": null,
+ "torch_importable": false
+}
