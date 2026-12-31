@@ -113,3 +113,16 @@ Parent verifies counts from researcher run logs after each round.
 - Budget: 29/40 executions (RUN_LOG == state invocations == 29);
   953/1000 cost units spent. Isolation: only `evidence/round2/`
   untracked in git status after the run.
+
+## M6/M7 completion
+
+- Parent re-ran both frozen graders at reporting time: R1
+  66/68 (97.1%) and R2 100/100 reproduced identically.
+- Reports produced: ET01_EXAMINER_REPORT.md,
+  ET01_RESEARCHER_REPORT.md, ET01_ORCHESTRATION_REPORT.md,
+  ET01_COMPARATIVE_RESULTS.md, ET01_WARREN_MONITOR_READINESS.md.
+  Verdict: not ready for unsupervised real lab; ready for supervised
+  shadow-mode synthetic pilot subject to gate criteria in the
+  readiness report.
+- Parent commits reports to main and stops for ChatGPT orchestrator
+  review. Warren Worlds untouched (not in this repository).
