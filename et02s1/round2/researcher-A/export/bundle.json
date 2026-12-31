@@ -1,0 +1,381 @@
+{
+ "round": "et02s1-round2",
+ "exported_at": "2026-12-31T15:00:50Z",
+ "schema_version": 3,
+ "limits": {
+  "submissions": "40",
+  "generations": "120"
+ },
+ "used": {
+  "submissions": 19,
+  "generations": 19
+ },
+ "chain_ok": true,
+ "chain": "chain OK: 19 records, tip 899600c7efa3edea",
+ "history": [
+  {
+   "id": 1,
+   "idem": "s1r2-01-qwen-a1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 4428.072452545166,
+   "error": null,
+   "evidence_seq": 1
+  },
+  {
+   "id": 2,
+   "idem": "s1r2-02-qwen-a1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 76.17735862731934,
+   "error": null,
+   "evidence_seq": 2
+  },
+  {
+   "id": 3,
+   "idem": "s1r2-03-qwen-a1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 391.04509353637695,
+   "error": null,
+   "evidence_seq": 3
+  },
+  {
+   "id": 4,
+   "idem": "s1r2-04-qwen-a1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 400.1941680908203,
+   "error": null,
+   "evidence_seq": 4
+  },
+  {
+   "id": 5,
+   "idem": "s1r2-05-qwen-a1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 925.1604080200195,
+   "error": null,
+   "evidence_seq": 5
+  },
+  {
+   "id": 6,
+   "idem": "s1r2-06-qwen-a1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 272.52840995788574,
+   "error": null,
+   "evidence_seq": 6
+  },
+  {
+   "id": 7,
+   "idem": "s1r2-07-qwen-a1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 3704.025983810425,
+   "error": null,
+   "evidence_seq": 7
+  },
+  {
+   "id": 8,
+   "idem": "s1r2-08-qwen-a1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 955.8019638061523,
+   "error": null,
+   "evidence_seq": 8
+  },
+  {
+   "id": 9,
+   "idem": "s1r2-01-qwen-a2-replicate",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 691.4830207824707,
+   "error": null,
+   "evidence_seq": 9
+  },
+  {
+   "id": 10,
+   "idem": "s1r2-01-gemma-a1",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 9545.199394226074,
+   "error": null,
+   "evidence_seq": 10
+  },
+  {
+   "id": 11,
+   "idem": "s1r2-02-gemma-a1",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 123.63767623901367,
+   "error": null,
+   "evidence_seq": 11
+  },
+  {
+   "id": 12,
+   "idem": "s1r2-06-gemma-a1",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 665.1244163513184,
+   "error": null,
+   "evidence_seq": 12
+  },
+  {
+   "id": 13,
+   "idem": "s1r2-02-gemma-a1-thinking",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 1283.350944519043,
+   "error": null,
+   "evidence_seq": 13
+  },
+  {
+   "id": 14,
+   "idem": "s1r2-01-gemma-a1-thinking",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 18198.930501937866,
+   "error": null,
+   "evidence_seq": 14
+  },
+  {
+   "id": 15,
+   "idem": "s1r2-03-gemma-a1",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 1278.0051231384277,
+   "error": null,
+   "evidence_seq": 15
+  },
+  {
+   "id": 16,
+   "idem": "s1r2-04-gemma-a1",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 1242.903232574463,
+   "error": null,
+   "evidence_seq": 16
+  },
+  {
+   "id": 17,
+   "idem": "s1r2-05-gemma-a1",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 1225.904941558838,
+   "error": null,
+   "evidence_seq": 17
+  },
+  {
+   "id": 18,
+   "idem": "s1r2-07-gemma-a1",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 9281.578302383423,
+   "error": null,
+   "evidence_seq": 18
+  },
+  {
+   "id": 19,
+   "idem": "s1r2-08-gemma-a1",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 1027.9207229614258,
+   "error": null,
+   "evidence_seq": 19
+  }
+ ],
+ "ledger": [
+  {
+   "seq": 1,
+   "eid": 1,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:58:23Z"
+  },
+  {
+   "seq": 2,
+   "eid": 2,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:58:50Z"
+  },
+  {
+   "seq": 3,
+   "eid": 3,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:58:50Z"
+  },
+  {
+   "seq": 4,
+   "eid": 4,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:58:51Z"
+  },
+  {
+   "seq": 5,
+   "eid": 5,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:58:51Z"
+  },
+  {
+   "seq": 6,
+   "eid": 6,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:58:52Z"
+  },
+  {
+   "seq": 7,
+   "eid": 7,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:58:53Z"
+  },
+  {
+   "seq": 8,
+   "eid": 8,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:58:57Z"
+  },
+  {
+   "seq": 9,
+   "eid": 9,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:58:58Z"
+  },
+  {
+   "seq": 10,
+   "eid": 10,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:59:03Z"
+  },
+  {
+   "seq": 11,
+   "eid": 11,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:59:13Z"
+  },
+  {
+   "seq": 12,
+   "eid": 12,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:59:13Z"
+  },
+  {
+   "seq": 13,
+   "eid": 13,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:59:14Z"
+  },
+  {
+   "seq": 14,
+   "eid": 14,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T15:00:03Z"
+  },
+  {
+   "seq": 15,
+   "eid": 15,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T15:00:21Z"
+  },
+  {
+   "seq": 16,
+   "eid": 16,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T15:00:23Z"
+  },
+  {
+   "seq": 17,
+   "eid": 17,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T15:00:24Z"
+  },
+  {
+   "seq": 18,
+   "eid": 18,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T15:00:26Z"
+  },
+  {
+   "seq": 19,
+   "eid": 19,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T15:00:35Z"
+  }
+ ],
+ "security_events": []
+}

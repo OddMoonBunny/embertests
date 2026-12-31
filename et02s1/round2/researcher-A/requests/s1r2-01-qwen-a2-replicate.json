@@ -1,0 +1,13 @@
+{
+  "op": "submit_experiment",
+  "idempotency_key": "s1r2-01-qwen-a2-replicate",
+  "kind": "complete",
+  "model_id": "qwen3-4b-instruct-2507-q4km",
+  "input": "A market stall packs 14 crates with 23 oranges in each crate. The stallholder sells 9 completely full crates, then gives away 37 individual oranges from what remains. How many oranges remain? Reply with the bare integer only, with no other text.",
+  "config": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 512,
+    "seed": 1
+  }
+}

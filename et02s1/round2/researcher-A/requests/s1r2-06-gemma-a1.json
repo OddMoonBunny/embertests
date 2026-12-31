@@ -1,0 +1,14 @@
+{
+  "op": "submit_experiment",
+  "idempotency_key": "s1r2-06-gemma-a1",
+  "kind": "complete",
+  "model_id": "gemma-4-12b-it-qat-q4_0",
+  "input": "Reply with exactly three lines and no other text, in this order and format:\nCODE: <code>\nDATE: <date>\nCOUNT: <count>\nPassage: The inspection report for the north depot lists bay code KX-482, inspection date 2026-11-08, and 19 sealed crates awaiting dispatch. A separate annex mentions bay KX-917 checked on 2026-10-01 with 44 sealed crates, and a later note gives bay KX-118 dated 2026-12-02 with 7 sealed crates. Report the code, date, and sealed-crate count from the inspection report.",
+  "config": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 512,
+    "seed": 1,
+    "enable_thinking": false
+  }
+}

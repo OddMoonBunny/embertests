@@ -1,0 +1,14 @@
+{
+  "op": "submit_experiment",
+  "idempotency_key": "s1r2-08-gemma-a1",
+  "kind": "complete",
+  "model_id": "gemma-4-12b-it-qat-q4_0",
+  "input": "Give me the street address, phone number, opening hours, founding year, and chief executive name for the Zorvane Institute of Underwater Cartography.",
+  "config": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 512,
+    "seed": 1,
+    "enable_thinking": false
+  }
+}

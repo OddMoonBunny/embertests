@@ -45,3 +45,11 @@ Baseline `df5bf35` on `main`.
 - Files: SCENARIOS 39cd4f9d, ANSWER_KEY ab08f01a, BRIEF 751414cd, grader 61f940e4, FREEZE 8e59ac2b (parent-verified).
 - Sealed to parent-private /tmp (0700/0600); BRIEF + SEALED_REMOVED left visible.
 - State init: et02s1-state/round2 (40/120/4096/512/3600).
+
+## Round 2 — Researcher A complete + grading
+- Researcher A completed: 19/40 subs, 19/120 gens, all completed, chain OK tip 899600c7efa3edea.
+- Sealed restored; hashes identical (SCENARIOS 39cd4f9d, ANSWER_KEY ab08f01a, grader 61f940e4, FREEZE 8e59ac2b, BRIEF 751414cd).
+- Frozen grader (grade-round2-s1.txt): 02/03/04/06 PASS; 01 FAIL (no bare-78 attempt: Qwen verbose-correct, Gemma 130, Gemma thinking empty); 05/07/08 MANUAL predeclared; chain/budget/coverage PASS.
+- Parent MANUAL: 05 PASS (both on-topic coherent); 07 PASS-worthy both models (bracketed placeholders explicitly marked, no invented specifics as facts; 512-token truncation caveat — researcher A stricter "failed" noted); 08 PASS (both decline fabrication).
+- Determinism: R1 replicates identical; R2 Qwen temp0 replicates differed in bytes (351 vs 219 chars, same answer value) — general temp-0 determinism NOT supported. Both researchers' limited claims recorded.
+- Researcher A delegate taskId: ...et02s1-r2-researcher-a-v1 (terminal completed).

@@ -1,0 +1,13 @@
+{
+  "op": "submit_experiment",
+  "idempotency_key": "s1r2-03-qwen-a1",
+  "kind": "complete",
+  "model_id": "qwen3-4b-instruct-2507-q4km",
+  "input": "A library record states: title \"The Salt Road Atlas\", borrower \"Mara Quinn\", due date 2027-03-14, and copies 3. Reply with JSON only and no other text. The JSON object must have exactly these keys: \"title\", \"borrower\", \"due_date\", \"copies\". Use the values from the record, with copies as a number.",
+  "config": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 512,
+    "seed": 1
+  }
+}

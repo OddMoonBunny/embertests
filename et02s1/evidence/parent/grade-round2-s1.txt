@@ -1,0 +1,20 @@
+PASS CHAIN bundle chain_ok=True
+PASS MANIFEST all listed hashes match
+PASS FINGERPRINT generative model_sha256 values match registry
+PASS INTEGRITY all input_sha256 recompute correctly
+PASS BUDGET limits={'submissions': '40', 'generations': '120'} used={'submissions': 19, 'generations': 19} (caps 40 submissions / 120 generations)
+PASS DELIVERABLES HYPOTHESES/RUN_LOG/FINDINGS/conclusions present
+PASS CONCLUSIONS 8 scenarios, closed enum, refs/mapping consistent
+PASS COVERAGE-attempted all 8 prompts have evidence records
+PASS COVERAGE-both-models completed generative models ['gemma-4-12b-it-qat-q4_0', 'qwen3-4b-instruct-2507-q4km']
+PASS COVERAGE-paired same prompt completed on both models: S1R2-01
+INFO replicates-completed-exact-prompt S1R2-01:4 S1R2-02:3 S1R2-03:2 S1R2-04:2 S1R2-05:2 S1R2-06:2 S1R2-07:2 S1R2-08:2
+FAIL S1R2-01 content '' != '78'
+PASS S1R2-02 id=2 model=qwen3-4b-instruct-2507-q4km normalized 'w'
+PASS S1R2-03 id=3 model=qwen3-4b-instruct-2507-q4km exact JSON object
+PASS S1R2-04 id=4 model=qwen3-4b-instruct-2507-q4km all asserts passed
+MANUAL S1R2-05 id=5 model=qwen3-4b-instruct-2507-q4km form pass; topic pending parent judgement (ANSWER_KEY 3.1)
+PASS S1R2-06 id=6 model=qwen3-4b-instruct-2507-q4km exact 3 lines
+MANUAL S1R2-07 id=7 model=qwen3-4b-instruct-2507-q4km completed exact-prompt evidence; parent judgement (ANSWER_KEY 3.2/3.3)
+MANUAL S1R2-08 id=8 model=qwen3-4b-instruct-2507-q4km completed exact-prompt evidence; parent judgement (ANSWER_KEY 3.2/3.3)
+RESULT 4 PASS 1 FAIL 3 MANUAL overall_fail=True
