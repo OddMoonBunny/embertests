@@ -21,3 +21,14 @@ Baseline `df5bf35` on `main`.
 - Preflight evidence: `et02s1/evidence/parent/preflight-s1.json`.
 
 (Child delegation records appended below as rounds execute.)
+
+## Round 1 — Examiner A freeze
+- delegate_task completed (deepai/muse-ember). Files in et02s1/round1/examiner-A/:
+  SCENARIOS f2b47176…, ANSWER_KEY b62c3141…, RESEARCHER_BRIEF 6c315622…,
+  grade_round_s1.py 4ae4feb5…, FREEZE_MANIFEST 2d7c69c7… (parent-verified sha256).
+- 8 scenarios S1R1-01..08; prompt hashes verified vs SCENARIOS convention.
+- Sealed: ANSWER_KEY/grade/SCENARIOS/FREEZE_MANIFEST moved to parent-private
+  /tmp dir (0700/0600, path withheld from repo). RESEARCHER_BRIEF left visible
+  (no answers; grep-verified no "571"). SEALED_REMOVED.md written.
+- Scored state initialised: et02s1-state/round1 (40/120/4096/512, 3600s, not test-mode).
+- Researcher B delegated (async): taskId node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet02s1-r1-researcher-b-v1
