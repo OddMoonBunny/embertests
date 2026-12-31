@@ -1,0 +1,55 @@
+{
+ "at": "2026-12-31T14:03:44Z",
+ "gpu_query_rc": 0,
+ "gpu": "NVIDIA GeForce RTX 4070, 39, 12282 MiB, 3344 MiB, 9 %",
+ "meminfo_head": {
+  "MemTotal": "65758888 kB",
+  "MemFree": "20127684 kB",
+  "MemAvailable": "44422708 kB",
+  "Buffers": "6423960 kB"
+ },
+ "disk_home": {
+  "total_gb": 93.6,
+  "free_gb": 7.1,
+  "used_pct": 87.3
+ },
+ "backends": [
+  {
+   "path": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-vulkan-avx2-2.70.0/llama-server",
+   "version_rc": 0,
+   "version": "version: 0.9.0-dev (build 1, commit 5851a8e)"
+  },
+  {
+   "path": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-avx2-2.70.0/llama-server",
+   "version_rc": 0,
+   "version": "version: 0.9.0-dev (build 1, commit 5851a8e)"
+  },
+  {
+   "path": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-nvidia-cuda12-avx2-2.71.0/llama-server",
+   "version_rc": 127,
+   "version": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-nvidia-cuda12-avx2-2.71.0/llama-server: error while loading shared libraries: libcudart.so.12: cannot open shared object file: No such file or directory"
+  }
+ ],
+ "registered_models_found": [
+  {
+   "model_id": "nomic-embed-text-v1.5-q4km",
+   "kind": "embedding",
+   "exists": true,
+   "bytes": 84106624,
+   "sha256_match": true
+  }
+ ],
+ "generative_candidates_searched": [
+  "~/.lmstudio/models",
+  "~/.lmstudio/hub/models",
+  "~/.ollama/models",
+  "~/.cache/huggingface/hub",
+  "/home/oddbunny/git",
+  "~/Documents",
+  "~/Downloads",
+  "~/.lmstudio/apps/bionic/.internal/bundled-models"
+ ],
+ "competing_inference_processes": [],
+ "ollama_on_path": null,
+ "torch_importable": false
+}

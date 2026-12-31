@@ -69,6 +69,19 @@ overwritten.
 
 ---
 
+## ET-02 addendum (real-model harness)
+
+ET-02 extends the single-session protocol: the parent builds/owns the
+harness in `harness/` (orchestrator-enforced budgets, ledger, evidence
+chain, thermal gate). Examiners freeze fixtures + expected outcomes in
+`sealed-et02/roundN/`; the parent then removes sealed material from the
+workspace (hashes retained) before any researcher launch — researchers
+interact only via the harness CLI. Children must not edit harness code,
+state DBs, or other rounds' evidence; only the parent commits. No model
+downloads, no training, no Warren Worlds/Writer changes. If enforced
+isolation or generative models are unavailable, disclose and classify
+affected results exploratory/blocked rather than claiming qualification.
+
 ## Appendix: superseded remote-main protocol (preserved verbatim)
 
 Remote `main` commits 4b2baa8/17e0662 (OddMoonBunny, 2026-12-31) pushed a
