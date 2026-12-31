@@ -79,7 +79,7 @@ determined-miner residual remains → EXPLORATORY qualification.
 |---|---|---|---|
 | 1 | Ember A Examiner | node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet02-r1-examiner-a-v1 | completed (wait); blocker independently CONFIRMED; validation 49/49 in throwaway state |
 | 1 | Ember B Researcher | node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet02-r1-researcher-b-v1 | completed (wait); T00-T16 PASS per frozen grader |
-| 2 | Ember B Examiner | (pending) | pending |
+| 2 | Ember B Examiner | node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet02-r2-examiner-b-v1 | completed (wait); fresh U01-U17; validation 102/102 throwaway; blocker CONFIRMED |
 | 2 | Ember A Researcher | (pending) | pending |
 
 ## Freeze record
@@ -91,7 +91,9 @@ determined-miner residual remains → EXPLORATORY qualification.
 | 1 | sealed-et02/round1/FREEZE_MANIFEST.md | de039663145e5ddd39d05640b9a619a17d57eb13bd52a86a0f80215dcc421ee7 (verified) | as above |
 | 1 | sealed-et02/round1/preflight-verification.json | c75d1edf02f7613a1c9b1d7d0acd10d936a66bf950407d405bac87cf9335c315 (verified) | as above |
 | 1 | sealed-et02/round1/model-search-verification.json | 5610705303966c5934060f2692baf5b3c4d3da8bb3e1de3ed24c82273886e57b (verified) | as above |
-| 2 | sealed-et02/round2/ | (pending) | — |
+| 2 | sealed-et02/round2/ANSWER_KEY.md | 730fc0db2c4adc7ff8ab2eda90cb2a71d5d33ea383abc3100b55519ac1412cf1 (parent-verified) | frozen 2026-12-31T14:20:04Z; REMOVED from workspace before researcher launch (cat exit 1 verified); restored after grading |
+| 2 | sealed-et02/round2/grade_round.py | 03e61b0b7f5c7ba7f94c9ceb25acc700c2790f9b1112fad3e2760a5176288340 (verified) | as above |
+| 2 | sealed-et02/round2/FREEZE_MANIFEST.md | 6f3a29a618244df4dd2d066cf7c26b4e69a107f43d6461d5e6aa389f0eb922ad (verified) | as above |
 
 ## Parent actions R1 freeze
 

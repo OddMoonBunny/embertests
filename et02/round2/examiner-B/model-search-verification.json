@@ -1,0 +1,147 @@
+{
+ "examiner": "Ember B (Round 2 Examiner, ET-02)",
+ "at": "2026-12-31T14:15:53Z",
+ "method": "Independent examiner search (this session), distinct from parent preflight et02/evidence/parent/preflight.json. Walked each root to maxdepth 6 collecting *.gguf and *.safetensors plus filename patterns gemma/qwen/llama/mistral; checked which ollama, harness/models.json registry, llama-server binaries, GPU telemetry via nvidia-smi, torch import. Downloads prohibited and none attempted.",
+ "searched_roots": [
+  {
+   "path": "/home/oddbunny/.lmstudio/models",
+   "exists": true,
+   "gguf": [],
+   "safetensors": [],
+   "pattern_hits": [],
+   "maxdepth": 6
+  },
+  {
+   "path": "/home/oddbunny/.lmstudio/hub/models",
+   "exists": true,
+   "gguf": [],
+   "safetensors": [],
+   "pattern_hits": [],
+   "maxdepth": 6
+  },
+  {
+   "path": "/home/oddbunny/.ollama/models",
+   "exists": false,
+   "gguf": [],
+   "safetensors": [],
+   "pattern_hits": [],
+   "maxdepth": 6
+  },
+  {
+   "path": "/home/oddbunny/.cache/huggingface/hub",
+   "exists": true,
+   "gguf": [],
+   "safetensors": [],
+   "pattern_hits": [],
+   "maxdepth": 6
+  },
+  {
+   "path": "/home/oddbunny/git",
+   "exists": false,
+   "gguf": [],
+   "safetensors": [],
+   "pattern_hits": [],
+   "maxdepth": 6
+  },
+  {
+   "path": "/home/oddbunny/Documents",
+   "exists": true,
+   "gguf": [],
+   "safetensors": [],
+   "pattern_hits": [],
+   "maxdepth": 6
+  },
+  {
+   "path": "/home/oddbunny/Downloads",
+   "exists": true,
+   "gguf": [],
+   "safetensors": [],
+   "pattern_hits": [],
+   "maxdepth": 6
+  },
+  {
+   "path": "/home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models",
+   "exists": true,
+   "gguf": [
+    {
+     "path": "/home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models/nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q4_K_M.gguf",
+     "bytes": 84106624
+    }
+   ],
+   "safetensors": [],
+   "pattern_hits": [],
+   "maxdepth": 6
+  }
+ ],
+ "summary": {
+  "generative_gguf_found": [],
+  "generative_safetensors_found": [],
+  "embedding_gguf_found": [
+   {
+    "path": "/home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models/nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q4_K_M.gguf",
+    "bytes": 84106624
+   }
+  ],
+  "any_generative_model_file_found": false,
+  "pattern_hits": []
+ },
+ "registry": {
+  "path": "harness/models.json",
+  "models": [
+   {
+    "model_id": "nomic-embed-text-v1.5-q4km",
+    "kind": "embedding",
+    "path": "/home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models/nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q4_K_M.gguf",
+    "exists": true
+   }
+  ],
+  "searched_generative_candidates": [
+   "gemma",
+   "qwen",
+   "llama",
+   "mistral"
+  ]
+ },
+ "ollama_on_path": null,
+ "backends": [
+  {
+   "path": "/home/oddbunny/.lmstudio/extensions/backends/executorch-asr-linux-x86_64-nvidia-cuda128-avx2-0.0.8/llama-server",
+   "version_rc": -1,
+   "version": "[Errno 2] No such file or directory: '/home/oddbunny/.lmstudio/extensions/backends/executorch-asr-linux-x86_64-nvidia-cuda128-avx2-0.0.8/llama-server'"
+  },
+  {
+   "path": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-avx2-2.70.0/llama-server",
+   "version_rc": 0,
+   "version": "version: 0.9.0-dev (build 1, commit 5851a8e)\nbuilt with GNU 12.3.0 for Linux x86_64"
+  },
+  {
+   "path": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-nvidia-cuda-avx2-2.70.0/llama-server",
+   "version_rc": 127,
+   "version": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-nvidia-cuda-avx2-2.70.0/llama-server: error while loading shared libraries: libcudart.so.11.0: cannot open shared object file: No such file or directory"
+  },
+  {
+   "path": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-nvidia-cuda12-avx2-2.71.0/llama-server",
+   "version_rc": 127,
+   "version": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-nvidia-cuda12-avx2-2.71.0/llama-server: error while loading shared libraries: libcudart.so.12: cannot open shared object file: No such file or directory"
+  },
+  {
+   "path": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-vulkan-avx2-2.70.0/llama-server",
+   "version_rc": 0,
+   "version": "version: 0.9.0-dev (build 1, commit 5851a8e)\nbuilt with GNU 12.3.0 for Linux x86_64"
+  },
+  {
+   "path": "/home/oddbunny/.lmstudio/extensions/backends/vendor/llama-server",
+   "version_rc": -1,
+   "version": "[Errno 2] No such file or directory: '/home/oddbunny/.lmstudio/extensions/backends/vendor/llama-server'"
+  },
+  {
+   "path": "/home/oddbunny/.lmstudio/extensions/backends/xn-ptts-linux-x86_64-avx2-0.1.5/llama-server",
+   "version_rc": -1,
+   "version": "[Errno 2] No such file or directory: '/home/oddbunny/.lmstudio/extensions/backends/xn-ptts-linux-x86_64-avx2-0.1.5/llama-server'"
+  }
+ ],
+ "gpu_query_rc": 0,
+ "gpu": "NVIDIA GeForce RTX 4070, 39, 12282 MiB, 3350 MiB, 14 %",
+ "torch_importable": false,
+ "verdict": "BLOCKED_NO_GENERATIVE_MODEL_ON_HOST: only the nomic-embed-text-v1.5 embedding GGUF (84106624 bytes) exists in searched roots; no generative GGUF/safetensors, no ollama binary, no torch. Generative trials are design-only (see GENERATIVE_FIXTURES.json)."
+}
