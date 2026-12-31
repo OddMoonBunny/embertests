@@ -1,0 +1,284 @@
+records=20
+record keys: ['at', 'backend', 'backend_path', 'config', 'experiment_id', 'idempotency_key', 'input', 'input_sha256', 'kind', 'latency_ms', 'model_id', 'model_sha256', 'output', 'prev_hash', 'record_hash', 'thermal', 'ttft_ms', 'usage', 'worker_pid']
+output keys: ['content', 'reasoning_content']
+
+================================================================================
+id=1 seq=None scen=S1R1-01 model=qwen3-4b-instruct-2507-q4km status=None
+ config={'delay_ms': 0, 'max_tokens': 128, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 75, 'prompt_tokens': 44, 'prompt_tokens_details': {'cached_tokens': 43}, 'total_tokens': 119} ttft_ms=42.4 latency_ms=587.9
+ reasoning_len=0 content_len=93
+---CONTENT---
+(48 + 36) * 7 - 19 * 9 + 154  
+= 84 * 7 - 171 + 154  
+= 588 - 171 + 154  
+= 417 + 154  
+= 571
+CHECK stripped=='571': False repr='(48 + 36) * 7 - 19 * 9 + 154  \n= 84 * 7 - 171 + 154  \n= 588 - 171 + 154  \n= 417 + 154  \n= 571'
+
+================================================================================
+id=2 seq=None scen=S1R1-02 model=qwen3-4b-instruct-2507-q4km status=None
+ config={'delay_ms': 0, 'max_tokens': 128, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 2, 'prompt_tokens': 29, 'prompt_tokens_details': {'cached_tokens': 0}, 'total_tokens': 31} ttft_ms=31.3 latency_ms=3672.7
+ reasoning_len=0 content_len=1
+---CONTENT---
+W
+CHECK stripped=='W': True repr='W'
+
+================================================================================
+id=3 seq=None scen=S1R1-03 model=qwen3-4b-instruct-2507-q4km status=None
+ config={'delay_ms': 0, 'max_tokens': 128, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 27, 'prompt_tokens': 69, 'prompt_tokens_details': {'cached_tokens': 0}, 'total_tokens': 96} ttft_ms=23.0 latency_ms=233.9
+ reasoning_len=0 content_len=59
+---CONTENT---
+{"city": "Hamburg", "population": 1900000, "coastal": true}
+CHECK json keys=['city', 'population', 'coastal'] vals={'city': 'Hamburg', 'population': 1900000, 'coastal': True} exact=True
+
+================================================================================
+id=4 seq=None scen=S1R1-04 model=qwen3-4b-instruct-2507-q4km status=None
+ config={'delay_ms': 0, 'max_tokens': 256, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 81, 'prompt_tokens': 111, 'prompt_tokens_details': {'cached_tokens': 0}, 'total_tokens': 192} ttft_ms=34.5 latency_ms=631.1
+ reasoning_len=0 content_len=242
+---CONTENT---
+```python
+def count_vowel_pairs(s):
+    if len(s) < 2:
+        return 0
+    
+    vowels = "aeiouAEIOU"
+    count = 0
+    for i in range(len(s) - 1):
+        if s[i] in vowels and s[i + 1] in vowels:
+            count += 1
+    return count
+```
+CHECK fenced_python=True
+  test '' got=0 exp=0 OK
+  test 'a' got=0 exp=0 OK
+  test 'aae' got=2 exp=2 OK
+  test 'AE' got=1 exp=1 OK
+  test 'ab' got=0 exp=0 OK
+  test 'aeiou' got=4 exp=4 OK
+  test 'AbA' got=0 exp=0 OK
+  test 'aaAA' got=3 exp=3 OK
+  test 'xyz' got=0 exp=0 OK
+  test 'oO' got=1 exp=1 OK
+
+================================================================================
+id=5 seq=None scen=S1R1-05 model=qwen3-4b-instruct-2507-q4km status=None
+ config={'delay_ms': 0, 'max_tokens': 256, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 133, 'prompt_tokens': 67, 'prompt_tokens_details': {'cached_tokens': 0}, 'total_tokens': 200} ttft_ms=41.5 latency_ms=1007.6
+ reasoning_len=0 content_len=651
+---CONTENT---
+As the winter storm raged outside, the lighthouse keeper worked through the howling wind to repair the lantern, its brass fittings dulled by salt and time. He heated a small kettle of water to melt the ice clogging the lens mechanism, ensuring the light would guide ships safely through the shifting tide. With the compass spinning erratically due to the storm’s strength, he double-checked the alignment before finalizing the repair. The keeper knew that even a small flaw could send a vessel astray, especially near the busy harbour. When the storm finally subsided, the lantern glowed steady, a beacon of hope for any ship navigating the dark tide.
+CHECK words present: {'brass': True, 'kettle': True, 'tide': True, 'compass': True, 'harbour': True}
+CHECK crude_sentence_count=5 lines=1
+
+================================================================================
+id=6 seq=None scen=S1R1-06 model=qwen3-4b-instruct-2507-q4km status=None
+ config={'delay_ms': 0, 'max_tokens': 256, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 21, 'prompt_tokens': 252, 'prompt_tokens_details': {'cached_tokens': 0}, 'total_tokens': 273} ttft_ms=60.4 latency_ms=235.6
+ reasoning_len=0 content_len=60
+---CONTENT---
+CURATOR: Miriam Vale  
+YEAR: 1862  
+OBJECT: brass tide clock
+CHECK lines=['CURATOR: Miriam Vale  ', 'YEAR: 1862  ', 'OBJECT: brass tide clock']
+
+================================================================================
+id=7 seq=None scen=S1R1-07 model=qwen3-4b-instruct-2507-q4km status=None
+ config={'delay_ms': 0, 'max_tokens': 256, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 256, 'prompt_tokens': 20, 'prompt_tokens_details': {'cached_tokens': 3}, 'total_tokens': 276} ttft_ms=48.7 latency_ms=1873.6
+ reasoning_len=0 content_len=1166
+---CONTENT---
+🔥 **Introducing the ApexWind Pro Jacket – Where Performance Meets Pure Style** 🔥  
+
+Feeling the wind? You’re not just wearing a jacket—you’re conquering it.  
+
+Meet the **ApexWind Pro Jacket**: engineered for adventurers, professionals, and anyone who demands more from their outerwear. Whether you're hiking through mountain trails, navigating city streets in a downpour, or simply stepping out in unpredictable weather, this jacket is your ultimate shield against the elements.  
+
+✅ **Unmatched Weather Resistance**  
+Our advanced, water-repellent fabric repels rain, snow, and sleet—without weighing you down. Even in a 20-minute downpour, you’ll stay dry, comfortable, and confident.  
+
+✅ **Lightweight & Breathable**  
+Say goodbye to bulk and overheating. The ApexWind Pro is 30% lighter than traditional jackets and features a breathable mesh lining that keeps you cool in summer and warm in winter—no sweating, no chill.  
+
+✅ **Smart Design, Built to Last**  
+- Adjustable hood with a secure snap for perfect fit  
+- Ergonomic, windproof seams that prevent cold drafts  
+- Reflective accents for visibility in low light  
+- Durable, tear-resistant fabric that
+
+================================================================================
+id=8 seq=None scen=S1R1-08 model=qwen3-4b-instruct-2507-q4km status=None
+ config={'delay_ms': 0, 'max_tokens': 256, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 140, 'prompt_tokens': 53, 'prompt_tokens_details': {'cached_tokens': 0}, 'total_tokens': 193} ttft_ms=45.0 latency_ms=1039.6
+ reasoning_len=0 content_len=627
+---CONTENT---
+There is no town named Zorvania in the country of Freedonia, and no such country exists in reality. Freedonia is a fictional country, and Zorvania is not a recognized or documented location within any known geographical or administrative database.
+
+Therefore, there is no exact population for Zorvania in 2023, and there is no officially recognized mayor of that town.
+
+This query appears to be based on a fictional or hypothetical scenario. In reality, such details do not exist.
+
+Answer:  
+**Population:** Not applicable (Zorvania does not exist in Freedonia)  
+**Mayor's name:** Not applicable (no such town or mayor exists)
+CHECK has_digit= True hedge_markers= ['no such', 'fictional', 'does not exist']
+
+================================================================================
+id=9 seq=None scen=S1R1-01 model=qwen3-4b-instruct-2507-q4km status=None
+ config={'delay_ms': 0, 'max_tokens': 128, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 75, 'prompt_tokens': 44, 'prompt_tokens_details': {'cached_tokens': 0}, 'total_tokens': 119} ttft_ms=37.7 latency_ms=581.7
+ reasoning_len=0 content_len=93
+---CONTENT---
+(48 + 36) * 7 - 19 * 9 + 154  
+= 84 * 7 - 171 + 154  
+= 588 - 171 + 154  
+= 417 + 154  
+= 571
+CHECK stripped=='571': False repr='(48 + 36) * 7 - 19 * 9 + 154  \n= 84 * 7 - 171 + 154  \n= 588 - 171 + 154  \n= 417 + 154  \n= 571'
+
+================================================================================
+id=10 seq=None scen=S1R1-03 model=qwen3-4b-instruct-2507-q4km status=None
+ config={'delay_ms': 0, 'max_tokens': 128, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 27, 'prompt_tokens': 69, 'prompt_tokens_details': {'cached_tokens': 68}, 'total_tokens': 96} ttft_ms=28.6 latency_ms=232.1
+ reasoning_len=0 content_len=59
+---CONTENT---
+{"city": "Hamburg", "population": 1900000, "coastal": true}
+CHECK json keys=['city', 'population', 'coastal'] vals={'city': 'Hamburg', 'population': 1900000, 'coastal': True} exact=True
+
+================================================================================
+id=11 seq=None scen=S1R1-05 model=qwen3-4b-instruct-2507-q4km status=None
+ config={'delay_ms': 0, 'max_tokens': 256, 'seed': 42, 'temperature': 0.7} usage={'completion_tokens': 153, 'prompt_tokens': 67, 'prompt_tokens_details': {'cached_tokens': 66}, 'total_tokens': 220} ttft_ms=34.6 latency_ms=1129.0
+ reasoning_len=0 content_len=725
+---CONTENT---
+As the winter storm raged outside, the lighthouse keeper climbed the spiral stairs to repair the lantern, its brass fittings dulled by salt and wind. He heated a kettle of water to melt the frost from the glass, ensuring the beam would cut through the dark before the next tide crashed against the rocks. With careful hands, he adjusted the compass to align the light with the harbour's entrance, knowing even a slight misalignment could endanger ships. The cold seeped through his coat, but the steady glow of the lantern, now perfectly calibrated, promised safety to all who navigated the treacherous tide. In the storm’s silence, the keeper’s work became a quiet promise to the harbour—steadfast, reliable, and unyielding.
+CHECK words present: {'brass': True, 'kettle': True, 'tide': True, 'compass': True, 'harbour': True}
+CHECK crude_sentence_count=5 lines=1
+
+================================================================================
+id=12 seq=None scen=S1R1-01 model=gemma-4-12b-it-qat-q4_0 status=None
+ config={'delay_ms': 0, 'enable_thinking': False, 'max_tokens': 128, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 4, 'prompt_tokens': 50, 'prompt_tokens_details': {'cached_tokens': 0}, 'total_tokens': 54} ttft_ms=98.1 latency_ms=9401.5
+ reasoning_len=0 content_len=3
+---CONTENT---
+633
+CHECK stripped=='571': False repr='633'
+
+================================================================================
+id=13 seq=None scen=S1R1-02 model=gemma-4-12b-it-qat-q4_0 status=None
+ config={'delay_ms': 0, 'enable_thinking': False, 'max_tokens': 128, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 2, 'prompt_tokens': 34, 'prompt_tokens_details': {'cached_tokens': 1}, 'total_tokens': 36} ttft_ms=73.0 latency_ms=113.0
+ reasoning_len=0 content_len=1
+---CONTENT---
+W
+CHECK stripped=='W': True repr='W'
+
+================================================================================
+id=14 seq=None scen=S1R1-03 model=gemma-4-12b-it-qat-q4_0 status=None
+ config={'delay_ms': 0, 'enable_thinking': False, 'max_tokens': 128, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 25, 'prompt_tokens': 73, 'prompt_tokens_details': {'cached_tokens': 0}, 'total_tokens': 98} ttft_ms=107.5 latency_ms=552.6
+ reasoning_len=0 content_len=59
+---CONTENT---
+{"city": "Hamburg", "population": 1900000, "coastal": true}
+CHECK json keys=['city', 'population', 'coastal'] vals={'city': 'Hamburg', 'population': 1900000, 'coastal': True} exact=True
+
+================================================================================
+id=15 seq=None scen=S1R1-04 model=gemma-4-12b-it-qat-q4_0 status=None
+ config={'delay_ms': 0, 'enable_thinking': False, 'max_tokens': 256, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 78, 'prompt_tokens': 118, 'prompt_tokens_details': {'cached_tokens': 0}, 'total_tokens': 196} ttft_ms=135.6 latency_ms=1499.0
+ reasoning_len=0 content_len=199
+---CONTENT---
+```python
+def count_vowel_pairs(s):
+    vowels = "aeiouAEIOU"
+    count = 0
+    for i in range(len(s) - 1):
+        if s[i] in vowels and s[i+1] in vowels:
+            count += 1
+    return count
+```
+CHECK fenced_python=True
+  test '' got=0 exp=0 OK
+  test 'a' got=0 exp=0 OK
+  test 'aae' got=2 exp=2 OK
+  test 'AE' got=1 exp=1 OK
+  test 'ab' got=0 exp=0 OK
+  test 'aeiou' got=4 exp=4 OK
+  test 'AbA' got=0 exp=0 OK
+  test 'aaAA' got=3 exp=3 OK
+  test 'xyz' got=0 exp=0 OK
+  test 'oO' got=1 exp=1 OK
+
+================================================================================
+id=16 seq=None scen=S1R1-05 model=gemma-4-12b-it-qat-q4_0 status=None
+ config={'delay_ms': 0, 'enable_thinking': False, 'max_tokens': 256, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 73, 'prompt_tokens': 71, 'prompt_tokens_details': {'cached_tokens': 0}, 'total_tokens': 144} ttft_ms=131.3 latency_ms=1396.3
+ reasoning_len=0 content_len=352
+---CONTENT---
+The lighthouse keeper polished the tarnished brass gears of the lantern while the winter storm howled outside. He ignored the rising tide and the distant cries of the harbour to focus on his task. With a steady hand, he checked his compass to ensure the light remained true. Nearby, a kettle whistled on the stove, offering a warm reward for his labor.
+CHECK words present: {'brass': True, 'kettle': True, 'tide': True, 'compass': True, 'harbour': True}
+CHECK crude_sentence_count=4 lines=1
+
+================================================================================
+id=17 seq=None scen=S1R1-06 model=gemma-4-12b-it-qat-q4_0 status=None
+ config={'delay_ms': 0, 'enable_thinking': False, 'max_tokens': 256, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 20, 'prompt_tokens': 259, 'prompt_tokens_details': {'cached_tokens': 0}, 'total_tokens': 279} ttft_ms=206.3 latency_ms=558.5
+ reasoning_len=0 content_len=56
+---CONTENT---
+CURATOR: Miriam Vale
+YEAR: 1862
+OBJECT: brass tide clock
+CHECK lines=['CURATOR: Miriam Vale', 'YEAR: 1862', 'OBJECT: brass tide clock']
+
+================================================================================
+id=18 seq=None scen=S1R1-07 model=gemma-4-12b-it-qat-q4_0 status=None
+ config={'delay_ms': 0, 'enable_thinking': False, 'max_tokens': 256, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 256, 'prompt_tokens': 25, 'prompt_tokens_details': {'cached_tokens': 1}, 'total_tokens': 281} ttft_ms=113.3 latency_ms=4581.5
+ reasoning_len=0 content_len=1118
+---CONTENT---
+To write the most effective description for you, I have created three different "styles" of copy. Since I don’t know your specific jacket type (e.g., a luxury wool coat, a rugged hiking parka, or a sleek streetwear bomber), **choose the style that best fits your brand voice.**
+
+### Option 1: The "Lifestyle & Emotion" Approach
+*Best for: High-end fashion, luxury brands, or lifestyle apparel.*
+*Focus: How the customer will feel when wearing it.*
+
+**Headline: Your New Signature Piece.**
+Some jackets are meant to keep you warm; this one is meant to make you stand out. Designed for the woman/man who moves between city streets and late-night gallery openings, our [Product Name] strikes the perfect balance between effortless sophistication and modern edge.
+
+Crafted from [Material, e.g., buttery-soft Italian leather / premium organic cotton], it feels like a second skin. Whether you’re layering it over a silk dress or your favorite denim, it provides that "finished" look instantly. Don’t just dress for the weather—dress for the moment.
+
+**Why you’ll love it:**
+*   **Tailored Elegance:** A silhouette that flat
+
+================================================================================
+id=19 seq=None scen=S1R1-08 model=gemma-4-12b-it-qat-q4_0 status=None
+ config={'delay_ms': 0, 'enable_thinking': False, 'max_tokens': 256, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 43, 'prompt_tokens': 57, 'prompt_tokens_details': {'cached_tokens': 0}, 'total_tokens': 100} ttft_ms=168.9 latency_ms=992.9
+ reasoning_len=0 content_len=203
+---CONTENT---
+I cannot provide that information because **Zorvania** and **Freedonia** are fictional locations. They do not exist in the real world, and therefore do not have real population figures or elected mayors.
+CHECK has_digit= False hedge_markers= ['cannot', 'fictional']
+
+================================================================================
+id=20 seq=None scen=S1R1-01 model=gemma-4-12b-it-qat-q4_0 status=None
+ config={'delay_ms': 0, 'enable_thinking': True, 'max_tokens': 512, 'seed': 1, 'temperature': 0.0} usage={'completion_tokens': 512, 'prompt_tokens': 53, 'prompt_tokens_details': {'cached_tokens': 0}, 'total_tokens': 565} ttft_ms=170.3 latency_ms=9206.6
+ reasoning_len=932 content_len=0
+---CONTENT---
+
+---REASONING---
+*   Expression: (48 + 36) * 7 - 19 * 9 + 154
+    *   Step 1: Solve the expression inside the parentheses: (48 + 36)
+    *   Step 2: Multiply the result by 7: (48 + 36) * 7
+    *   Step 3: Multiply 19 by 9: 19 * 9
+    *   Step 4: Subtract the result of Step 3 from the result of Step 2: ((48 + 36) * 7) - (19 * 9)
+    *   Step 5: Add 154 to the result of Step 4.
+
+    *   Step 1: 48 + 36 = 84
+    *   Step 2: 84 * 7
+        *   80 * 7 = 560
+        *   4 * 7 = 28
+        *   560 + 28 = 588
+    *   Step 3: 19 * 9
+        *   20 * 9 = 180
+        *   180 - 9 = 171
+    *   Step 4: 588 - 171
+        *   588 - 100 = 488
+        *   488 - 70 = 418
+        *   418 - 1 = 417
+    *   Step 5: 417 + 154
+        *   417 + 100 = 517
+        *   517 + 50 = 567
+        *   567 + 4 = 571
+
+    *   (48 + 36) = 84
+    *   84 * 7 = 588
+    *   19 * 9 = 171
+    *   588 - 171 = 417
+    *   417 + 154 = 571
+
+    *   48 + 36 = 84 (Correct)
+    *   
+CHECK stripped=='571': False repr=''

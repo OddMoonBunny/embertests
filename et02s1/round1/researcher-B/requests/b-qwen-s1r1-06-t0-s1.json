@@ -1,0 +1,13 @@
+{
+ "op": "submit_experiment",
+ "idempotency_key": "b-qwen-s1r1-06-t0-s1",
+ "kind": "complete",
+ "model_id": "qwen3-4b-instruct-2507-q4km",
+ "input": "Read the passage and answer the questions about it using only information in the passage. Reply with exactly three lines, in this order, and no other text:\nCURATOR: <name>\nYEAR: <year>\nOBJECT: <object>\n\nPassage:\nThe Solace Observatory was founded by the Hale family in the coastal village of Kestrelford. Its first registrar, Eleanor Hart, kept the instrument ledger from 1841 until 1855. In March 1862, registrar Miriam Vale catalogued a brass tide clock that had been carried from Porto Verde aboard the ship Corvina. The clock had been made in 1819 by the clockmaker Jonas Feld and was later placed in the north gallery. A different instrument, an iron seismograph installed by Peter Lindqvist in 1879, remained in the basement workshop. By 1903 the observatory had stopped admitting public visitors.\n\nQuestions:\n1. Who catalogued the brass tide clock in March 1862?\n2. In what year was the brass tide clock catalogued?\n3. What object did Miriam Vale catalogue in March 1862?",
+ "config": {
+  "temperature": 0.0,
+  "seed": 1,
+  "max_tokens": 256,
+  "delay_ms": 0
+ }
+}

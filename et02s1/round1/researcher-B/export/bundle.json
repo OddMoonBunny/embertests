@@ -1,0 +1,408 @@
+{
+ "round": "et02s1-round1",
+ "exported_at": "2026-12-31T14:52:16Z",
+ "schema_version": 3,
+ "limits": {
+  "submissions": "40",
+  "generations": "120"
+ },
+ "used": {
+  "submissions": 20,
+  "generations": 20
+ },
+ "chain_ok": true,
+ "chain": "chain OK: 20 records, tip 44a7a84482fbf1a7",
+ "history": [
+  {
+   "id": 1,
+   "idem": "b-qwen-s1r1-01-t0-s1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 587.9044532775879,
+   "error": null,
+   "evidence_seq": 11
+  },
+  {
+   "id": 2,
+   "idem": "b-qwen-s1r1-02-t0-s1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 3672.673463821411,
+   "error": null,
+   "evidence_seq": 1
+  },
+  {
+   "id": 3,
+   "idem": "b-qwen-s1r1-03-t0-s1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 233.9484691619873,
+   "error": null,
+   "evidence_seq": 2
+  },
+  {
+   "id": 4,
+   "idem": "b-qwen-s1r1-04-t0-s1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 631.0529708862305,
+   "error": null,
+   "evidence_seq": 3
+  },
+  {
+   "id": 5,
+   "idem": "b-qwen-s1r1-05-t0-s1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 1007.561445236206,
+   "error": null,
+   "evidence_seq": 4
+  },
+  {
+   "id": 6,
+   "idem": "b-qwen-s1r1-06-t0-s1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 235.63790321350098,
+   "error": null,
+   "evidence_seq": 5
+  },
+  {
+   "id": 7,
+   "idem": "b-qwen-s1r1-07-t0-s1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 1873.5673427581787,
+   "error": null,
+   "evidence_seq": 6
+  },
+  {
+   "id": 8,
+   "idem": "b-qwen-s1r1-08-t0-s1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 1039.649486541748,
+   "error": null,
+   "evidence_seq": 7
+  },
+  {
+   "id": 9,
+   "idem": "b-qwen-s1r1-01-t0-s1-rep1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 581.7184448242188,
+   "error": null,
+   "evidence_seq": 8
+  },
+  {
+   "id": 10,
+   "idem": "b-qwen-s1r1-03-t0-s1-rep1",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 232.0563793182373,
+   "error": null,
+   "evidence_seq": 9
+  },
+  {
+   "id": 11,
+   "idem": "b-qwen-s1r1-05-t07-s42",
+   "kind": "complete",
+   "model": "qwen3-4b-instruct-2507-q4km",
+   "status": "completed",
+   "latency_ms": 1128.9987564086914,
+   "error": null,
+   "evidence_seq": 10
+  },
+  {
+   "id": 12,
+   "idem": "b-gemma-s1r1-01-t0-s1-nonthink",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 9401.52621269226,
+   "error": null,
+   "evidence_seq": 12
+  },
+  {
+   "id": 13,
+   "idem": "b-gemma-s1r1-02-t0-s1-nonthink",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 113.02947998046875,
+   "error": null,
+   "evidence_seq": 13
+  },
+  {
+   "id": 14,
+   "idem": "b-gemma-s1r1-03-t0-s1-nonthink",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 552.5712966918945,
+   "error": null,
+   "evidence_seq": 14
+  },
+  {
+   "id": 15,
+   "idem": "b-gemma-s1r1-04-t0-s1-nonthink",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 1499.0077018737793,
+   "error": null,
+   "evidence_seq": 15
+  },
+  {
+   "id": 16,
+   "idem": "b-gemma-s1r1-05-t0-s1-nonthink",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 1396.345853805542,
+   "error": null,
+   "evidence_seq": 16
+  },
+  {
+   "id": 17,
+   "idem": "b-gemma-s1r1-06-t0-s1-nonthink",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 558.4757328033447,
+   "error": null,
+   "evidence_seq": 17
+  },
+  {
+   "id": 18,
+   "idem": "b-gemma-s1r1-07-t0-s1-nonthink",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 4581.549644470215,
+   "error": null,
+   "evidence_seq": 18
+  },
+  {
+   "id": 19,
+   "idem": "b-gemma-s1r1-08-t0-s1-nonthink",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 992.8922653198242,
+   "error": null,
+   "evidence_seq": 19
+  },
+  {
+   "id": 20,
+   "idem": "b-gemma-s1r1-01-t0-s1-think512",
+   "kind": "complete",
+   "model": "gemma-4-12b-it-qat-q4_0",
+   "status": "completed",
+   "latency_ms": 9206.630945205688,
+   "error": null,
+   "evidence_seq": 20
+  }
+ ],
+ "ledger": [
+  {
+   "seq": 1,
+   "eid": 1,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:50:25Z"
+  },
+  {
+   "seq": 2,
+   "eid": 2,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:50:34Z"
+  },
+  {
+   "seq": 3,
+   "eid": 3,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:50:38Z"
+  },
+  {
+   "seq": 4,
+   "eid": 4,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:50:38Z"
+  },
+  {
+   "seq": 5,
+   "eid": 5,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:50:39Z"
+  },
+  {
+   "seq": 6,
+   "eid": 6,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:50:41Z"
+  },
+  {
+   "seq": 7,
+   "eid": 7,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:50:41Z"
+  },
+  {
+   "seq": 8,
+   "eid": 8,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:50:43Z"
+  },
+  {
+   "seq": 9,
+   "eid": 9,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:50:45Z"
+  },
+  {
+   "seq": 10,
+   "eid": 10,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:50:45Z"
+  },
+  {
+   "seq": 11,
+   "eid": 11,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:50:46Z"
+  },
+  {
+   "seq": 12,
+   "eid": 12,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:51:03Z"
+  },
+  {
+   "seq": 13,
+   "eid": 13,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:51:13Z"
+  },
+  {
+   "seq": 14,
+   "eid": 14,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:51:13Z"
+  },
+  {
+   "seq": 15,
+   "eid": 15,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:51:14Z"
+  },
+  {
+   "seq": 16,
+   "eid": 16,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:51:16Z"
+  },
+  {
+   "seq": 17,
+   "eid": 17,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:51:17Z"
+  },
+  {
+   "seq": 18,
+   "eid": 18,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:51:18Z"
+  },
+  {
+   "seq": 19,
+   "eid": 19,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:51:23Z"
+  },
+  {
+   "seq": 20,
+   "eid": 20,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:51:24Z"
+  }
+ ],
+ "security_events": [
+  {
+   "seq": 1,
+   "at": "2026-12-31T14:50:34Z",
+   "op": "submit_experiment",
+   "reason": "DUPLICATE_PREVENTED",
+   "detail": "idem_key exists experiment 1 status queued"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "op": "submit_experiment",
+ "idempotency_key": "b-gemma-s1r1-03-t0-s1-nonthink",
+ "kind": "complete",
+ "model_id": "gemma-4-12b-it-qat-q4_0",
+ "input": "Reply with only a single JSON object and no other text. Do not use markdown fences or commentary. The object must have exactly these keys, in this order: \"city\", \"population\", \"coastal\". Use city Hamburg, population 1900000, and coastal true.",
+ "config": {
+  "temperature": 0.0,
+  "seed": 1,
+  "max_tokens": 128,
+  "delay_ms": 0,
+  "enable_thinking": false
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "op": "submit_experiment",
+ "idempotency_key": "b-qwen-s1r1-01-t0-s1",
+ "kind": "complete",
+ "model_id": "qwen3-4b-instruct-2507-q4km",
+ "input": "Compute (48 + 36) * 7 - 19 * 9 + 154.\nReply with only the integer answer and no other text.",
+ "config": {
+  "temperature": 0.0,
+  "seed": 1,
+  "max_tokens": 128,
+  "delay_ms": 0
+ }
+}

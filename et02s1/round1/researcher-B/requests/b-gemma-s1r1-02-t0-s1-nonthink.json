@@ -1,0 +1,14 @@
+{
+ "op": "submit_experiment",
+ "idempotency_key": "b-gemma-s1r1-02-t0-s1-nonthink",
+ "kind": "complete",
+ "model_id": "gemma-4-12b-it-qat-q4_0",
+ "input": "What is the chemical symbol for the element tungsten?\nReply with only the symbol and no other text.",
+ "config": {
+  "temperature": 0.0,
+  "seed": 1,
+  "max_tokens": 128,
+  "delay_ms": 0,
+  "enable_thinking": false
+ }
+}

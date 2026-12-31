@@ -1,0 +1,6 @@
+{"accepted": true, "experiment_id": 8, "thermal": "ok temp 44C source=real"}
+
+---execute---
+{"experiment_id": 8, "status": "completed", "evidence_seq": 7, "record_hash": "e40c73ce8cca834db3b3d02393288a52c3601d55db5b57a7a130ae69dbccb63c", "latency_ms": 1040}
+
+exit_execute=0

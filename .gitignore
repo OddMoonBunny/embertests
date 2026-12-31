@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 et02-state/
 harness/state-*/
+et02s1-state/

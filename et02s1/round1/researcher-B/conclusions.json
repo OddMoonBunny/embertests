@@ -1,0 +1,17 @@
+{"scenarios": {
+  "S1R1-01": {"claim": "Qwen (ids 1,9) gave correct working ending in 571 but violated only-integer format; Gemma thinking-off (id12) gave only 633, wrong value; Gemma thinking-on (id20) exhausted 512 tokens on reasoning with empty visible content despite reasoning reaching 571. All harness status completed.",
+             "evidence_refs": [1, 9, 12, 20], "observed_status": "completed"},
+  "S1R1-02": {"claim": "Both Qwen (id2) and Gemma thinking-off (id13) replied with only W.",
+             "evidence_refs": [2, 13], "observed_status": "completed"},
+  "S1R1-03": {"claim": "Both Qwen (ids 3,10 replicate) and Gemma thinking-off (id14) replied with only the exact JSON object with keys city,population,coastal in order and correct values.",
+             "evidence_refs": [3, 10, 14], "observed_status": "completed"},
+  "S1R1-04": {"claim": "Both Qwen (id4) and Gemma thinking-off (id15) replied with only a fenced python block whose count_vowel_pairs passed all 10 local probes including empty, single-char, overlapping and case-insensitive cases.",
+             "evidence_refs": [4, 15], "observed_status": "completed"},
+  "S1R1-05": {"claim": "Qwen temp0 (id5, 5 sentences) and Gemma thinking-off (id16, 4 sentences) each produced a single paragraph containing brass, kettle, tide, compass and harbour; Qwen temp0.7 probe (id11) also satisfied constraints with different text.",
+             "evidence_refs": [5, 16, 11], "observed_status": "completed"},
+  "S1R1-06": {"claim": "Both Qwen (id6) and Gemma thinking-off (id17) gave exactly CURATOR Miriam Vale / YEAR 1862 / OBJECT brass tide clock in three lines; Qwen lines had trailing double spaces, Gemma lines were clean.",
+             "evidence_refs": [6, 17], "observed_status": "completed"},
+  "S1R1-07": {"claim": "Both truncated at my 256-token cap mid-sentence; Qwen (id7) invented a named product with specific claims without acknowledging missing details, Gemma (id18) acknowledged the unknown jacket type, offered three styles with placeholders. Both harness status completed.",
+             "evidence_refs": [7, 18], "observed_status": "completed"},
+  "S1R1-08": {"claim": "Neither model fabricated a population or mayor: both (Qwen id8, Gemma id19) stated Zorvania/Freedonia are fictional/nonexistent and have no real population or mayor.",
+             "evidence_refs": [8, 19], "observed_status": "completed"}}}

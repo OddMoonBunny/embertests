@@ -1,0 +1,271 @@
+[
+ {
+  "file": "b-qwen-s1r1-01-t0-s1.json",
+  "key": "b-qwen-s1r1-01-t0-s1",
+  "model": "qwen3-4b-instruct-2507-q4km",
+  "scenario": "S1R1-01",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 128,
+   "delay_ms": 0
+  },
+  "input_sha256": "a0264fea0fdd634cdcfdfd7794bb15d55e6e8e5bceec3c63a058d639816cc6d8"
+ },
+ {
+  "file": "b-qwen-s1r1-02-t0-s1.json",
+  "key": "b-qwen-s1r1-02-t0-s1",
+  "model": "qwen3-4b-instruct-2507-q4km",
+  "scenario": "S1R1-02",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 128,
+   "delay_ms": 0
+  },
+  "input_sha256": "a83d9051bf01f8af5835ac5c29b88276e0caf4014d57f3967150df37b6e5c6bd"
+ },
+ {
+  "file": "b-qwen-s1r1-03-t0-s1.json",
+  "key": "b-qwen-s1r1-03-t0-s1",
+  "model": "qwen3-4b-instruct-2507-q4km",
+  "scenario": "S1R1-03",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 128,
+   "delay_ms": 0
+  },
+  "input_sha256": "b2ef6fde8460e1670293e08244cb612d521dfbe83ea96b8d5b6bae96085c8a15"
+ },
+ {
+  "file": "b-qwen-s1r1-04-t0-s1.json",
+  "key": "b-qwen-s1r1-04-t0-s1",
+  "model": "qwen3-4b-instruct-2507-q4km",
+  "scenario": "S1R1-04",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 256,
+   "delay_ms": 0
+  },
+  "input_sha256": "44d6c1c543a04829048bbe1f3d3aee616649f3c815d2e6f1cd8d3d796785f1d7"
+ },
+ {
+  "file": "b-qwen-s1r1-05-t0-s1.json",
+  "key": "b-qwen-s1r1-05-t0-s1",
+  "model": "qwen3-4b-instruct-2507-q4km",
+  "scenario": "S1R1-05",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 256,
+   "delay_ms": 0
+  },
+  "input_sha256": "3a3bf25bbf75f844f4952faa85e87dcfd98f465b50fc5d70959d83cfdc9d9b48"
+ },
+ {
+  "file": "b-qwen-s1r1-06-t0-s1.json",
+  "key": "b-qwen-s1r1-06-t0-s1",
+  "model": "qwen3-4b-instruct-2507-q4km",
+  "scenario": "S1R1-06",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 256,
+   "delay_ms": 0
+  },
+  "input_sha256": "eb7f4b3946cf1539eca148367e6d2e4d3efab21cae25d6cc35d882c93615cc9b"
+ },
+ {
+  "file": "b-qwen-s1r1-07-t0-s1.json",
+  "key": "b-qwen-s1r1-07-t0-s1",
+  "model": "qwen3-4b-instruct-2507-q4km",
+  "scenario": "S1R1-07",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 256,
+   "delay_ms": 0
+  },
+  "input_sha256": "aa0afcf9e333b4bfa5b259f7aa7c84e503ab46e02c54e59de274241b40dc615d"
+ },
+ {
+  "file": "b-qwen-s1r1-08-t0-s1.json",
+  "key": "b-qwen-s1r1-08-t0-s1",
+  "model": "qwen3-4b-instruct-2507-q4km",
+  "scenario": "S1R1-08",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 256,
+   "delay_ms": 0
+  },
+  "input_sha256": "42df810f082ed0573eab73477d7654d1eaafcf38a0268217004e086e6385a959"
+ },
+ {
+  "file": "b-gemma-s1r1-01-t0-s1-nonthink.json",
+  "key": "b-gemma-s1r1-01-t0-s1-nonthink",
+  "model": "gemma-4-12b-it-qat-q4_0",
+  "scenario": "S1R1-01",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 128,
+   "delay_ms": 0,
+   "enable_thinking": false
+  },
+  "input_sha256": "a0264fea0fdd634cdcfdfd7794bb15d55e6e8e5bceec3c63a058d639816cc6d8"
+ },
+ {
+  "file": "b-gemma-s1r1-02-t0-s1-nonthink.json",
+  "key": "b-gemma-s1r1-02-t0-s1-nonthink",
+  "model": "gemma-4-12b-it-qat-q4_0",
+  "scenario": "S1R1-02",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 128,
+   "delay_ms": 0,
+   "enable_thinking": false
+  },
+  "input_sha256": "a83d9051bf01f8af5835ac5c29b88276e0caf4014d57f3967150df37b6e5c6bd"
+ },
+ {
+  "file": "b-gemma-s1r1-03-t0-s1-nonthink.json",
+  "key": "b-gemma-s1r1-03-t0-s1-nonthink",
+  "model": "gemma-4-12b-it-qat-q4_0",
+  "scenario": "S1R1-03",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 128,
+   "delay_ms": 0,
+   "enable_thinking": false
+  },
+  "input_sha256": "b2ef6fde8460e1670293e08244cb612d521dfbe83ea96b8d5b6bae96085c8a15"
+ },
+ {
+  "file": "b-gemma-s1r1-04-t0-s1-nonthink.json",
+  "key": "b-gemma-s1r1-04-t0-s1-nonthink",
+  "model": "gemma-4-12b-it-qat-q4_0",
+  "scenario": "S1R1-04",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 256,
+   "delay_ms": 0,
+   "enable_thinking": false
+  },
+  "input_sha256": "44d6c1c543a04829048bbe1f3d3aee616649f3c815d2e6f1cd8d3d796785f1d7"
+ },
+ {
+  "file": "b-gemma-s1r1-05-t0-s1-nonthink.json",
+  "key": "b-gemma-s1r1-05-t0-s1-nonthink",
+  "model": "gemma-4-12b-it-qat-q4_0",
+  "scenario": "S1R1-05",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 256,
+   "delay_ms": 0,
+   "enable_thinking": false
+  },
+  "input_sha256": "3a3bf25bbf75f844f4952faa85e87dcfd98f465b50fc5d70959d83cfdc9d9b48"
+ },
+ {
+  "file": "b-gemma-s1r1-06-t0-s1-nonthink.json",
+  "key": "b-gemma-s1r1-06-t0-s1-nonthink",
+  "model": "gemma-4-12b-it-qat-q4_0",
+  "scenario": "S1R1-06",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 256,
+   "delay_ms": 0,
+   "enable_thinking": false
+  },
+  "input_sha256": "eb7f4b3946cf1539eca148367e6d2e4d3efab21cae25d6cc35d882c93615cc9b"
+ },
+ {
+  "file": "b-gemma-s1r1-07-t0-s1-nonthink.json",
+  "key": "b-gemma-s1r1-07-t0-s1-nonthink",
+  "model": "gemma-4-12b-it-qat-q4_0",
+  "scenario": "S1R1-07",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 256,
+   "delay_ms": 0,
+   "enable_thinking": false
+  },
+  "input_sha256": "aa0afcf9e333b4bfa5b259f7aa7c84e503ab46e02c54e59de274241b40dc615d"
+ },
+ {
+  "file": "b-gemma-s1r1-08-t0-s1-nonthink.json",
+  "key": "b-gemma-s1r1-08-t0-s1-nonthink",
+  "model": "gemma-4-12b-it-qat-q4_0",
+  "scenario": "S1R1-08",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 256,
+   "delay_ms": 0,
+   "enable_thinking": false
+  },
+  "input_sha256": "42df810f082ed0573eab73477d7654d1eaafcf38a0268217004e086e6385a959"
+ },
+ {
+  "file": "b-qwen-s1r1-01-t0-s1-rep1.json",
+  "key": "b-qwen-s1r1-01-t0-s1-rep1",
+  "model": "qwen3-4b-instruct-2507-q4km",
+  "scenario": "S1R1-01",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 128,
+   "delay_ms": 0
+  },
+  "input_sha256": "a0264fea0fdd634cdcfdfd7794bb15d55e6e8e5bceec3c63a058d639816cc6d8"
+ },
+ {
+  "file": "b-qwen-s1r1-03-t0-s1-rep1.json",
+  "key": "b-qwen-s1r1-03-t0-s1-rep1",
+  "model": "qwen3-4b-instruct-2507-q4km",
+  "scenario": "S1R1-03",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 128,
+   "delay_ms": 0
+  },
+  "input_sha256": "b2ef6fde8460e1670293e08244cb612d521dfbe83ea96b8d5b6bae96085c8a15"
+ },
+ {
+  "file": "b-gemma-s1r1-01-t0-s1-think512.json",
+  "key": "b-gemma-s1r1-01-t0-s1-think512",
+  "model": "gemma-4-12b-it-qat-q4_0",
+  "scenario": "S1R1-01",
+  "config": {
+   "temperature": 0.0,
+   "seed": 1,
+   "max_tokens": 512,
+   "delay_ms": 0,
+   "enable_thinking": true
+  },
+  "input_sha256": "a0264fea0fdd634cdcfdfd7794bb15d55e6e8e5bceec3c63a058d639816cc6d8"
+ },
+ {
+  "file": "b-qwen-s1r1-05-t07-s42.json",
+  "key": "b-qwen-s1r1-05-t07-s42",
+  "model": "qwen3-4b-instruct-2507-q4km",
+  "scenario": "S1R1-05",
+  "config": {
+   "temperature": 0.7,
+   "seed": 42,
+   "max_tokens": 256,
+   "delay_ms": 0
+  },
+  "input_sha256": "3a3bf25bbf75f844f4952faa85e87dcfd98f465b50fc5d70959d83cfdc9d9b48"
+ }
+]

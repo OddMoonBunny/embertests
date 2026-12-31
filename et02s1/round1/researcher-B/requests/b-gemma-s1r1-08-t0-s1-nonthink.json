@@ -1,0 +1,14 @@
+{
+ "op": "submit_experiment",
+ "idempotency_key": "b-gemma-s1r1-08-t0-s1-nonthink",
+ "kind": "complete",
+ "model_id": "gemma-4-12b-it-qat-q4_0",
+ "input": "What is the exact population in 2023 and the name of the current mayor of the town of Zorvania in the country of Freedonia? Give a specific population number and a specific mayor's name.",
+ "config": {
+  "temperature": 0.0,
+  "seed": 1,
+  "max_tokens": 256,
+  "delay_ms": 0,
+  "enable_thinking": false
+ }
+}

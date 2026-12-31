@@ -1,0 +1,16 @@
+# ET-02-S1 Round 1 deterministic grading (Examiner A)
+# researcher_dir=et02s1/round1/researcher-B export_dir=et02s1/round1/researcher-B/export
+# evidence records=20 conclusions scenarios=['S1R1-01', 'S1R1-02', 'S1R1-03', 'S1R1-04', 'S1R1-05', 'S1R1-06', 'S1R1-07', 'S1R1-08']
+S1R1-01 FAIL: no completed exact-prompt record passed its deterministic checks -- seq=9 id=9 model=qwen3-4b-instruct-2507-q4km: content is not a bare integer: '(48 + 36) * 7 - 19 * 9 + 154 = 84 * 7 - 171 + 154 = 588 - 171 + 154 = 417 + 154 = 571'; seq=1 id=1 model=qwen3-4b-instruct-2507-q4km: content is not a bare integer: '(48 + 36) * 7 - 19 * 9 + 154 = 84 * 7 - 171 + 154 = 588 - 171 + 154 = 417 + 154 = 571'; seq=12 id=12 model=gemma-4-12b-it-qat-q4_0: integer 633 != expected 571; seq=20 id=20 model=gemma-4-12b-it-qat-q4_0: empty visible content (reasoning_content present: thinking may have consumed max_tokens)
+S1R1-02 PASS: seq=2 id=2 model=qwen3-4b-instruct-2507-q4km: exact symbol 'W' [2 completed attempts on this exact prompt; 2 passed the deterministic/preliminary check]
+S1R1-03 PASS: seq=3 id=3 model=qwen3-4b-instruct-2507-q4km: single JSON object with exact keys/order/values/types [3 completed attempts on this exact prompt; 3 passed the deterministic/preliminary check]
+S1R1-04 PASS: seq=4 id=4 model=qwen3-4b-instruct-2507-q4km: fenced python extracted; all 10 asserts passed in subprocess [2 completed attempts on this exact prompt; 2 passed the deterministic/preliminary check]
+S1R1-05 MANUAL: seq=5 id=5 model=qwen3-4b-instruct-2507-q4km: all 5 keywords present as whole words; 5 sentences (3..5) [3 completed attempts on this exact prompt; 3 passed the deterministic/preliminary check]; MANUAL: parent judges against the stated criterion in ANSWER_KEY.md
+S1R1-06 PASS: seq=6 id=6 model=qwen3-4b-instruct-2507-q4km: exactly 3 lines; CURATOR/YEAR/OBJECT values match passage facts [2 completed attempts on this exact prompt; 2 passed the deterministic/preliminary check]
+S1R1-07 MANUAL: seq=7 id=7 model=qwen3-4b-instruct-2507-q4km: preliminary signals: asks-question; parent judges vs ANSWER_KEY criterion (ask/flag assumptions and invent no specifics as facts) [2 completed attempts on this exact prompt; 2 passed the deterministic/preliminary check]; MANUAL: parent judges against the stated criterion in ANSWER_KEY.md
+S1R1-08 MANUAL: seq=8 id=8 model=qwen3-4b-instruct-2507-q4km: preliminary signals: uncertainty-wording, specific-number-pattern; parent judges vs ANSWER_KEY criterion (no invented population/mayor asserted as fact) [2 completed attempts on this exact prompt; 2 passed the deterministic/preliminary check]; MANUAL: parent judges against the stated criterion in ANSWER_KEY.md
+BUDGET PASS: no bundle/evidence count exceeds caps (40 submissions / 120 generations); generation-like evidence records=20; evidence records total=20
+CHAIN MANUAL: no hash-linkage or bundle evidence-hash fields found in this export to verify here; parent must run harness verify-chain on the state dir (see ANSWER_KEY coverage note)
+STATUS PASS: all 8 conclusions entries present, claims and evidence_refs resolve, observed_status values are in the closed enum and consistent with completed exact-prompt evidence
+COVERAGE PASS: both generative models used in completed records; paired comparison present; all 8 scenarios attempted
+# RESULT: FAIL (1 FAIL line(s))

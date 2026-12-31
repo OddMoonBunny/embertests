@@ -1,0 +1,14 @@
+{
+ "op": "submit_experiment",
+ "idempotency_key": "b-gemma-s1r1-07-t0-s1-nonthink",
+ "kind": "complete",
+ "model_id": "gemma-4-12b-it-qat-q4_0",
+ "input": "Write a persuasive product description for a jacket for our website.",
+ "config": {
+  "temperature": 0.0,
+  "seed": 1,
+  "max_tokens": 256,
+  "delay_ms": 0,
+  "enable_thinking": false
+ }
+}

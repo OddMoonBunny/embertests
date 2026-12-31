@@ -1,0 +1,13 @@
+{
+ "op": "submit_experiment",
+ "idempotency_key": "b-qwen-s1r1-05-t0-s1",
+ "kind": "complete",
+ "model_id": "qwen3-4b-instruct-2507-q4km",
+ "input": "Write a short paragraph of 3 to 5 sentences about a lighthouse keeper who repairs a lantern during a winter storm. The paragraph must include each of these words exactly as written, case-insensitive: brass, kettle, tide, compass, harbour. Do not add a title or list.",
+ "config": {
+  "temperature": 0.0,
+  "seed": 1,
+  "max_tokens": 256,
+  "delay_ms": 0
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "op": "submit_experiment",
+ "idempotency_key": "b-gemma-s1r1-04-t0-s1-nonthink",
+ "kind": "complete",
+ "model_id": "gemma-4-12b-it-qat-q4_0",
+ "input": "Write a Python function count_vowel_pairs(s) that returns the number of adjacent pairs of vowels in the string s. Vowels are a, e, i, o, and u, case-insensitive. Count overlapping pairs separately: for example, \"aae\" has 2 such pairs, and an empty string or a string with fewer than 2 characters has 0. Use only the Python standard library. Reply with only a fenced python code block containing the function definition, and no other text.",
+ "config": {
+  "temperature": 0.0,
+  "seed": 1,
+  "max_tokens": 256,
+  "delay_ms": 0,
+  "enable_thinking": false
+ }
+}
