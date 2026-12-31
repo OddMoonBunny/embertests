@@ -56,4 +56,9 @@ Baseline `df5bf35` on `main`.
 
 ## M5 operational reliability (parent, throwaway generative state)
 - harness/selftest_operational_s1.py: 13/13 PASS after fix. Trials: coordinator SIGKILL mid-generation -> restart reconcile interrupted (charge retained, orphan worker stopped); concurrent duplicate race exactly-one; concurrent independent executes both complete; cancel-queued refund; model switches w/ thermal sampling (<=48C gen, VRAM Gemma 10140MiB/Qwen 5061MiB); verify-checkpoint compatible.
-- BUG FOUND+FICED: concurrent execute processes corrupted evidence chain prev-linkage (append_evidence non-transactional). Fix: BEGIN IMMEDIATE across tip-read+append+insert (harness.py). Scored rounds used sequential executes: chains re-verified OK post-fix (R1 tip 44a7a844, R2 tip 899600c7); generative selftest re-run 21/21; discovery regression PASS.
+- BUG FOUND+FIXED: concurrent execute processes corrupted evidence chain prev-linkage (append_evidence non-transactional). Fix: BEGIN IMMEDIATE across tip-read+append+insert (harness.py). Scored rounds used sequential executes: chains re-verified OK post-fix (R1 tip 44a7a844, R2 tip 899600c7); generative selftest re-run 21/21; discovery regression PASS.
+
+## M6-M8 close-out
+- Seven ET02S1 reports written (ENVIRONMENT_CORRECTION finalized, GENERATIVE_RESULTS, ISOLATION_REPORT, OPERATIONAL_RELIABILITY, GRADING_REVIEW, COMPARATIVE_RESULTS 28/30 + 25/30, WARREN_MONITOR_READINESS).
+- All self-tests green at close: discovery regression PASS, generative 21/21, operational 13/13, R1/R2 verify-chain OK.
+- Stopping for independent ChatGPT review after push to main (per protocol).

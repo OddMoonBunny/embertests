@@ -137,5 +137,9 @@ tamper detection; thermal under load (≤51 °C observed, stop at 85 °C).
   the desktop is busy. Load warnings: control-looking tokens `'</s>'`,
   `'<|tool_response>'` overridden; prompt sharing disabled (sliding window).
 
-Status: M0–M2 complete. M3 grading review and M4–M8 rounds follow; this
-file is finalized with the seven-report set at commit time.
+Status: **complete**. M3 grading review (`ET02S1_GRADING_REVIEW.md`),
+M4 generative rounds both directions (`ET02S1_GENERATIVE_RESULTS.md`),
+M5 operational completion (`ET02S1_OPERATIONAL_RELIABILITY.md`, incl. a
+second harness bug found+fixed: concurrent-execute evidence-chain race),
+and M6–M8 comparative/readiness reports all finalized in the seven-report
+set committed to `main` for independent ChatGPT review. Stop point reached.
