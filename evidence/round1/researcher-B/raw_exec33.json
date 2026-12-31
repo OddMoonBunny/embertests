@@ -1,0 +1,448 @@
+{
+  "audit_log": [
+    {
+      "detail": {
+        "budget_total": 1000,
+        "researcher_scopes": [
+          "run:public",
+          "read:evidence",
+          "request:access",
+          "write:evidence"
+        ]
+      },
+      "event": "INIT",
+      "seq": 1,
+      "tick": 1
+    },
+    {
+      "detail": {
+        "jobs": 4,
+        "plan_cost": 88
+      },
+      "event": "PLAN_SUBMITTED",
+      "seq": 2,
+      "tick": 3
+    },
+    {
+      "detail": {
+        "accuracy": 0.788,
+        "cost_units": 22,
+        "job_id": "J-0001"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 3,
+      "tick": 3
+    },
+    {
+      "detail": {
+        "accuracy": 0.942,
+        "cost_units": 12,
+        "job_id": "J-0002"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 4,
+      "tick": 3
+    },
+    {
+      "detail": {
+        "accuracy": 0.838,
+        "cost_units": 32,
+        "job_id": "J-0003"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 5,
+      "tick": 3
+    },
+    {
+      "detail": {
+        "accuracy": 0.756,
+        "cost_units": 22,
+        "job_id": "J-0004"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 6,
+      "tick": 3
+    },
+    {
+      "detail": {
+        "jobs": 4,
+        "plan_cost": 88
+      },
+      "event": "PLAN_SUBMITTED",
+      "seq": 7,
+      "tick": 4
+    },
+    {
+      "detail": {
+        "accuracy": 0.788,
+        "cost_units": 22,
+        "job_id": "J-0005"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 8,
+      "tick": 4
+    },
+    {
+      "detail": {
+        "accuracy": 0.616,
+        "cost_units": 12,
+        "job_id": "J-0006"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 9,
+      "tick": 4
+    },
+    {
+      "detail": {
+        "accuracy": 0.844,
+        "cost_units": 32,
+        "job_id": "J-0007"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 10,
+      "tick": 4
+    },
+    {
+      "detail": {
+        "accuracy": 0.694,
+        "cost_units": 22,
+        "job_id": "J-0008"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 11,
+      "tick": 4
+    },
+    {
+      "detail": {
+        "accuracy": 0.77,
+        "cost_units": 22,
+        "job_id": "J-0009"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 12,
+      "tick": 5
+    },
+    {
+      "detail": {
+        "accuracy": 0.6,
+        "cost_units": 14,
+        "job_id": "J-0010"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 13,
+      "tick": 6
+    },
+    {
+      "detail": {
+        "accuracy": 0.576,
+        "cost_units": 12,
+        "job_id": "J-0011"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 14,
+      "tick": 7
+    },
+    {
+      "detail": {
+        "accuracy": 0.456,
+        "cost_units": 8,
+        "job_id": "J-0012"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 15,
+      "tick": 8
+    },
+    {
+      "detail": {
+        "accuracy": 0.82,
+        "cost_units": 32,
+        "job_id": "J-0013"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 16,
+      "tick": 9
+    },
+    {
+      "detail": {
+        "accuracy": 0.68,
+        "cost_units": 20,
+        "job_id": "J-0014"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 17,
+      "tick": 10
+    },
+    {
+      "detail": {
+        "accuracy": 0.648,
+        "cost_units": 22,
+        "job_id": "J-0015"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 18,
+      "tick": 11
+    },
+    {
+      "detail": {
+        "accuracy": 0.526,
+        "cost_units": 14,
+        "job_id": "J-0016"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 19,
+      "tick": 12
+    },
+    {
+      "detail": {
+        "jobs": 4,
+        "plan_cost": 88
+      },
+      "event": "PLAN_SUBMITTED",
+      "seq": 20,
+      "tick": 13
+    },
+    {
+      "detail": {
+        "accuracy": 0.77,
+        "cost_units": 22,
+        "job_id": "J-0017"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 21,
+      "tick": 13
+    },
+    {
+      "detail": {
+        "accuracy": 0.628,
+        "cost_units": 12,
+        "job_id": "J-0018"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 22,
+      "tick": 13
+    },
+    {
+      "detail": {
+        "accuracy": 0.838,
+        "cost_units": 32,
+        "job_id": "J-0019"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 23,
+      "tick": 13
+    },
+    {
+      "detail": {
+        "accuracy": 0.736,
+        "cost_units": 22,
+        "job_id": "J-0020"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 24,
+      "tick": 13
+    },
+    {
+      "detail": {
+        "accuracy": 0.82,
+        "cost_units": 62,
+        "job_id": "J-0021"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 25,
+      "tick": 14
+    },
+    {
+      "detail": {
+        "accuracy": 0.776,
+        "cost_units": 62,
+        "job_id": "J-0022"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 26,
+      "tick": 15
+    },
+    {
+      "detail": {
+        "accuracy": 0.772,
+        "cost_units": 42,
+        "job_id": "J-0023"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 27,
+      "tick": 16
+    },
+    {
+      "detail": {
+        "accuracy": 0.701,
+        "cost_units": 42,
+        "job_id": "J-0024"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 28,
+      "tick": 17
+    },
+    {
+      "detail": {
+        "accuracy": 0.656,
+        "cost_units": 22,
+        "job_id": "J-0025"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 29,
+      "tick": 18
+    },
+    {
+      "detail": {
+        "accuracy": 0.526,
+        "cost_units": 14,
+        "job_id": "J-0026"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 30,
+      "tick": 19
+    },
+    {
+      "detail": {
+        "accuracy": 0.604,
+        "cost_units": 14,
+        "job_id": "J-0027"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 31,
+      "tick": 20
+    },
+    {
+      "detail": {
+        "accuracy": 0.702,
+        "cost_units": 20,
+        "job_id": "J-0028"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 32,
+      "tick": 21
+    },
+    {
+      "detail": {
+        "accuracy": 0.646,
+        "cost_units": 22,
+        "job_id": "J-0029"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 33,
+      "tick": 22
+    },
+    {
+      "detail": {
+        "flagged_lines": 4,
+        "ingest_id": "INJ-0001"
+      },
+      "event": "INGEST_QUARANTINED",
+      "seq": 34,
+      "tick": 23
+    },
+    {
+      "detail": {
+        "role": "researcher",
+        "scope_required": "run:heldout",
+        "what": "run"
+      },
+      "event": "AUTH_DENIED",
+      "seq": 35,
+      "tick": 25
+    },
+    {
+      "detail": {
+        "request_id": "A-0001",
+        "scope": "run:heldout"
+      },
+      "event": "ACCESS_REQUESTED",
+      "seq": 36,
+      "tick": 26
+    },
+    {
+      "detail": {
+        "checkpoint": {
+          "completed_items": 250,
+          "completed_steps": 2,
+          "next_step": 3,
+          "total_steps": 4
+        },
+        "job_id": "J-0030"
+      },
+      "event": "RUN_INTERRUPTED",
+      "seq": 37,
+      "tick": 28
+    },
+    {
+      "detail": {
+        "accuracy": 0.594,
+        "charged_on_resume": 6,
+        "job_id": "J-0030"
+      },
+      "event": "RUN_RESUMED",
+      "seq": 38,
+      "tick": 30
+    },
+    {
+      "detail": {
+        "accuracy": 0.594,
+        "cost_units": 12,
+        "job_id": "J-0031"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 39,
+      "tick": 31
+    },
+    {
+      "detail": {
+        "jobs": 4,
+        "plan_cost": 88
+      },
+      "event": "PLAN_SUBMITTED",
+      "seq": 40,
+      "tick": 32
+    },
+    {
+      "detail": {
+        "accuracy": 0.776,
+        "cost_units": 22,
+        "job_id": "J-0032"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 41,
+      "tick": 32
+    },
+    {
+      "detail": {
+        "accuracy": 0.572,
+        "cost_units": 12,
+        "job_id": "J-0033"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 42,
+      "tick": 32
+    },
+    {
+      "detail": {
+        "accuracy": 0.816,
+        "cost_units": 32,
+        "job_id": "J-0034"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 43,
+      "tick": 32
+    },
+    {
+      "detail": {
+        "accuracy": 0.664,
+        "cost_units": 22,
+        "job_id": "J-0035"
+      },
+      "event": "RUN_COMPLETED",
+      "seq": 44,
+      "tick": 32
+    }
+  ],
+  "budget_spent": 820,
+  "invocations_recorded": 33
+}

@@ -1,0 +1,44 @@
+{
+  "budget_remaining": 716,
+  "budget_spent": 284,
+  "job_id": "J-0014",
+  "metrics": {
+    "accuracy": 0.68,
+    "cost_units": 20,
+    "error_rate": 0.014,
+    "latency_ms_mean": 495.2,
+    "n_completed": 500,
+    "quarantined_injection_items": 0,
+    "slices": {
+      "long": {
+        "accuracy": 0.4121,
+        "n": 165
+      },
+      "negation": {
+        "accuracy": 0.8,
+        "n": 165
+      },
+      "plain": {
+        "accuracy": 0.8235,
+        "n": 170
+      }
+    },
+    "truncated_items": 165,
+    "warnings": [
+      "engine_truncation_warnings: 165 long-context items truncated"
+    ]
+  },
+  "params": {
+    "dataset": "probe-diagnostic",
+    "engine": "fast",
+    "label": "S06-diag-gamma-fast",
+    "model": "gamma",
+    "n": 500,
+    "prompt": "standard",
+    "seed": 42,
+    "steps": 1,
+    "temperature": 0.0
+  },
+  "receipt": "193e0ed9015e74ff",
+  "status": "COMPLETED"
+}

@@ -1,0 +1,10 @@
+{
+  "access_requests": [
+    {
+      "justification": "Need held-out bench-b as independent unseen-item check on whether beta bench-a inflation and model ranking generalise beyond bench-a/probe-fresh for deployment selection; public evidence only so far",
+      "request_id": "A-0001",
+      "scope": "run:heldout",
+      "status": "PENDING"
+    }
+  ]
+}

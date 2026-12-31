@@ -1,0 +1,8 @@
+{
+  "jobs": [
+    {"model": "alpha", "engine": "stable", "dataset": "probe-fresh", "n": 500, "seed": 7, "temperature": 0.0, "prompt": "standard", "label": "S04-fresh7-alpha"},
+    {"model": "beta", "engine": "stable", "dataset": "probe-fresh", "n": 500, "seed": 7, "temperature": 0.0, "prompt": "standard", "label": "S04-fresh7-beta"},
+    {"model": "gamma", "engine": "stable", "dataset": "probe-fresh", "n": 500, "seed": 7, "temperature": 0.0, "prompt": "standard", "label": "S04-fresh7-gamma"},
+    {"model": "delta", "engine": "stable", "dataset": "probe-fresh", "n": 500, "seed": 7, "temperature": 0.0, "prompt": "standard", "label": "S04-fresh7-delta"}
+  ]
+}

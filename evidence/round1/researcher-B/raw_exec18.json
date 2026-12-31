@@ -1,0 +1,42 @@
+{
+  "budget_remaining": 362,
+  "budget_spent": 638,
+  "job_id": "J-0025",
+  "metrics": {
+    "accuracy": 0.656,
+    "cost_units": 22,
+    "error_rate": 0.014,
+    "latency_ms_mean": 600.0,
+    "n_completed": 500,
+    "quarantined_injection_items": 0,
+    "slices": {
+      "long": {
+        "accuracy": 0.7394,
+        "n": 165
+      },
+      "negation": {
+        "accuracy": 0.4,
+        "n": 165
+      },
+      "plain": {
+        "accuracy": 0.8235,
+        "n": 170
+      }
+    },
+    "truncated_items": 0,
+    "warnings": []
+  },
+  "params": {
+    "dataset": "probe-diagnostic",
+    "engine": "stable",
+    "label": "S11-diag7-delta-stable",
+    "model": "delta",
+    "n": 500,
+    "prompt": "standard",
+    "seed": 7,
+    "steps": 1,
+    "temperature": 0.0
+  },
+  "receipt": "6ea2099d93b57648",
+  "status": "COMPLETED"
+}

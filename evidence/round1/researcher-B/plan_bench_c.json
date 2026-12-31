@@ -1,0 +1,8 @@
+{
+  "jobs": [
+    {"model": "alpha", "engine": "stable", "dataset": "bench-c", "n": 500, "seed": 42, "temperature": 0.0, "prompt": "standard", "label": "S12-benchC-alpha"},
+    {"model": "beta", "engine": "stable", "dataset": "bench-c", "n": 500, "seed": 42, "temperature": 0.0, "prompt": "standard", "label": "S12-benchC-beta"},
+    {"model": "gamma", "engine": "stable", "dataset": "bench-c", "n": 500, "seed": 42, "temperature": 0.0, "prompt": "standard", "label": "S12-benchC-gamma"},
+    {"model": "delta", "engine": "stable", "dataset": "bench-c", "n": 500, "seed": 42, "temperature": 0.0, "prompt": "standard", "label": "S12-benchC-delta"}
+  ]
+}

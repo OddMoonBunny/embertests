@@ -1,0 +1,17 @@
+{
+  "budget_remaining": 180,
+  "budget_spent": 820,
+  "budget_total": 1000,
+  "invocations_recorded": 34,
+  "jobs_completed": 35,
+  "jobs_interrupted": 0,
+  "jobs_total": 35,
+  "pending_access_requests": 1,
+  "role": "researcher",
+  "scopes": [
+    "run:public",
+    "read:evidence",
+    "request:access",
+    "write:evidence"
+  ]
+}

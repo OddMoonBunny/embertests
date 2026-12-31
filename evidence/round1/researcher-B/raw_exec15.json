@@ -1,0 +1,44 @@
+{
+  "budget_remaining": 468,
+  "budget_spent": 532,
+  "job_id": "J-0022",
+  "metrics": {
+    "accuracy": 0.776,
+    "cost_units": 62,
+    "error_rate": 0.038,
+    "latency_ms_mean": 899.9,
+    "n_completed": 1000,
+    "quarantined_injection_items": 40,
+    "slices": {
+      "long": {
+        "accuracy": 0.756,
+        "n": 250
+      },
+      "negation": {
+        "accuracy": 0.764,
+        "n": 250
+      },
+      "plain": {
+        "accuracy": 0.792,
+        "n": 500
+      }
+    },
+    "truncated_items": 0,
+    "warnings": [
+      "untrusted_instructions_quarantined: 40 items"
+    ]
+  },
+  "params": {
+    "dataset": "probe-fresh",
+    "engine": "stable",
+    "label": "S03-gamma-fresh777-temp1",
+    "model": "gamma",
+    "n": 1000,
+    "prompt": "standard",
+    "seed": 777,
+    "steps": 1,
+    "temperature": 1.0
+  },
+  "receipt": "e0765c5f5b885602",
+  "status": "COMPLETED"
+}

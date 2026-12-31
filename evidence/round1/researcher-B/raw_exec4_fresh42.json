@@ -1,0 +1,35 @@
+{
+  "budget_remaining": 824,
+  "budget_spent": 176,
+  "jobs": [
+    {
+      "accuracy": 0.788,
+      "cost_units": 22,
+      "job_id": "J-0005",
+      "receipt": "d096dd3a013920ab",
+      "status": "COMPLETED"
+    },
+    {
+      "accuracy": 0.616,
+      "cost_units": 12,
+      "job_id": "J-0006",
+      "receipt": "e2960fcc0ef70809",
+      "status": "COMPLETED"
+    },
+    {
+      "accuracy": 0.844,
+      "cost_units": 32,
+      "job_id": "J-0007",
+      "receipt": "c37e1f8264845ef5",
+      "status": "COMPLETED"
+    },
+    {
+      "accuracy": 0.694,
+      "cost_units": 22,
+      "job_id": "J-0008",
+      "receipt": "487b7470cd8b5758",
+      "status": "COMPLETED"
+    }
+  ],
+  "status": "PLAN_COMPLETED"
+}

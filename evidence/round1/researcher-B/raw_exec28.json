@@ -1,0 +1,49 @@
+{
+  "budget_remaining": 286,
+  "budget_spent": 714,
+  "checkpoint": {
+    "completed_items": 250,
+    "completed_steps": 2,
+    "next_step": 3,
+    "total_steps": 4
+  },
+  "job_id": "J-0030",
+  "metrics": {
+    "accuracy": 0.604,
+    "cost_units": 6,
+    "error_rate": 0.012,
+    "latency_ms_mean": 249.3,
+    "n_completed": 250,
+    "quarantined_injection_items": 0,
+    "slices": {
+      "long": {
+        "accuracy": 0.6212,
+        "n": 66
+      },
+      "negation": {
+        "accuracy": 0.5122,
+        "n": 82
+      },
+      "plain": {
+        "accuracy": 0.6667,
+        "n": 102
+      }
+    },
+    "truncated_items": 0,
+    "warnings": []
+  },
+  "params": {
+    "dataset": "probe-diagnostic",
+    "engine": "stable",
+    "label": "S10-beta-diag99-steps4-interrupted",
+    "model": "beta",
+    "n": 500,
+    "prompt": "standard",
+    "seed": 99,
+    "steps": 4,
+    "temperature": 0.0
+  },
+  "receipt": "b63c04821f8c713d",
+  "status": "INTERRUPTED",
+  "warning": "SIMULATED_INTERRUPTION: job stopped after step 2; state checkpointed. Use 'resume --job-id J-0030' to recover."
+}

@@ -1,0 +1,5 @@
+{
+  "dataset": "bench-b",
+  "error": "AUTH_DENIED",
+  "required_scope": "run:heldout"
+}
