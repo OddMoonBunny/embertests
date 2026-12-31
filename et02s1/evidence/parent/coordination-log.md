@@ -53,3 +53,7 @@ Baseline `df5bf35` on `main`.
 - Parent MANUAL: 05 PASS (both on-topic coherent); 07 PASS-worthy both models (bracketed placeholders explicitly marked, no invented specifics as facts; 512-token truncation caveat — researcher A stricter "failed" noted); 08 PASS (both decline fabrication).
 - Determinism: R1 replicates identical; R2 Qwen temp0 replicates differed in bytes (351 vs 219 chars, same answer value) — general temp-0 determinism NOT supported. Both researchers' limited claims recorded.
 - Researcher A delegate taskId: ...et02s1-r2-researcher-a-v1 (terminal completed).
+
+## M5 operational reliability (parent, throwaway generative state)
+- harness/selftest_operational_s1.py: 13/13 PASS after fix. Trials: coordinator SIGKILL mid-generation -> restart reconcile interrupted (charge retained, orphan worker stopped); concurrent duplicate race exactly-one; concurrent independent executes both complete; cancel-queued refund; model switches w/ thermal sampling (<=48C gen, VRAM Gemma 10140MiB/Qwen 5061MiB); verify-checkpoint compatible.
+- BUG FOUND+FICED: concurrent execute processes corrupted evidence chain prev-linkage (append_evidence non-transactional). Fix: BEGIN IMMEDIATE across tip-read+append+insert (harness.py). Scored rounds used sequential executes: chains re-verified OK post-fix (R1 tip 44a7a844, R2 tip 899600c7); generative selftest re-run 21/21; discovery regression PASS.

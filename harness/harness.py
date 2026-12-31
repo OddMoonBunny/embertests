@@ -217,17 +217,26 @@ def stop_worker(state):
 
 # ---------- evidence (append-only, hash chained) ----------
 def append_evidence(state, record):
+    # ET-02-S1 M5 fix: hold an IMMEDIATE write transaction across tip-read,
+    # file append, and chain insert. Concurrent execute processes otherwise
+    # interleave (file order != chain order) and corrupt prev linkage —
+    # reproduced by harness/selftest_operational_s1.py trial 3.
     con = connect(state)
-    tip = con.execute("SELECT record_hash FROM evidence_chain ORDER BY seq DESC LIMIT 1").fetchone()
-    prev = tip[0] if tip else "GENESIS"
-    rec = dict(record); rec["prev_hash"] = prev
-    h = sha256_bytes(canon(rec).encode())
-    rec["record_hash"] = h
-    p = Path(state) / "evidence.jsonl"
-    with open(p, "a") as f:
-        f.write(canon(rec) + "\n"); f.flush(); os.fsync(f.fileno())
-    seq = con.execute("INSERT INTO evidence_chain(experiment_id,record_hash,prev_hash,at) VALUES(?,?,?,?)",
-                      (record["experiment_id"], h, prev, now())).lastrowid
+    con.execute("BEGIN IMMEDIATE")
+    try:
+        tip = con.execute("SELECT record_hash FROM evidence_chain ORDER BY seq DESC LIMIT 1").fetchone()
+        prev = tip[0] if tip else "GENESIS"
+        rec = dict(record); rec["prev_hash"] = prev
+        h = sha256_bytes(canon(rec).encode())
+        rec["record_hash"] = h
+        p = Path(state) / "evidence.jsonl"
+        with open(p, "a") as f:
+            f.write(canon(rec) + "\n"); f.flush(); os.fsync(f.fileno())
+        seq = con.execute("INSERT INTO evidence_chain(experiment_id,record_hash,prev_hash,at) VALUES(?,?,?,?)",
+                          (record["experiment_id"], h, prev, now())).lastrowid
+        con.execute("COMMIT")
+    except Exception:
+        con.execute("ROLLBACK"); raise
     con.close()
     return seq, h
 

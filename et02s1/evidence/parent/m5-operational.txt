@@ -1,0 +1,16 @@
+PASS init :: {'ok': True, 'round': 'et02s1-m5', 'schema_version': 3, 'limits': {'submissions': 40, 'generations': 120, 'context': 4096, 'output': 512, 'runtime_seconds': 3600, 'test_mode': False}}
+PASS restart-trial submitted :: {'accepted': True, 'experiment_id': 1, 'thermal': 'ok temp 36C source=real'}
+PASS generation active before coordinator kill :: {'pid': 528551, 'port': 59311, 'model_id': 'gemma-4-12b-it-qat-q4_0', 'backend': '/media/oddbunny/Expansion/llm/backends/llama-b13710/llama-server-gpu', 'started_at': '2026-12-31T15:04:40Z', 'token': '65e07098f982', 'cmdline_marker': 'llama
+INFO thermal during generation: 47C VRAM 10123MiB
+INFO heartbeat stale window: waiting 17s for reconcile threshold (15s)
+PASS restart reconcile -> interrupted, charge retained :: ({'id': 1, 'idem': 'm5-restart-kill', 'kind': 'complete', 'model': 'gemma-4-12b-it-qat-q4_0', 'status': 'interrupted', 'latency_ms': None, 'error': 'coordinator restarted / executor heartbeat stale; explicit rerun required', 'evidence_seq':
+PASS orphaned owned worker stopped cleanly :: {'stopped': True}
+PASS concurrent duplicate: exactly one accepted :: [{'accepted': True, 'experiment_id': 2, 'thermal': 'ok temp 37C source=real'}, {'accepted': False, 'duplicate': True, 'experiment_id': 2, 'status': 'queued'}]
+PASS concurrent independent executes both complete :: [{'experiment_id': 3, 'status': 'completed', 'evidence_seq': 3, 'record_hash': '57122da8440ef46c88607fb328e72ff00b7a6dd66b2fc45e5bdd0da1224ad1b7', 'latency_ms': 63}, {'experiment_id': 4, 'status': 'completed', 'evidence_seq': 2, 'record_has
+PASS cancel queued refunded :: ({'experiment_id': 5, 'status': 'cancelled', 'refunded': True}, {'submissions': 5, 'generations': 5}, {'submissions': 4, 'generations': 4})
+PASS switch execute gemma ok :: ({'experiment_id': 6, 'status': 'completed', 'evidence_seq': 4, 'record_hash': '529147c19e4a8919e04c025c2f1ae9d46c8a03665f755a5736030fd62a11b573', 'latency_ms': 9651}, 42, 10127)
+PASS switch execute qwen3 ok :: ({'experiment_id': 7, 'status': 'completed', 'evidence_seq': 5, 'record_hash': '14f0e10e341dfc02cf61411f65cdc554912f49c685fe963cb02534f47f88650d', 'latency_ms': 4129}, 42, 5057)
+PASS thermal stayed below warn (80C) under generative load :: [42, 42]
+PASS generative state chain valid :: {'ok': True, 'detail': 'chain OK: 5 records, tip 14f0e10e341dfc02'}
+PASS verify-checkpoint compatible (all fingerprints) :: {'compatible': True, 'chain': 'chain OK: 5 records, tip 14f0e10e341dfc02'}
+RESULT PASS 13/13
