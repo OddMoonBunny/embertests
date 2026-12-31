@@ -1,0 +1,9 @@
+{
+  "jobs": [
+    {"model": "aldermoor", "engine": "reference", "dataset": "screen-atelier", "prompt": "standard", "n": 500, "seed": 1001, "temperature": 0.0, "label": "screen-aldermoor-ref-s1001"},
+    {"model": "brackenfell", "engine": "reference", "dataset": "screen-atelier", "prompt": "standard", "n": 500, "seed": 1001, "temperature": 0.0, "label": "screen-brackenfell-ref-s1001"},
+    {"model": "thornwick", "engine": "reference", "dataset": "screen-atelier", "prompt": "standard", "n": 500, "seed": 1001, "temperature": 0.0, "label": "screen-thornwick-ref-s1001"},
+    {"model": "keswick", "engine": "swift", "dataset": "screen-atelier", "prompt": "standard", "n": 500, "seed": 1001, "temperature": 0.0, "label": "screen-keswick-swift-s1001"},
+    {"model": "keswick", "engine": "reference", "dataset": "screen-atelier", "prompt": "standard", "n": 500, "seed": 1001, "temperature": 1.0, "label": "screen-keswick-ref-temp1-s1001"}
+  ]
+}

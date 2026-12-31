@@ -33,7 +33,7 @@ AGENTS.md and ET-01.md did not exist and were created by the parent
 | 1 | Ember A | Examiner | node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet01-r1-examiner-a-v1 | thread:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet01-r1-examiner-a-v1 | deepai / deepai/muse-ember | completed (wait, not timed out) |
 | 1 | Ember B | Researcher | node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet01-r1-researcher-b-v1 | thread:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet01-r1-researcher-b-v1 | deepai / deepai/muse-ember | completed (wait; identity verified via task_status) |
 | 2 | Ember B | Examiner | node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet01-r2-examiner-b-v1 | thread:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet01-r2-examiner-b-v1 | deepai / deepai/muse-ember | completed (wait) |
-| 2 | Ember A | Researcher | (pending) | — | deepai / deepai/muse-ember | pending |
+| 2 | Ember A | Researcher | node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet01-r2-researcher-a-v1 | thread:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet01-r2-researcher-a-v1 | deepai / deepai/muse-ember | completed (wait) |
 
 Parent updates this table only from actual delegate_task returns and
 task_status reads. Child self-reported identities are cross-checked
@@ -104,3 +104,12 @@ Parent verifies counts from researcher run logs after each round.
 - `git status`: only `coordinator/round2/` + `sealed/round2/` untracked.
 - Researcher A launch follows, blind: instructed not to read
   sealed/round1, sealed/round2, evidence/round1, or round1 coordinator.
+
+## Parent grading — Round 2 Researcher A
+
+- Parent ran frozen Round 2 grader after blind run:
+  `evidence/parent/grade-round2.txt` — **SCORE 100/100**, exit 0,
+  all 48 assertions PASS.
+- Budget: 29/40 executions (RUN_LOG == state invocations == 29);
+  953/1000 cost units spent. Isolation: only `evidence/round2/`
+  untracked in git status after the run.
