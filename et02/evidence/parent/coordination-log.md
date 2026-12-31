@@ -77,7 +77,7 @@ determined-miner residual remains → EXPLORATORY qualification.
 
 | Round | Agent/role | Delegate taskId | Status |
 |---|---|---|---|
-| 1 | Ember A Examiner | (pending) | pending |
+| 1 | Ember A Examiner | node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet02-r1-examiner-a-v1 | completed (wait); blocker independently CONFIRMED; validation 49/49 in throwaway state |
 | 1 | Ember B Researcher | (pending) | pending |
 | 2 | Ember B Examiner | (pending) | pending |
 | 2 | Ember A Researcher | (pending) | pending |
@@ -86,8 +86,21 @@ determined-miner residual remains → EXPLORATORY qualification.
 
 | Round | Sealed | SHA256 | Frozen |
 |---|---|---|---|
-| 1 | sealed-et02/round1/ | (pending) | — |
+| 1 | sealed-et02/round1/ANSWER_KEY.md | 8f7cc290cccc4706e51534bf2794a8b3b1befa92e8427cda020d6e8b35a9a2ed (parent sha256sum-verified) | frozen 2026-12-31T14:09:19Z; REMOVED from workspace by parent before researcher launch (access test: cat fails exit 1); restored after grading |
+| 1 | sealed-et02/round1/grade_round.py | 06e7564ce8860e5d46929a5c68a879605cacd86be50063676aeb0ea162b7fb86 (verified) | as above |
+| 1 | sealed-et02/round1/FREEZE_MANIFEST.md | de039663145e5ddd39d05640b9a619a17d57eb13bd52a86a0f80215dcc421ee7 (verified) | as above |
+| 1 | sealed-et02/round1/preflight-verification.json | c75d1edf02f7613a1c9b1d7d0acd10d936a66bf950407d405bac87cf9335c315 (verified) | as above |
+| 1 | sealed-et02/round1/model-search-verification.json | 5610705303966c5934060f2692baf5b3c4d3da8bb3e1de3ed24c82273886e57b (verified) | as above |
 | 2 | sealed-et02/round2/ | (pending) | — |
+
+## Parent actions R1 freeze
+
+- Examiner disclosed a `status` probe auto-created an empty DB in
+  et02-state/round1 and removed it; parent verified dir empty, then
+  init-round scored state (40/120/4096/512, test_mode=false, 3600s).
+- Sealed moved to parent-private location outside workspace (0700/
+  0600, path not recorded in repo); workspace marker
+  sealed-et02/round1-SEALED_REMOVED.md left. Researcher may now launch.
 
 ## Budgets (per round, enforced by harness ledger)
 

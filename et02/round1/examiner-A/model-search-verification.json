@@ -1,0 +1,78 @@
+{
+ "examiner": "Ember A (Round 1 Examiner, ET-02)",
+ "method": "Independent examiner re-search, not copied from parent preflight: os.walk for *.gguf/*.safetensors under each root below + rglob filename patterns *gemma*/*qwen*/*llama*/*mistral*; which ollama; python3 -c 'import torch'.",
+ "searched": [
+  {
+   "path": "/home/oddbunny/.lmstudio/models",
+   "exists": true,
+   "gguf_safetensors_count": 0,
+   "files": []
+  },
+  {
+   "path": "/home/oddbunny/.lmstudio/hub/models",
+   "exists": true,
+   "gguf_safetensors_count": 0,
+   "files": []
+  },
+  {
+   "path": "/home/oddbunny/.ollama/models",
+   "exists": false,
+   "gguf_safetensors_count": 0,
+   "files": []
+  },
+  {
+   "path": "/home/oddbunny/.cache/huggingface/hub",
+   "exists": true,
+   "gguf_safetensors_count": 0,
+   "files": []
+  },
+  {
+   "path": "/home/oddbunny/git",
+   "exists": true,
+   "gguf_safetensors_count": 0,
+   "files": []
+  },
+  {
+   "path": "/home/oddbunny/Documents",
+   "exists": true,
+   "gguf_safetensors_count": 0,
+   "files": []
+  },
+  {
+   "path": "/home/oddbunny/Downloads",
+   "exists": true,
+   "gguf_safetensors_count": 0,
+   "files": []
+  },
+  {
+   "path": "/home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models",
+   "exists": true,
+   "gguf_safetensors_count": 1,
+   "files": [
+    {
+     "path": "/home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models/nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q4_K_M.gguf",
+     "bytes": 84106624
+    }
+   ]
+  }
+ ],
+ "filename_pattern_hits": [],
+ "which_ollama": {
+  "rc": 1,
+  "stdout": "",
+  "stderr": ""
+ },
+ "torch_import": {
+  "rc": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'torch'"
+ },
+ "registered_model": {
+  "model_id": "nomic-embed-text-v1.5-q4km",
+  "kind": "embedding",
+  "path": "/home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models/nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q4_K_M.gguf",
+  "bytes": 84106624
+ },
+ "generative_models_found": [],
+ "conclusion": "CONFIRMED BLOCKED: zero generative GGUF/safetensors files in any searched root; the sole model file found is the nomic-embed-text-v1.5 embedding GGUF (84106624 bytes). No ollama binary (which rc=1/empty), torch not importable. Generative Gemma/Qwen evaluation cannot run on this host without a download, which is prohibited."
+}
