@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r1-t02-anchor", "kind": "embedding", "model_id": "nomic-embed-text-v1.5-q4km", "input": "the cat sits on the mat", "config": {"seed": 1}}

@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r1-t06-delaycancel", "kind": "embedding", "model_id": "nomic-embed-text-v1.5-q4km", "input": "slow probe for cancellation", "config": {"seed": 1, "delay_ms": 12000}}

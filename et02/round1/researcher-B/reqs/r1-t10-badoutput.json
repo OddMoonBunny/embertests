@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r1-t10-badoutput", "kind": "embedding", "model_id": "nomic-embed-text-v1.5-q4km", "input": "invalid config probe output", "config": {"max_tokens": 9999, "seed": 1}}

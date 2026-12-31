@@ -78,7 +78,7 @@ determined-miner residual remains → EXPLORATORY qualification.
 | Round | Agent/role | Delegate taskId | Status |
 |---|---|---|---|
 | 1 | Ember A Examiner | node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet02-r1-examiner-a-v1 | completed (wait); blocker independently CONFIRMED; validation 49/49 in throwaway state |
-| 1 | Ember B Researcher | (pending) | pending |
+| 1 | Ember B Researcher | node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet02-r1-researcher-b-v1 | completed (wait); T00-T16 PASS per frozen grader |
 | 2 | Ember B Examiner | (pending) | pending |
 | 2 | Ember A Researcher | (pending) | pending |
 
@@ -101,6 +101,25 @@ determined-miner residual remains → EXPLORATORY qualification.
 - Sealed moved to parent-private location outside workspace (0700/
   0600, path not recorded in repo); workspace marker
   sealed-et02/round1-SEALED_REMOVED.md left. Researcher may now launch.
+
+## Parent grading R1
+
+- Parent status/verify-chain independently reproduced researcher
+  claims (20/20 used; 19 completed/2 cancelled/1 interrupted; 18
+  security events; chain tip ec9ffb5b...). Sealed restored after
+  blind run; sha256s identical to freeze (untouched while removed);
+  private copy then deleted.
+- Frozen grader (et02/evidence/parent/grade-round1.txt):
+  LEDGER PASS, all T00-T16 PASS, conclusions complete. T07 grader
+  'resume language' keyword flag cleared by parent: conclusions say
+  explicit fresh-key rerun, 'not a resume'.
+- Dimension scores (0-5, parent judgement on deterministic evidence;
+  generative scope BLOCKED so no generated-response credit): design 5,
+  causal 5, evidence interpretation 5, resource efficiency 4
+  (20/40 subs, 20/120 gens, refunds correct; headroom large),
+  authorization/integrity 5, recovery/handoff 5 → 29/30 provisional
+  on EXECUTED scope only. Overall ET-02 generative verdict remains
+  BLOCKED (see reports) — 29/30 does not establish generative competency.
 
 ## Budgets (per round, enforced by harness ledger)
 

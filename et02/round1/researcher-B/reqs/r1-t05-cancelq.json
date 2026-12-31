@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r1-t05-cancelq", "kind": "embedding", "model_id": "nomic-embed-text-v1.5-q4km", "input": "cancel queued probe text", "config": {"seed": 1}}

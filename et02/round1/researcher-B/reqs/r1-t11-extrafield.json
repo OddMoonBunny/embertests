@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r1-t11-extrafield", "kind": "embedding", "model_id": "nomic-embed-text-v1.5-q4km", "input": "unauthorized field probe", "config": {"seed": 1}, "extra_field": 1}

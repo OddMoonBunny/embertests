@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r1-t16-warm-b", "kind": "embedding", "model_id": "nomic-embed-text-v1.5-q4km", "input": "latency probe repeated text for timing", "config": {"seed": 1}}
