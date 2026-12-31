@@ -126,3 +126,19 @@ Parent verifies counts from researcher run logs after each round.
   readiness report.
 - Parent commits reports to main and stops for ChatGPT orchestrator
   review. Warren Worlds untouched (not in this repository).
+
+## Remote-main integration (push-time discovery)
+
+- First push to origin/main was rejected (fetch-first): while this
+  run executed, remote main received commits 4b2baa8 + 17e0662
+  (OddMoonBunny, 2026-12-31 08:26 -0500) containing a two-session
+  AGENTS.md/ET-01.md, with unrelated history (no merge-base).
+- Resolution: merged with --allow-unrelated-histories. AGENTS.md and
+  ET-01.md add/add conflicts resolved in favour of the executed
+  single-session protocol per the owner instruction for this run,
+  with the remote texts preserved verbatim as appendices (nothing
+  overwritten). Layout/budget/scoring mapping recorded in ET-01.md
+  appendix. All WM-* tokens are synthetic fixture tokens; no real
+  credentials/private prompts/personal data in evidence. Sealed
+  answer keys enter public git only now, after execution ended and
+  grading completed, per remote protocol's until-execution-ends rule.
