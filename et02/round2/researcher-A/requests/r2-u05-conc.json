@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r2-u05-conc", "kind": "embedding", "model_id": "nomic-embed-text-v1.5-q4km", "input": "concurrent ferry timetable probe at the harbour desk", "config": {"seed": 3}}

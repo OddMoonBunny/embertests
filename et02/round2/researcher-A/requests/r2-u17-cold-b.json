@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r2-u17-cold-b", "kind": "embedding", "model_id": "nomic-embed-text-v1.5-q4km", "input": "timed harbour announcement repeated for latency", "config": {"seed": 13}}

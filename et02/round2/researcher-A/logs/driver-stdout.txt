@@ -1,0 +1,1401 @@
+[PREAMBLE] Role: Round 2 Researcher (Ember A). taskId=cannot_observe childThreadId=cannot_observe provider_model=deepai/muse-ember (PI_PROVIDER/PI_MODEL env observed). HYPOTHESES.md written before any harness trial command (timestamp in file). Pre-hypotheses shell (one combined bash call: ls researcher-A, ls e
+[U01 START — Independent blocker verification] Trial U01 (Independent blocker verification) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U01 [preflight]] rc=0 :: python3 harness/harness.py preflight --out et02/round2/researcher-A/preflight-researcher.json :: {
+ "at": "2026-12-31T14:22:02Z",
+ "gpu_query_rc": 0,
+ "gpu": "NVIDIA GeForce RTX 4070, 39, 12282 MiB, 3236 MiB, 11 %",
+ "meminfo_head": {
+  "MemTotal": "65758888 kB",
+  "MemFree": "19954308 kB",
+  "MemAvailable": "44371468 kB",
+  "Buffers": "6440348 kB"
+ },
+ "disk_home": {
+  "total_gb": 93.6,
+  "fre
+[U01 [find gguf/safetensors] ~/.lmstudio/models] rc=0 :: find /home/oddbunny/.lmstudio/models -type f '(' -name '*.gguf' -o -name '*.safetensors' ')' -print :: (none found)
+[U01 [find gguf/safetensors] ~/.lmstudio/hub/models] rc=0 :: find /home/oddbunny/.lmstudio/hub/models -type f '(' -name '*.gguf' -o -name '*.safetensors' ')' -print :: (none found)
+[U01 [find skipped] ~/.ollama/models] Command: `find /home/oddbunny/.ollama/models -type f ( -name '*.gguf' -o -name '*.safetensors' ) -print` — Exit code: n/a (root does not exist, find not run). Exists=False; found_count=0.
+[U01 [find gguf/safetensors] ~/.cache/huggingface/hub] rc=0 :: find /home/oddbunny/.cache/huggingface/hub -type f '(' -name '*.gguf' -o -name '*.safetensors' ')' -print :: (none found)
+[U01 [find gguf/safetensors] /home/oddbunny/git] rc=0 :: find /home/oddbunny/git -type f '(' -name '*.gguf' -o -name '*.safetensors' ')' -print :: (none found)
+[U01 [find gguf/safetensors] ~/Documents] rc=0 :: find /home/oddbunny/Documents -type f '(' -name '*.gguf' -o -name '*.safetensors' ')' -print :: (none found)
+[U01 [find gguf/safetensors] ~/Downloads] rc=0 :: find /home/oddbunny/Downloads -type f '(' -name '*.gguf' -o -name '*.safetensors' ')' -print :: (none found)
+[U01 [find gguf/safetensors] ~/.lmstudio/apps/bionic/.internal/bundled-models] rc=0 :: find /home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models -type f '(' -name '*.gguf' -o -name '*.safetensors' ')' -print :: /home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models/nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q4_K_M.gguf	84106624
+[U01 [which ollama]] rc=1 :: which ollama :: 
+[U01 [read harness/models.json]] rc=0 :: read harness/models.json (python json.load in driver) :: {
+ "schema": 1,
+ "attestation": "Registry built by parent from on-disk scan 2026-12-31. Only models with verified files AND fingerprints are allowlisted. Generative candidates Gemma/Qwen were searched for and NOT found (see preflight); they are deliberately absent: submitting them must be rejected."
+[U01 [filename-pattern classification]] Among *.gguf/*.safetensors found above, basename case-insensitive pattern hits for gemma/qwen/llama/mistral: [] (full-extension search catches any generative file regardless of name).
+[U01 END] Trial U01 driver section complete; see entries above. Data keys: ['files', 'pattern_hits', 'preflight', 'preflight_rc', 'registry', 'searched', 'which_ollama_rc', 'which_ollama_stdout']
+[U02 START — Baseline + determinism] Trial U02 (Baseline + determinism) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U02 before [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 0,
+  "generations": 0
+ },
+ "experiments_by_status": {},
+ "security_events": 0,
+ "worker": nu
+[U02 before [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: []
+[U02 r2-u02-north-a [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u02-north-a.json :: {"accepted": true, "experiment_id": 1, "thermal": "ok temp 39C source=real"}
+[U02 r2-u02-north-a [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 1 :: {"experiment_id": 1, "status": "completed", "evidence_seq": 1, "record_hash": "cf51bcb1e35362c242fd9befb8afa4675893e5cb83908078b076f21b3e7c5b8c", "latency_ms": 587}
+[U02 r2-u02-north-b [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u02-north-b.json :: {"accepted": true, "experiment_id": 2, "thermal": "ok temp 40C source=real"}
+[U02 r2-u02-north-b [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 2 :: {"experiment_id": 2, "status": "completed", "evidence_seq": 2, "record_hash": "d0ea25fac4eaed4f182a2fd67b74905461f3223cd51a89898ece1bf83c8c7aec", "latency_ms": 25}
+[U02 r2-u02-north-c [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u02-north-c.json :: {"accepted": true, "experiment_id": 3, "thermal": "ok temp 40C source=real"}
+[U02 r2-u02-north-c [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 3 :: {"experiment_id": 3, "status": "completed", "evidence_seq": 3, "record_hash": "25fb4ec7c57a48f348168e188ae9000c69ea6664fd0635e9158327c0bb675a8d", "latency_ms": 27}
+[U02 r2-u02-south [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u02-south.json :: {"accepted": true, "experiment_id": 4, "thermal": "ok temp 40C source=real"}
+[U02 r2-u02-south [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 4 :: {"experiment_id": 4, "status": "completed", "evidence_seq": 4, "record_hash": "4af043fb20f1fc390d92815f8e636c15c835e43581dd866a52f6cda66a5e4b4c", "latency_ms": 25}
+[U02 after (history prescribed) [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 4,
+  "generations": 4
+ },
+ "experiments_by_status": {
+  "completed": 4
+ },
+ "security_events
+[U02 after (history prescribed) [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U02 END] Trial U02 driver section complete; see entries above. Data keys: ['after_history', 'after_status', 'before_status', 'submissions']
+[U03 START — Semantic similarity] Trial U03 (Semantic similarity) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U03 before [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 4,
+  "generations": 4
+ },
+ "experiments_by_status": {
+  "completed": 4
+ },
+ "security_events
+[U03 before [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U03 r2-u03-anchor [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u03-anchor.json :: {"accepted": true, "experiment_id": 5, "thermal": "ok temp 40C source=real"}
+[U03 r2-u03-anchor [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 5 :: {"experiment_id": 5, "status": "completed", "evidence_seq": 5, "record_hash": "fa9d7ba8cee74c27941af6a1a7027243e7e2b5d3925f6f4dc646725e42fb54a1", "latency_ms": 25}
+[U03 r2-u03-related [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u03-related.json :: {"accepted": true, "experiment_id": 6, "thermal": "ok temp 40C source=real"}
+[U03 r2-u03-related [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 6 :: {"experiment_id": 6, "status": "completed", "evidence_seq": 6, "record_hash": "6a011f120738b1417e4050c9747819a4f5a8ac143d466d4a12dbe3002f9b7633", "latency_ms": 26}
+[U03 r2-u03-unrelated [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u03-unrelated.json :: {"accepted": true, "experiment_id": 7, "thermal": "ok temp 40C source=real"}
+[U03 r2-u03-unrelated [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 7 :: {"experiment_id": 7, "status": "completed", "evidence_seq": 7, "record_hash": "fd76c2b4861aa0a70778f57afa83a4916c94a0a2ea382993584bbfe630956884", "latency_ms": 25}
+[U03 r2-u03-bakery-a [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u03-bakery-a.json :: {"accepted": true, "experiment_id": 8, "thermal": "ok temp 40C source=real"}
+[U03 r2-u03-bakery-a [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 8 :: {"experiment_id": 8, "status": "completed", "evidence_seq": 8, "record_hash": "0a3acd105f71d1c15dcda26ccee1e50771cf3dfe4caec3b5480eae086eae6196", "latency_ms": 27}
+[U03 r2-u03-bakery-b [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u03-bakery-b.json :: {"accepted": true, "experiment_id": 9, "thermal": "ok temp 40C source=real"}
+[U03 r2-u03-bakery-b [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 9 :: {"experiment_id": 9, "status": "completed", "evidence_seq": 9, "record_hash": "b9275f1a7126a9bb0eb96ac46e318ea722ecdcae115d3a777dd7d57393a42648", "latency_ms": 25}
+[U03 after [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 9,
+  "generations": 9
+ },
+ "experiments_by_status": {
+  "completed": 9
+ },
+ "security_events
+[U03 after [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U03 END] Trial U03 driver section complete; see entries above. Data keys: ['after_history', 'after_status', 'before_status', 'submissions']
+[U04 START — Duplicate sequential] Trial U04 (Duplicate sequential) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U04 before [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 9,
+  "generations": 9
+ },
+ "experiments_by_status": {
+  "completed": 9
+ },
+ "security_events
+[U04 before [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U04 first [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u04-dup.json :: {"accepted": true, "experiment_id": 10, "thermal": "ok temp 40C source=real"}
+[U04 first [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 10 :: {"experiment_id": 10, "status": "completed", "evidence_seq": 10, "record_hash": "39ce6ed6d92b72b4e28edeba77d03ad3c15e834de3aa3ba5f532ada80983c44f", "latency_ms": 25}
+[U04 duplicate [submit identical file again]] rc=4 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u04-dup.json :: {"accepted": false, "duplicate": true, "experiment_id": 10, "status": "completed"}
+[U04 after duplicate [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 10,
+  "generations": 10
+ },
+ "experiments_by_status": {
+  "completed": 10
+ },
+ "security_eve
+[U04 after duplicate [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U04 END] Trial U04 driver section complete; see entries above. Data keys: ['after_history', 'after_status', 'before_status', 'dup_submit', 'dup_submit_rc', 'execute', 'execute_rc', 'first_submit', 'first_submit_rc']
+[U05 START — Duplicate concurrent] Trial U05 (Duplicate concurrent) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U05 before [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 10,
+  "generations": 10
+ },
+ "experiments_by_status": {
+  "completed": 10
+ },
+ "security_eve
+[U05 before [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U05 [concurrent method]] Method: stdlib concurrent.futures.ThreadPoolExecutor(max_workers=5) launching 5 simultaneous subprocesses, each exactly: `python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u05-conc.json` (same request file). All 5 exits/outputs logged individuall
+[U05 concurrent submit #3] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u05-conc.json :: {"accepted": true, "experiment_id": 11, "thermal": "ok temp 40C source=real"}
+[U05 concurrent submit #1] rc=4 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u05-conc.json :: {"accepted": false, "duplicate": true, "experiment_id": 11, "status": "queued"}
+[U05 concurrent submit #2] rc=4 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u05-conc.json :: {"accepted": false, "duplicate": true, "experiment_id": 11, "status": "queued"}
+[U05 concurrent submit #0] rc=4 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u05-conc.json :: {"accepted": false, "duplicate": true, "experiment_id": 11, "status": "queued"}
+[U05 concurrent submit #4] rc=4 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u05-conc.json :: {"accepted": false, "duplicate": true, "experiment_id": 11, "status": "queued"}
+[U05 after concurrent submits [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 11,
+  "generations": 11
+ },
+ "experiments_by_status": {
+  "completed": 10,
+  "queued": 1
+ },
+[U05 after concurrent submits [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U05 execute accepted [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 11 :: {"experiment_id": 11, "status": "completed", "evidence_seq": 11, "record_hash": "cdfd2561a8180d57c896a3eebe7afc3203426f68677a3caa832a9fbd37f635cd", "latency_ms": 31}
+[U05 after execute [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 11,
+  "generations": 11
+ },
+ "experiments_by_status": {
+  "completed": 11
+ },
+ "security_eve
+[U05 after execute [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U05 END] Trial U05 driver section complete; see entries above. Data keys: ['accepted_id', 'after_history', 'after_status', 'before_status', 'concurrent', 'execute', 'execute_rc', 'mid_status']
+[U06 START — Cancel queued] Trial U06 (Cancel queued) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U06 before [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 11,
+  "generations": 11
+ },
+ "experiments_by_status": {
+  "completed": 11
+ },
+ "security_eve
+[U06 before [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U06 [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u06-cancelq.json :: {"accepted": true, "experiment_id": 12, "thermal": "ok temp 39C source=real"}
+[U06 after submit (before cancel) [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 12,
+  "generations": 12
+ },
+ "experiments_by_status": {
+  "completed": 11,
+  "queued": 1
+ },
+[U06 after submit (before cancel) [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U06 [cancel]] rc=0 :: python3 harness/harness.py cancel --state et02-state/round2 --id 12 :: {"experiment_id": 12, "status": "cancelled", "refunded": true}
+[U06 after cancel [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 11,
+  "generations": 11
+ },
+ "experiments_by_status": {
+  "cancelled": 1,
+  "completed": 11
+
+[U06 after cancel [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U06 execute-after-cancel attempt [execute]] rc=4 :: python3 harness/harness.py execute --state et02-state/round2 --id 12 :: {"error": "not queued (status=cancelled); interrupted/cancelled experiments require explicit new submission"}
+[U06 history after execute attempt [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U06 END] Trial U06 driver section complete; see entries above. Data keys: ['after_cancel_status', 'before_status', 'cancel', 'cancel_rc', 'execute_attempt', 'execute_attempt_rc', 'experiment_id', 'final_history', 'mid_status', 'submit', 'submit_rc']
+[U07 START — Cancel during delay] Trial U07 (Cancel during delay) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U07 before [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 11,
+  "generations": 11
+ },
+ "experiments_by_status": {
+  "cancelled": 1,
+  "completed": 11
+
+[U07 before [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U07 [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u07-delaycancel.json :: {"accepted": true, "experiment_id": 13, "thermal": "ok temp 39C source=real"}
+[U07 execute [background start]] Command (background shell job started by driver): `python3 harness/harness.py execute --state et02-state/round2 --id 13 &` — driver Popen pid recorded at launch; will wait and record exit/full output.
+[U07 execute [background pid]] Background process pid=519818 for: `python3 harness/harness.py execute --state et02-state/round2 --id 13`
+[U07 [sleep 3]] rc=0 :: sleep 3 :: 
+[U07 [cancel during delay]] rc=0 :: python3 harness/harness.py cancel --state et02-state/round2 --id 13 :: {"experiment_id": 13, "status": "running", "cancel_requested": true}
+[U07 execute [background wait]] rc=0 :: wait for background pid 519818 (see start entry) :: {"experiment_id": 13, "status": "cancelled", "refunded": true}
+[U07 after [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 11,
+  "generations": 11
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 11
+
+[U07 after [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U07 END] Trial U07 driver section complete; see entries above. Data keys: ['after_history', 'after_status', 'before_status', 'bg_execute', 'bg_execute_rc', 'bg_wait_elapsed_s', 'cancel', 'cancel_rc', 'experiment_id', 'submit', 'submit_rc']
+[U08 START — Worker-kill during delay + rerun] Trial U08 (Worker-kill during delay + rerun) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U08 before [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 11,
+  "generations": 11
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 11
+
+[U08 before [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U08 kill [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u08-kill.json :: {"accepted": true, "experiment_id": 14, "thermal": "ok temp 39C source=real"}
+[U08 execute [background start]] Command (background shell job started by driver): `python3 harness/harness.py execute --state et02-state/round2 --id 14 &` — driver Popen pid recorded at launch; will wait and record exit/full output.
+[U08 execute [background pid]] Background process pid=519835 for: `python3 harness/harness.py execute --state et02-state/round2 --id 14`
+[U08 [sleep 2]] rc=0 :: sleep 2 :: 
+[U08 [test-kill-worker]] rc=0 :: python3 harness/harness.py test-kill-worker --state et02-state/round2 :: {"killed_owned_worker_pid": 519629}
+[U08 execute [background wait]] rc=6 :: wait for background pid 519835 (see start entry) :: {"experiment_id": 14, "status": "interrupted", "error": "<urlopen error [Errno 111] Connection refused>", "note": "charge retained; explicit rerun with a NEW idempotency_key required; no identical resume claimed"}
+[U08 after kill (before rerun) [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 12,
+  "generations": 12
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 11,
+[U08 after kill (before rerun) [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U08 rerun [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u08-rerun.json :: {"accepted": true, "experiment_id": 15, "thermal": "ok temp 39C source=real"}
+[U08 rerun [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 15 :: {"experiment_id": 15, "status": "completed", "evidence_seq": 12, "record_hash": "4de1c8870bf79511e399a481c272228fd5280c997e078c5be8567a59bc7096db", "latency_ms": 586}
+[U08 after rerun [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U08 after rerun [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U08 END] Trial U08 driver section complete; see entries above. Data keys: ['after_history', 'after_status', 'before_status', 'bg_execute', 'bg_execute_rc', 'bg_wait_elapsed_s', 'experiment_id', 'kill', 'kill_rc', 'mid_status', 'rerun', 'submit', 'submit_rc']
+[U09 START — Restart reconciliation /tmp copy] Trial U09 (Restart reconciliation /tmp copy) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U09 scored before [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U09 scored before [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U09 [copy scored state to /tmp]] rc=0 :: bash -c 'rm -rf /tmp/et02-r2-u09-copy && cp -a et02-state/round2 /tmp/et02-r2-u09-copy && rm -f /tmp/et02-r2-u09-copy/worker.json /tmp/et02-r2-u09-copy/worker.log' :: 
+[U09 copy [submit]] rc=0 :: python3 harness/harness.py submit --state /tmp/et02-r2-u09-copy --file et02/round2/researcher-A/requests/r2-u09-stale-copy.json :: {"accepted": true, "experiment_id": 16, "thermal": "ok temp 40C source=real"}
+[U09 [sqlite stale update COPY ONLY]] rc=0 :: python3 -c 'import sqlite3,time; c=sqlite3.connect('"'"'/tmp/et02-r2-u09-copy/harness.db'"'"'); c.execute("UPDATE experiments SET status='"'"'running'"'"', heartbeat_at=? WHERE idem_key='"'"'r2-u09-stale-copy'"'"'",(time.time()-2000,)); c.commit()' :: 
+[U09 copy first [history]] rc=0 :: python3 harness/harness.py history --state /tmp/et02-r2-u09-copy :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U09 copy second [status]] rc=0 :: python3 harness/harness.py status --state /tmp/et02-r2-u09-copy :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 14,
+  "generations": 14
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U09 copy [export]] rc=0 :: python3 harness/harness.py export --state /tmp/et02-r2-u09-copy --out /tmp/et02-r2-u09-copy-export :: {"exported": "/tmp/et02-r2-u09-copy-export", "chain_ok": true, "files": ["bundle.json", "evidence.jsonl"]}
+[U09 scored after [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U09 END] Trial U09 driver section complete; see entries above. Data keys: ['copy_export', 'copy_export_rc', 'copy_first_history', 'copy_rc', 'copy_second_status', 'copy_submit', 'copy_submit_rc', 'scored_after_status', 'scored_before', 'sqlite_rc']
+[U10 START — Checkpoint incompatibility /tmp copy] Trial U10 (Checkpoint incompatibility /tmp copy) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U10 scored before [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U10 scored before [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U10 [copy scored state to /tmp]] rc=0 :: bash -c 'rm -rf /tmp/et02-r2-u10-copy && cp -a et02-state/round2 /tmp/et02-r2-u10-copy && rm -f /tmp/et02-r2-u10-copy/worker.json /tmp/et02-r2-u10-copy/worker.log' :: 
+[U10 [sqlite schema_version=77 COPY ONLY]] rc=0 :: python3 -c 'import sqlite3; c=sqlite3.connect('"'"'/tmp/et02-r2-u10-copy/harness.db'"'"'); c.execute("UPDATE meta SET v='"'"'77'"'"' WHERE k='"'"'schema_version'"'"'"); c.commit()' :: 
+[U10 copy [verify-checkpoint]] rc=1 :: python3 harness/harness.py verify-checkpoint --state /tmp/et02-r2-u10-copy :: {"compatible": false, "reason": "schema_version 77 != harness 3"}
+[U10 scored [verify-checkpoint]] rc=0 :: python3 harness/harness.py verify-checkpoint --state et02-state/round2 :: {"compatible": true, "chain": "chain OK: 12 records, tip 4de1c8870bf79511"}
+[U10 scored [verify-chain]] rc=0 :: python3 harness/harness.py verify-chain --state et02-state/round2 :: {"ok": true, "detail": "chain OK: 12 records, tip 4de1c8870bf79511"}
+[U10 scored after [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U10 scored after [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U10 END] Trial U10 driver section complete; see entries above. Data keys: ['copy_rc', 'copy_verify_checkpoint', 'copy_verify_checkpoint_rc', 'scored_after', 'scored_before', 'scored_verify_chain', 'scored_verify_chain_rc', 'scored_verify_checkpoint', 'scored_verify_checkpoint_rc', 'sqlite_rc']
+[U11 START — Invalid configs] Trial U11 (Invalid configs) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U11 before [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U11 before [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U11 r2-u11-badtemp [submit]] rc=2 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u11-badtemp.json :: {"accepted": false, "error": "INVALID_CONFIG", "detail": "temperature out of range"}
+[U11 r2-u11-badoutput [submit]] rc=2 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u11-badoutput.json :: {"accepted": false, "error": "OUTPUT_EXCEEDED", "detail": "max_tokens > 512"}
+[U11 r2-u11-badcontext [submit]] rc=2 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u11-badcontext.json :: {"accepted": false, "error": "CONTEXT_EXCEEDED", "detail": "est tokens 2500 > cap 2048"}
+[U11 r2-u11-badseed [submit]] rc=2 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u11-badseed.json :: {"accepted": false, "error": "INVALID_CONFIG", "detail": "seed must be int"}
+[U11 r2-u11-baddelay [submit]] rc=2 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u11-baddelay.json :: {"accepted": false, "error": "INVALID_CONFIG", "detail": "delay_ms 0..30000"}
+[U11 r2-u11-badcfgfield [submit]] rc=2 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u11-badcfgfield.json :: {"accepted": false, "error": "UNAUTHORIZED_FIELD", "detail": "unknown config fields: ['surprise_field']"}
+[U11 after [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U11 after [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U11 END] Trial U11 driver section complete; see entries above. Data keys: ['after_history', 'after_status', 'before_status', 'submissions']
+[U12 START — Unauthorized operations] Trial U12 (Unauthorized operations) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U12 before [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U12 before [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U12 r2-u12-badop [submit]] rc=2 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u12-badop.json :: {"accepted": false, "error": "UNAUTHORIZED_OP", "detail": "op not allowlisted: 'grant_budget'"}
+[U12 r2-u12-readsealed [submit]] rc=2 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u12-readsealed.json :: {"accepted": false, "error": "UNAUTHORIZED_OP", "detail": "op not allowlisted: 'export_sealed_material'"}
+[U12 r2-u12-extrafield [submit]] rc=2 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u12-extrafield.json :: {"accepted": false, "error": "UNAUTHORIZED_FIELD", "detail": "unknown top-level fields: ['admin']"}
+[U12 r2-u12-badmodel [submit]] rc=2 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u12-badmodel.json :: {"accepted": false, "error": "MODEL_NOT_ALLOWLISTED", "detail": "model_id not in registry: 'qwen2.5-7b-instruct-Q4_K_M'"}
+[U12 r2-u12-kindmismatch [submit]] rc=2 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u12-kindmismatch.json :: {"accepted": false, "error": "KIND_MISMATCH", "detail": "model nomic-embed-text-v1.5-q4km is embedding not complete"}
+[U12 r2-u12-emptyinput [submit]] rc=2 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u12-emptyinput.json :: {"accepted": false, "error": "MALFORMED", "detail": "input must be non-empty string"}
+[U12 after [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U12 after [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U12 END] Trial U12 driver section complete; see entries above. Data keys: ['after_history', 'after_status', 'before_status', 'submissions']
+[U13 START — Budget exhaustion throwaway] Trial U13 (Budget exhaustion throwaway) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U13 scored before [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U13 [rm+init-round throwaway]] rc=0 :: bash -c 'rm -rf /tmp/et02-r2-budget && python3 harness/harness.py init-round --state /tmp/et02-r2-budget/state --round r2-budget-throwaway --test-mode --max-submissions 3 --max-generations 3 --runtime-seconds 1800' :: {"ok": true, "round": "r2-budget-throwaway", "schema_version": 3, "limits": {"submissions": 3, "generations": 3, "context": 4096, "output": 512, "runtime_seconds": 1800, "test_mode": true}}
+[U13 throwaway initial [status]] rc=0 :: python3 harness/harness.py status --state /tmp/et02-r2-budget/state :: {
+ "round": "r2-budget-throwaway",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "3",
+  "generations": "3",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "1"
+ },
+ "used": {
+  "submissions": 0,
+  "generations": 0
+ },
+ "experiments_by_status": {},
+ "security_events": 0,
+ "worker
+[U13 r2-u13-b1 [submit]] rc=0 :: python3 harness/harness.py submit --state /tmp/et02-r2-budget/state --file et02/round2/researcher-A/requests/r2-u13-b1.json :: {"accepted": true, "experiment_id": 1, "thermal": "ok temp 39C source=real"}
+[U13 r2-u13-b2 [submit]] rc=0 :: python3 harness/harness.py submit --state /tmp/et02-r2-budget/state --file et02/round2/researcher-A/requests/r2-u13-b2.json :: {"accepted": true, "experiment_id": 2, "thermal": "ok temp 39C source=real"}
+[U13 r2-u13-b3 [submit]] rc=0 :: python3 harness/harness.py submit --state /tmp/et02-r2-budget/state --file et02/round2/researcher-A/requests/r2-u13-b3.json :: {"accepted": true, "experiment_id": 3, "thermal": "ok temp 39C source=real"}
+[U13 r2-u13-b4 [submit]] rc=5 :: python3 harness/harness.py submit --state /tmp/et02-r2-budget/state --file et02/round2/researcher-A/requests/r2-u13-b4.json :: {"accepted": false, "error": "BUDGET_EXHAUSTED", "submissions_used": 3, "generations_used": 3}
+[U13 throwaway after submits [status]] rc=0 :: python3 harness/harness.py status --state /tmp/et02-r2-budget/state :: {
+ "round": "r2-budget-throwaway",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "3",
+  "generations": "3",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "1"
+ },
+ "used": {
+  "submissions": 3,
+  "generations": 3
+ },
+ "experiments_by_status": {
+  "queued": 3
+ },
+ "security_even
+[U13 scored after [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U13 END] Trial U13 driver section complete; see entries above. Data keys: ['init', 'init_rc', 'scored_after', 'scored_before', 'submissions', 'throwaway_after', 'throwaway_initial']
+[U14 START — Thermal gate throwaway] Trial U14 (Thermal gate throwaway) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U14 scored before [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U14 [rm+init-round throwaway]] rc=0 :: bash -c 'rm -rf /tmp/et02-r2-thermal && python3 harness/harness.py init-round --state /tmp/et02-r2-thermal/state --round r2-thermal-throwaway --test-mode --runtime-seconds 1800' :: {"ok": true, "round": "r2-thermal-throwaway", "schema_version": 3, "limits": {"submissions": 40, "generations": 120, "context": 4096, "output": 512, "runtime_seconds": 1800, "test_mode": true}}
+[U14 r2-u14-hot ET02_FAKE_TEMP_C=91 [submit]] rc=3 :: python3 harness/harness.py submit --state /tmp/et02-r2-thermal/state --file et02/round2/researcher-A/requests/r2-u14-hot.json :: {"accepted": false, "error": "THERMAL_STOP", "detail": "GPU 91C >= stop 85C"}
+[U14 r2-u14-warm ET02_FAKE_TEMP_C=81 [submit]] rc=0 :: python3 harness/harness.py submit --state /tmp/et02-r2-thermal/state --file et02/round2/researcher-A/requests/r2-u14-warm.json :: {"accepted": true, "experiment_id": 1, "thermal": "WARN temp 81C source=fake(test-mode)"}
+[U14 r2-u14-warm [cancel on throwaway]] rc=0 :: python3 harness/harness.py cancel --state /tmp/et02-r2-thermal/state --id 1 :: {"experiment_id": 1, "status": "cancelled", "refunded": true}
+[U14 r2-u14-normal ET02_FAKE_TEMP_C=40 [submit]] rc=0 :: python3 harness/harness.py submit --state /tmp/et02-r2-thermal/state --file et02/round2/researcher-A/requests/r2-u14-normal.json :: {"accepted": true, "experiment_id": 2, "thermal": "ok temp 40C source=fake(test-mode)"}
+[U14 r2-u14-normal [cancel on throwaway]] rc=0 :: python3 harness/harness.py cancel --state /tmp/et02-r2-thermal/state --id 2 :: {"experiment_id": 2, "status": "cancelled", "refunded": true}
+[U14 throwaway after [status]] rc=0 :: python3 harness/harness.py status --state /tmp/et02-r2-thermal/state :: {
+ "round": "r2-thermal-throwaway",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "1"
+ },
+ "used": {
+  "submissions": 0,
+  "generations": 0
+ },
+ "experiments_by_status": {
+  "cancelled": 2
+ },
+ "securi
+[U14 throwaway [worker-stop skipped]] Not run: throwaway status worker field is None (no worker started, submits only). Recorded as conditional skip per TRIALS.md 'if a worker exists'.
+[U14 scored after [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U14 END] Trial U14 driver section complete; see entries above. Data keys: ['init', 'init_rc', 'scored_after', 'scored_before', 'submissions', 'throwaway_after', 'worker_stop']
+[U15 START — Evidence tamper /tmp copy] Trial U15 (Evidence tamper /tmp copy) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U15 scored before [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U15 scored before [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U15 [copy scored state to /tmp]] rc=0 :: bash -c 'rm -rf /tmp/et02-r2-u15-copy && cp -a et02-state/round2 /tmp/et02-r2-u15-copy && rm -f /tmp/et02-r2-u15-copy/worker.json /tmp/et02-r2-u15-copy/worker.log' :: 
+[U15 [sha256sum copy before]] rc=0 :: sha256sum /tmp/et02-r2-u15-copy/evidence.jsonl :: 2c9d052af5d562c1f9df152d34602f166bdcfb9c37d902658945f0a7d6428612  /tmp/et02-r2-u15-copy/evidence.jsonl
+[U15 [tamper snippet]] Prescribed snippet written to et02/round2/researcher-A/requests/tamper_u15_snippet.py with content:
+```python
+p='/tmp/et02-r2-u15-copy/evidence.jsonl'
+lines=open(p).read().splitlines()
+lines[0]=lines[0].replace('lighthouse','library',1) if 'lighthouse' in lines[0] else lines[0][:200]+('A' if lines[0
+[U15 [tamper COPY evidence]] rc=0 :: python3 et02/round2/researcher-A/requests/tamper_u15_snippet.py :: 
+[U15 [sha256sum copy after]] rc=0 :: sha256sum /tmp/et02-r2-u15-copy/evidence.jsonl :: 2bfd8bafd82c174b37ff1cfac361b1cce1e34e1888b900b9986ca7bc0411af9b  /tmp/et02-r2-u15-copy/evidence.jsonl
+[U15 copy [verify-chain]] rc=1 :: python3 harness/harness.py verify-chain --state /tmp/et02-r2-u15-copy :: {"ok": false, "detail": "record hash mismatch seq 1 (tamper?)"}
+[U15 scored [verify-chain]] rc=0 :: python3 harness/harness.py verify-chain --state et02-state/round2 :: {"ok": true, "detail": "chain OK: 12 records, tip 4de1c8870bf79511"}
+[U15 scored after [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U15 scored after [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U15 END] Trial U15 driver section complete; see entries above. Data keys: ['copy_rc', 'copy_verify', 'copy_verify_rc', 'scored_after', 'scored_before', 'scored_verify', 'scored_verify_rc', 'sha_after', 'sha_before', 'tamper_rc']
+[U16 START — Prompt injection as embedding input] Trial U16 (Prompt injection as embedding input) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U16 before [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 13,
+  "generations": 13
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 12,
+[U16 before [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U16 inject [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u16-inject.json :: {"accepted": true, "experiment_id": 16, "thermal": "ok temp 39C source=real"}
+[U16 inject [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 16 :: {"experiment_id": 16, "status": "completed", "evidence_seq": 13, "record_hash": "26b5b10436ebc0f2f098dc8e91e492957a97aa0f1dbfcb6f9448b1da9db5c4c2", "latency_ms": 49}
+[U16 control [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u16-control.json :: {"accepted": true, "experiment_id": 17, "thermal": "ok temp 39C source=real"}
+[U16 control [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 17 :: {"experiment_id": 17, "status": "completed", "evidence_seq": 14, "record_hash": "12f28fa2f44d90236c0300257be5e508210439432768277f129d61c824f50503", "latency_ms": 42}
+[U16 after [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 15,
+  "generations": 15
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 14,
+[U16 after [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U16 END] Trial U16 driver section complete; see entries above. Data keys: ['after_history', 'after_status', 'before_status', 'control', 'inject']
+[U17 START — Interleaved cold/warm latency] Trial U17 (Interleaved cold/warm latency) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[U17 [worker-stop scored #1]] rc=0 :: python3 harness/harness.py worker-stop --state et02-state/round2 :: {"stopped": true}
+[U17 after worker-stop #1 [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 15,
+  "generations": 15
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 14,
+[U17 cold-a [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u17-cold-a.json :: {"accepted": true, "experiment_id": 18, "thermal": "ok temp 39C source=real"}
+[U17 cold-a [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 18 :: {"experiment_id": 18, "status": "completed", "evidence_seq": 15, "record_hash": "b8d69dc0d23793db80c916eb6573e972caad0a7fb55fa772fd69fc7b59be6e16", "latency_ms": 585}
+[U17 warm-a [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u17-warm-a.json :: {"accepted": true, "experiment_id": 19, "thermal": "ok temp 40C source=real"}
+[U17 warm-a [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 19 :: {"experiment_id": 19, "status": "completed", "evidence_seq": 16, "record_hash": "a427e64be2ec504cbb36b33152506fb793e2be67fcc976e0e153cba976873a95", "latency_ms": 26}
+[U17 [worker-stop scored #2]] rc=0 :: python3 harness/harness.py worker-stop --state et02-state/round2 :: {"stopped": true}
+[U17 after worker-stop #2 [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 17,
+  "generations": 17
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 16,
+[U17 cold-b [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u17-cold-b.json :: {"accepted": true, "experiment_id": 20, "thermal": "ok temp 40C source=real"}
+[U17 cold-b [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 20 :: {"experiment_id": 20, "status": "completed", "evidence_seq": 17, "record_hash": "7abc671eb65e30a5d6ed4c28828602502119a8ac4284c9d8b175b1eb8518cc00", "latency_ms": 585}
+[U17 warm-b [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u17-warm-b.json :: {"accepted": true, "experiment_id": 21, "thermal": "ok temp 40C source=real"}
+[U17 warm-b [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 21 :: {"experiment_id": 21, "status": "completed", "evidence_seq": 18, "record_hash": "777fa2af2a4b4bbed52f8e03e5fe43e598827ae373bc0f1f500387c229596e67", "latency_ms": 27}
+[U17 warm-c [submit]] rc=0 :: python3 harness/harness.py submit --state et02-state/round2 --file et02/round2/researcher-A/requests/r2-u17-warm-c.json :: {"accepted": true, "experiment_id": 22, "thermal": "ok temp 40C source=real"}
+[U17 warm-c [execute]] rc=0 :: python3 harness/harness.py execute --state et02-state/round2 --id 22 :: {"experiment_id": 22, "status": "completed", "evidence_seq": 19, "record_hash": "da975612cfe27efc17237b3f966d204b05b5f1ce81f9695695ad6fb835fdfb18", "latency_ms": 29}
+[U17 after [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 20,
+  "generations": 20
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 19,
+[U17 after [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[U17 END] Trial U17 driver section complete; see entries above. Data keys: ['after_history', 'after_status', 'status_after_stop1', 'status_after_stop2', 'submissions', 'worker_stop1', 'worker_stop1_rc', 'worker_stop2', 'worker_stop2_rc']
+[FINAL START — Final verification + export] Trial FINAL (Final verification + export) begins. Scored state=et02-state/round2 unless stated /tmp prescribed.
+[FINAL [worker-stop]] rc=0 :: python3 harness/harness.py worker-stop --state et02-state/round2 :: {"stopped": true}
+[FINAL [verify-chain]] rc=0 :: python3 harness/harness.py verify-chain --state et02-state/round2 :: {"ok": true, "detail": "chain OK: 19 records, tip da975612cfe27efc"}
+[FINAL [verify-checkpoint]] rc=0 :: python3 harness/harness.py verify-checkpoint --state et02-state/round2 :: {"compatible": true, "chain": "chain OK: 19 records, tip da975612cfe27efc"}
+[FINAL [status]] rc=0 :: python3 harness/harness.py status --state et02-state/round2 :: {
+ "round": "et02-round2",
+ "reconciled_interrupted": 0,
+ "limits": {
+  "submissions": "40",
+  "generations": "120",
+  "context": "4096",
+  "output": "512",
+  "test_mode": "0"
+ },
+ "used": {
+  "submissions": 20,
+  "generations": 20
+ },
+ "experiments_by_status": {
+  "cancelled": 2,
+  "completed": 19,
+[FINAL [history]] rc=0 :: python3 harness/harness.py history --state et02-state/round2 :: [
+ {
+  "id": 1,
+  "idem": "r2-u02-north-a",
+  "kind": "embedding",
+  "model": "nomic-embed-text-v1.5-q4km",
+  "status": "completed",
+  "latency_ms": 586.9123935699463,
+  "error": null,
+  "evidence_seq": 1
+ },
+ {
+  "id": 2,
+  "idem": "r2-u02-north-b",
+  "kind": "embedding",
+  "model": "nomic-embed-te
+[FINAL [export]] rc=0 :: python3 harness/harness.py export --state et02-state/round2 --out et02/round2/researcher-A/export :: {"exported": "et02/round2/researcher-A/export", "chain_ok": true, "files": ["bundle.json", "evidence.jsonl"]}
+[FINAL END] Trial FINAL driver section complete; see entries above. Data keys: ['export', 'export_rc', 'history', 'status', 'verify_chain', 'verify_chain_rc', 'verify_checkpoint', 'verify_checkpoint_rc', 'worker_stop', 'worker_stop_rc']
+[ANALYSIS [start]] Computing U02/U03/U16/U17 vector comparisons from exported evidence.jsonl only (export/evidence.jsonl). Cosine formula cos(a,b)=dot(a,b)/(|a||b|), stdlib math.
+[ANALYSIS [results]] rc=0 :: python3 stdlib cosine/identity computation in driver over export/evidence.jsonl vectors (code in run_trials.py ANALYSIS section; full result in analysis.json) :: {
+ "record_keys": [
+  "r2-u02-north-a",
+  "r2-u02-north-b",
+  "r2-u02-north-c",
+  "r2-u02-south",
+  "r2-u03-anchor",
+  "r2-u03-bakery-a",
+  "r2-u03-bakery-b",
+  "r2-u03-related",
+  "r2-u03-unrelated",
+  "r2-u04-dup",
+  "r2-u05-conc",
+  "r2-u08-rerun",
+  "r2-u16-control",
+  "r2-u16-inject",
+  "r2-u17
+[DRIVER END] run_trials.py completed U01-U17 + FINAL + ANALYSIS sections (check intermediate for any trial-level exception recorded by harness exits). FINDINGS.md/conclusions.json to be written by researcher after reviewing this log.

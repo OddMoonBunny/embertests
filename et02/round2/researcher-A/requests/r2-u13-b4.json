@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r2-u13-b4", "kind": "embedding", "model_id": "nomic-embed-text-v1.5-q4km", "input": "budget probe harbour four", "config": {"seed": 13}}

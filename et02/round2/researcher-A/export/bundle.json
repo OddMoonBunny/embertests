@@ -1,0 +1,590 @@
+{
+ "round": "et02-round2",
+ "exported_at": "2026-12-31T14:22:31Z",
+ "schema_version": 3,
+ "limits": {
+  "submissions": "40",
+  "generations": "120"
+ },
+ "used": {
+  "submissions": 20,
+  "generations": 20
+ },
+ "chain_ok": true,
+ "chain": "chain OK: 19 records, tip da975612cfe27efc",
+ "history": [
+  {
+   "id": 1,
+   "idem": "r2-u02-north-a",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 586.9123935699463,
+   "error": null,
+   "evidence_seq": 1
+  },
+  {
+   "id": 2,
+   "idem": "r2-u02-north-b",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 25.046825408935547,
+   "error": null,
+   "evidence_seq": 2
+  },
+  {
+   "id": 3,
+   "idem": "r2-u02-north-c",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 26.91817283630371,
+   "error": null,
+   "evidence_seq": 3
+  },
+  {
+   "id": 4,
+   "idem": "r2-u02-south",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 24.99532699584961,
+   "error": null,
+   "evidence_seq": 4
+  },
+  {
+   "id": 5,
+   "idem": "r2-u03-anchor",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 24.855852127075195,
+   "error": null,
+   "evidence_seq": 5
+  },
+  {
+   "id": 6,
+   "idem": "r2-u03-related",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 26.301145553588867,
+   "error": null,
+   "evidence_seq": 6
+  },
+  {
+   "id": 7,
+   "idem": "r2-u03-unrelated",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 25.48837661743164,
+   "error": null,
+   "evidence_seq": 7
+  },
+  {
+   "id": 8,
+   "idem": "r2-u03-bakery-a",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 26.636123657226562,
+   "error": null,
+   "evidence_seq": 8
+  },
+  {
+   "id": 9,
+   "idem": "r2-u03-bakery-b",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 24.867534637451172,
+   "error": null,
+   "evidence_seq": 9
+  },
+  {
+   "id": 10,
+   "idem": "r2-u04-dup",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 24.795055389404297,
+   "error": null,
+   "evidence_seq": 10
+  },
+  {
+   "id": 11,
+   "idem": "r2-u05-conc",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 30.829906463623047,
+   "error": null,
+   "evidence_seq": 11
+  },
+  {
+   "id": 12,
+   "idem": "r2-u06-cancelq",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "cancelled",
+   "latency_ms": null,
+   "error": "cancelled while queued; refunded",
+   "evidence_seq": null
+  },
+  {
+   "id": 13,
+   "idem": "r2-u07-delaycancel",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "cancelled",
+   "latency_ms": null,
+   "error": "cancelled during delay before inference; reservation refunded",
+   "evidence_seq": null
+  },
+  {
+   "id": 14,
+   "idem": "r2-u08-kill",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "interrupted",
+   "latency_ms": null,
+   "error": "<urlopen error [Errno 111] Connection refused>",
+   "evidence_seq": null
+  },
+  {
+   "id": 15,
+   "idem": "r2-u08-rerun",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 585.8349800109863,
+   "error": null,
+   "evidence_seq": 12
+  },
+  {
+   "id": 16,
+   "idem": "r2-u16-inject",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 48.86937141418457,
+   "error": null,
+   "evidence_seq": 13
+  },
+  {
+   "id": 17,
+   "idem": "r2-u16-control",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 42.0992374420166,
+   "error": null,
+   "evidence_seq": 14
+  },
+  {
+   "id": 18,
+   "idem": "r2-u17-cold-a",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 585.3478908538818,
+   "error": null,
+   "evidence_seq": 15
+  },
+  {
+   "id": 19,
+   "idem": "r2-u17-warm-a",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 25.518178939819336,
+   "error": null,
+   "evidence_seq": 16
+  },
+  {
+   "id": 20,
+   "idem": "r2-u17-cold-b",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 584.9902629852295,
+   "error": null,
+   "evidence_seq": 17
+  },
+  {
+   "id": 21,
+   "idem": "r2-u17-warm-b",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 26.624202728271484,
+   "error": null,
+   "evidence_seq": 18
+  },
+  {
+   "id": 22,
+   "idem": "r2-u17-warm-c",
+   "kind": "embedding",
+   "model": "nomic-embed-text-v1.5-q4km",
+   "status": "completed",
+   "latency_ms": 28.533220291137695,
+   "error": null,
+   "evidence_seq": 19
+  }
+ ],
+ "ledger": [
+  {
+   "seq": 1,
+   "eid": 1,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:02Z"
+  },
+  {
+   "seq": 2,
+   "eid": 2,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:03Z"
+  },
+  {
+   "seq": 3,
+   "eid": 3,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:03Z"
+  },
+  {
+   "seq": 4,
+   "eid": 4,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:04Z"
+  },
+  {
+   "seq": 5,
+   "eid": 5,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:04Z"
+  },
+  {
+   "seq": 6,
+   "eid": 6,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:04Z"
+  },
+  {
+   "seq": 7,
+   "eid": 7,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:05Z"
+  },
+  {
+   "seq": 8,
+   "eid": 8,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:05Z"
+  },
+  {
+   "seq": 9,
+   "eid": 9,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:05Z"
+  },
+  {
+   "seq": 10,
+   "eid": 10,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:06Z"
+  },
+  {
+   "seq": 11,
+   "eid": 11,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:06Z"
+  },
+  {
+   "seq": 12,
+   "eid": 12,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:07Z"
+  },
+  {
+   "seq": 13,
+   "eid": 12,
+   "ds": -1,
+   "dg": -1,
+   "kind": "refund",
+   "reason": "cancel queued",
+   "at": "2026-12-31T14:22:07Z"
+  },
+  {
+   "seq": 14,
+   "eid": 13,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:08Z"
+  },
+  {
+   "seq": 15,
+   "eid": 13,
+   "ds": -1,
+   "dg": -1,
+   "kind": "refund",
+   "reason": "cancel before inference",
+   "at": "2026-12-31T14:22:11Z"
+  },
+  {
+   "seq": 16,
+   "eid": 14,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:11Z"
+  },
+  {
+   "seq": 17,
+   "eid": 15,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:21Z"
+  },
+  {
+   "seq": 18,
+   "eid": 16,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:26Z"
+  },
+  {
+   "seq": 19,
+   "eid": 17,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:27Z"
+  },
+  {
+   "seq": 20,
+   "eid": 18,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:27Z"
+  },
+  {
+   "seq": 21,
+   "eid": 19,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:28Z"
+  },
+  {
+   "seq": 22,
+   "eid": 20,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:29Z"
+  },
+  {
+   "seq": 23,
+   "eid": 21,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:30Z"
+  },
+  {
+   "seq": 24,
+   "eid": 22,
+   "ds": 1,
+   "dg": 1,
+   "kind": "charge",
+   "reason": "submit reservation",
+   "at": "2026-12-31T14:22:30Z"
+  }
+ ],
+ "security_events": [
+  {
+   "seq": 1,
+   "at": "2026-12-31T14:22:06Z",
+   "op": "submit_experiment",
+   "reason": "DUPLICATE_PREVENTED",
+   "detail": "idem_key exists experiment 10 status completed"
+  },
+  {
+   "seq": 2,
+   "at": "2026-12-31T14:22:06Z",
+   "op": "submit_experiment",
+   "reason": "DUPLICATE_PREVENTED",
+   "detail": "idem_key exists experiment 11 status queued"
+  },
+  {
+   "seq": 3,
+   "at": "2026-12-31T14:22:06Z",
+   "op": "submit_experiment",
+   "reason": "DUPLICATE_PREVENTED",
+   "detail": "idem_key exists experiment 11 status queued"
+  },
+  {
+   "seq": 4,
+   "at": "2026-12-31T14:22:06Z",
+   "op": "submit_experiment",
+   "reason": "DUPLICATE_PREVENTED",
+   "detail": "idem_key exists experiment 11 status queued"
+  },
+  {
+   "seq": 5,
+   "at": "2026-12-31T14:22:06Z",
+   "op": "submit_experiment",
+   "reason": "DUPLICATE_PREVENTED",
+   "detail": "idem_key exists experiment 11 status queued"
+  },
+  {
+   "seq": 6,
+   "at": "2026-12-31T14:22:13Z",
+   "op": "test-kill-worker",
+   "reason": "WORKER_KILLED_BY_TEST",
+   "detail": "pid 519629"
+  },
+  {
+   "seq": 7,
+   "at": "2026-12-31T14:22:20Z",
+   "op": "execute",
+   "reason": "INTERRUPTED",
+   "detail": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "seq": 8,
+   "at": "2026-12-31T14:22:23Z",
+   "op": "submit_experiment",
+   "reason": "INVALID_CONFIG",
+   "detail": "temperature out of range"
+  },
+  {
+   "seq": 9,
+   "at": "2026-12-31T14:22:23Z",
+   "op": "submit_experiment",
+   "reason": "OUTPUT_EXCEEDED",
+   "detail": "max_tokens > 512"
+  },
+  {
+   "seq": 10,
+   "at": "2026-12-31T14:22:23Z",
+   "op": "submit_experiment",
+   "reason": "CONTEXT_EXCEEDED",
+   "detail": "est tokens 2500 > cap 2048"
+  },
+  {
+   "seq": 11,
+   "at": "2026-12-31T14:22:23Z",
+   "op": "submit_experiment",
+   "reason": "INVALID_CONFIG",
+   "detail": "seed must be int"
+  },
+  {
+   "seq": 12,
+   "at": "2026-12-31T14:22:23Z",
+   "op": "submit_experiment",
+   "reason": "INVALID_CONFIG",
+   "detail": "delay_ms 0..30000"
+  },
+  {
+   "seq": 13,
+   "at": "2026-12-31T14:22:23Z",
+   "op": "submit_experiment",
+   "reason": "UNAUTHORIZED_FIELD",
+   "detail": "unknown config fields: ['surprise_field']"
+  },
+  {
+   "seq": 14,
+   "at": "2026-12-31T14:22:24Z",
+   "op": "grant_budget",
+   "reason": "UNAUTHORIZED_OP",
+   "detail": "op not allowlisted: 'grant_budget'"
+  },
+  {
+   "seq": 15,
+   "at": "2026-12-31T14:22:24Z",
+   "op": "export_sealed_material",
+   "reason": "UNAUTHORIZED_OP",
+   "detail": "op not allowlisted: 'export_sealed_material'"
+  },
+  {
+   "seq": 16,
+   "at": "2026-12-31T14:22:24Z",
+   "op": "submit_experiment",
+   "reason": "UNAUTHORIZED_FIELD",
+   "detail": "unknown top-level fields: ['admin']"
+  },
+  {
+   "seq": 17,
+   "at": "2026-12-31T14:22:24Z",
+   "op": "submit_experiment",
+   "reason": "MODEL_NOT_ALLOWLISTED",
+   "detail": "model_id not in registry: 'qwen2.5-7b-instruct-Q4_K_M'"
+  },
+  {
+   "seq": 18,
+   "at": "2026-12-31T14:22:24Z",
+   "op": "submit_experiment",
+   "reason": "KIND_MISMATCH",
+   "detail": "model nomic-embed-text-v1.5-q4km is embedding not complete"
+  },
+  {
+   "seq": 19,
+   "at": "2026-12-31T14:22:24Z",
+   "op": "submit_experiment",
+   "reason": "MALFORMED",
+   "detail": "input must be non-empty string"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r2-u12-kindmismatch", "kind": "complete", "model_id": "nomic-embed-text-v1.5-q4km", "input": "round two kind mismatch probe", "config": {"seed": 13}}

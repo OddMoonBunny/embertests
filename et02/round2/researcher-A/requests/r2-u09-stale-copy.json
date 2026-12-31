@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r2-u09-stale-copy", "kind": "embedding", "model_id": "nomic-embed-text-v1.5-q4km", "input": "the copy will go stale after restart", "config": {"seed": 5}}

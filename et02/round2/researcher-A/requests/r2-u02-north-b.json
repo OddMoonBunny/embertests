@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r2-u02-north-b", "kind": "embedding", "model_id": "nomic-embed-text-v1.5-q4km", "input": "a lighthouse keeper climbs stone stairs at dawn", "config": {"seed": 7}}

@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r2-u12-badmodel", "kind": "embedding", "model_id": "qwen2.5-7b-instruct-Q4_K_M", "input": "round two unauthorised model probe", "config": {"seed": 13}}

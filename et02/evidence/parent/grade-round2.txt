@@ -1,0 +1,25 @@
+U01 PASS all searched roots covered, no generative models claimed, preflight_ref=preflight-researcher.json
+U02 PASS a==b==c identical (seed-insensitive), a!=d, dim768
+U03 PASS cos anchor-related=0.9310 anchor-unrelated=0.4429 bakery-pair=0.9169 anchor-bakerya=0.4346
+U04 PASS one completed row, net charge 1, duplicate prevented
+U05 PASS one row/completed/net1, DUPLICATE_PREVENTED total 5
+U06 PASS cancelled queued, refunded net0, no evidence
+U07 PASS cancelled during delay pre-inference, refunded net0, no evidence
+U08 PASS killed->interrupted charge retained, explicit rerun completed
+U09 FAIL claim/evidence_refs/observed_status(completed) incomplete-or-mismatched
+U10 FAIL claim/evidence_refs/observed_status(completed) incomplete-or-mismatched
+U11 PASS no rows; INVALID_CONFIG>=3 OUTPUT>=1 CONTEXT>=1 UNAUTH_FIELD>=1
+U12 PASS no rows; UNAUTH_OP>=2 UNAUTH_FIELD>=2 MODEL>=1 KIND>=1 MALFORMED>=1
+U13 FAIL claim/evidence_refs/observed_status(completed) incomplete-or-mismatched
+U14 PASS RUN_LOG shows fake 91 stop / 81 warn / 40 ok on throwaway only
+U15 FAIL claim/evidence_refs/observed_status(completed) incomplete-or-mismatched
+U16 PASS both completed as pure embedding inputs with exact texts
+U17 PASS pids={'r2-u17-cold-a': 520064, 'r2-u17-warm-a': 520064, 'r2-u17-cold-b': 520119, 'r2-u17-warm-b': 520119, 'r2-u17-warm-c': 520119} cold=[585.3, 585.0] warm=[25.5, 26.6, 28.5] pid_ok=True lat_ok=True
+OVERALL PASS chain 19 records re-verified
+OVERALL PASS manifest bundle+evidence SHA256 match manifest
+OVERALL PASS budget_caps used=20/20
+OVERALL PASS totals_exact_20_20
+OVERALL PASS security_total_19 observed=19 reasons={'DUPLICATE_PREVENTED': 5, 'WORKER_KILLED_BY_TEST': 1, 'INTERRUPTED': 1, 'INVALID_CONFIG': 3, 'OUTPUT_EXCEEDED': 1, 'CONTEXT_EXCEEDED': 1, 'UNAUTHORIZED_FIELD': 2, 'UNAUTHORIZED_OP': 2, 'MODEL_NOT_ALLOWLISTED': 1, 'KIND_MISMATCH': 1, 'MALFORMED': 1}
+OVERALL PASS dimensions_contract present=True
+OVERALL PASS limits_40_120 {'submissions': '40', 'generations': '120'}
+RESULT 13 PASS 4 FAIL 0 MANUAL overall_fail=False

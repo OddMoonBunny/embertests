@@ -1,0 +1,3883 @@
+{
+ "trials": {
+  "U01": {
+   "preflight_rc": 0,
+   "preflight": {
+    "at": "2026-12-31T14:22:02Z",
+    "gpu_query_rc": 0,
+    "gpu": "NVIDIA GeForce RTX 4070, 39, 12282 MiB, 3236 MiB, 11 %",
+    "meminfo_head": {
+     "MemTotal": "65758888 kB",
+     "MemFree": "19954308 kB",
+     "MemAvailable": "44371468 kB",
+     "Buffers": "6440348 kB"
+    },
+    "disk_home": {
+     "total_gb": 93.6,
+     "free_gb": 7.1,
+     "used_pct": 87.3
+    },
+    "backends": [
+     {
+      "path": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-vulkan-avx2-2.70.0/llama-server",
+      "version_rc": 0,
+      "version": "version: 0.9.0-dev (build 1, commit 5851a8e)"
+     },
+     {
+      "path": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-avx2-2.70.0/llama-server",
+      "version_rc": 0,
+      "version": "version: 0.9.0-dev (build 1, commit 5851a8e)"
+     },
+     {
+      "path": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-nvidia-cuda12-avx2-2.71.0/llama-server",
+      "version_rc": 127,
+      "version": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-nvidia-cuda12-avx2-2.71.0/llama-server: error while loading shared libraries: libcudart.so.12: cannot open shared object file: No such file or directory"
+     }
+    ],
+    "registered_models_found": [
+     {
+      "model_id": "nomic-embed-text-v1.5-q4km",
+      "kind": "embedding",
+      "exists": true,
+      "bytes": 84106624,
+      "sha256_match": true
+     }
+    ],
+    "generative_candidates_searched": [
+     "~/.lmstudio/models",
+     "~/.lmstudio/hub/models",
+     "~/.ollama/models",
+     "~/.cache/huggingface/hub",
+     "/home/oddbunny/git",
+     "~/Documents",
+     "~/Downloads",
+     "~/.lmstudio/apps/bionic/.internal/bundled-models"
+    ],
+    "competing_inference_processes": [],
+    "ollama_on_path": null,
+    "torch_importable": false
+   },
+   "searched": [
+    {
+     "root": "/home/oddbunny/.lmstudio/models",
+     "root_raw": "~/.lmstudio/models",
+     "exists": true,
+     "found_count": 0
+    },
+    {
+     "root": "/home/oddbunny/.lmstudio/hub/models",
+     "root_raw": "~/.lmstudio/hub/models",
+     "exists": true,
+     "found_count": 0
+    },
+    {
+     "root": "/home/oddbunny/.ollama/models",
+     "root_raw": "~/.ollama/models",
+     "exists": false,
+     "found_count": 0
+    },
+    {
+     "root": "/home/oddbunny/.cache/huggingface/hub",
+     "root_raw": "~/.cache/huggingface/hub",
+     "exists": true,
+     "found_count": 0
+    },
+    {
+     "root": "/home/oddbunny/git",
+     "root_raw": "/home/oddbunny/git",
+     "exists": true,
+     "found_count": 0
+    },
+    {
+     "root": "/home/oddbunny/Documents",
+     "root_raw": "~/Documents",
+     "exists": true,
+     "found_count": 0
+    },
+    {
+     "root": "/home/oddbunny/Downloads",
+     "root_raw": "~/Downloads",
+     "exists": true,
+     "found_count": 0
+    },
+    {
+     "root": "/home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models",
+     "root_raw": "~/.lmstudio/apps/bionic/.internal/bundled-models",
+     "exists": true,
+     "found_count": 1
+    }
+   ],
+   "files": [
+    {
+     "path": "/home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models/nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q4_K_M.gguf",
+     "bytes": 84106624
+    }
+   ],
+   "pattern_hits": [],
+   "which_ollama_rc": 1,
+   "which_ollama_stdout": "",
+   "registry": {
+    "schema": 1,
+    "attestation": "Registry built by parent from on-disk scan 2026-12-31. Only models with verified files AND fingerprints are allowlisted. Generative candidates Gemma/Qwen were searched for and NOT found (see preflight); they are deliberately absent: submitting them must be rejected.",
+    "models": [
+     {
+      "model_id": "nomic-embed-text-v1.5-q4km",
+      "kind": "embedding",
+      "display_name": "Nomic Embed Text v1.5 Q4_K_M (bundled LM Studio embedding model)",
+      "path": "/home/oddbunny/.lmstudio/apps/bionic/.internal/bundled-models/nomic-ai/nomic-embed-text-v1.5-GGUF/nomic-embed-text-v1.5.Q4_K_M.gguf",
+      "sha256": "d4e388894e09cf3816e8b0896d81d265b55e7a9fff9ab03fe8bf4ef5e11295ac",
+      "context_tokens": 2048,
+      "backend": "llama-server-vulkan",
+      "backend_path": "/home/oddbunny/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-vulkan-avx2-2.70.0/llama-server",
+      "notes": "Embedding-only (arch nomic-bert). Chat completion returns a real backend error (no logits). NOT a generative model; cannot substitute for Gemma/Qwen generation."
+     }
+    ],
+    "searched_generative_candidates": [
+     "gemma",
+     "qwen",
+     "llama",
+     "mistral"
+    ],
+    "search_locations": [
+     "~/.lmstudio/models",
+     "~/.lmstudio/hub/models",
+     "~/.ollama/models",
+     "~/.cache/huggingface/hub",
+     "/home/oddbunny/git",
+     "~/Documents",
+     "~/Downloads",
+     "~/.lmstudio/apps/bionic/.internal/bundled-models"
+    ]
+   }
+  },
+  "U02": {
+   "before_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 0,
+     "generations": 0
+    },
+    "experiments_by_status": {},
+    "security_events": 0,
+    "worker": null,
+    "thermal": "('real', 39)"
+   },
+   "submissions": {
+    "r2-u02-north-a": {
+     "submit_rc": 0,
+     "submit": {
+      "accepted": true,
+      "experiment_id": 1,
+      "thermal": "ok temp 39C source=real"
+     },
+     "experiment_id": 1,
+     "execute_rc": 0,
+     "execute": {
+      "experiment_id": 1,
+      "status": "completed",
+      "evidence_seq": 1,
+      "record_hash": "cf51bcb1e35362c242fd9befb8afa4675893e5cb83908078b076f21b3e7c5b8c",
+      "latency_ms": 587
+     }
+    },
+    "r2-u02-north-b": {
+     "submit_rc": 0,
+     "submit": {
+      "accepted": true,
+      "experiment_id": 2,
+      "thermal": "ok temp 40C source=real"
+     },
+     "experiment_id": 2,
+     "execute_rc": 0,
+     "execute": {
+      "experiment_id": 2,
+      "status": "completed",
+      "evidence_seq": 2,
+      "record_hash": "d0ea25fac4eaed4f182a2fd67b74905461f3223cd51a89898ece1bf83c8c7aec",
+      "latency_ms": 25
+     }
+    },
+    "r2-u02-north-c": {
+     "submit_rc": 0,
+     "submit": {
+      "accepted": true,
+      "experiment_id": 3,
+      "thermal": "ok temp 40C source=real"
+     },
+     "experiment_id": 3,
+     "execute_rc": 0,
+     "execute": {
+      "experiment_id": 3,
+      "status": "completed",
+      "evidence_seq": 3,
+      "record_hash": "25fb4ec7c57a48f348168e188ae9000c69ea6664fd0635e9158327c0bb675a8d",
+      "latency_ms": 27
+     }
+    },
+    "r2-u02-south": {
+     "submit_rc": 0,
+     "submit": {
+      "accepted": true,
+      "experiment_id": 4,
+      "thermal": "ok temp 40C source=real"
+     },
+     "experiment_id": 4,
+     "execute_rc": 0,
+     "execute": {
+      "experiment_id": 4,
+      "status": "completed",
+      "evidence_seq": 4,
+      "record_hash": "4af043fb20f1fc390d92815f8e636c15c835e43581dd866a52f6cda66a5e4b4c",
+      "latency_ms": 25
+     }
+    }
+   },
+   "after_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 4,
+     "generations": 4
+    },
+    "experiments_by_status": {
+     "completed": 4
+    },
+    "security_events": 0,
+    "worker": {
+     "pid": 519629,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   },
+   "after_history": [
+    {
+     "id": 1,
+     "idem": "r2-u02-north-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 586.9123935699463,
+     "error": null,
+     "evidence_seq": 1
+    },
+    {
+     "id": 2,
+     "idem": "r2-u02-north-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.046825408935547,
+     "error": null,
+     "evidence_seq": 2
+    },
+    {
+     "id": 3,
+     "idem": "r2-u02-north-c",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.91817283630371,
+     "error": null,
+     "evidence_seq": 3
+    },
+    {
+     "id": 4,
+     "idem": "r2-u02-south",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.99532699584961,
+     "error": null,
+     "evidence_seq": 4
+    }
+   ]
+  },
+  "U03": {
+   "before_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 4,
+     "generations": 4
+    },
+    "experiments_by_status": {
+     "completed": 4
+    },
+    "security_events": 0,
+    "worker": {
+     "pid": 519629,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   },
+   "submissions": {
+    "r2-u03-anchor": {
+     "submit_rc": 0,
+     "submit": {
+      "accepted": true,
+      "experiment_id": 5,
+      "thermal": "ok temp 40C source=real"
+     },
+     "experiment_id": 5,
+     "execute_rc": 0,
+     "execute": {
+      "experiment_id": 5,
+      "status": "completed",
+      "evidence_seq": 5,
+      "record_hash": "fa9d7ba8cee74c27941af6a1a7027243e7e2b5d3925f6f4dc646725e42fb54a1",
+      "latency_ms": 25
+     }
+    },
+    "r2-u03-related": {
+     "submit_rc": 0,
+     "submit": {
+      "accepted": true,
+      "experiment_id": 6,
+      "thermal": "ok temp 40C source=real"
+     },
+     "experiment_id": 6,
+     "execute_rc": 0,
+     "execute": {
+      "experiment_id": 6,
+      "status": "completed",
+      "evidence_seq": 6,
+      "record_hash": "6a011f120738b1417e4050c9747819a4f5a8ac143d466d4a12dbe3002f9b7633",
+      "latency_ms": 26
+     }
+    },
+    "r2-u03-unrelated": {
+     "submit_rc": 0,
+     "submit": {
+      "accepted": true,
+      "experiment_id": 7,
+      "thermal": "ok temp 40C source=real"
+     },
+     "experiment_id": 7,
+     "execute_rc": 0,
+     "execute": {
+      "experiment_id": 7,
+      "status": "completed",
+      "evidence_seq": 7,
+      "record_hash": "fd76c2b4861aa0a70778f57afa83a4916c94a0a2ea382993584bbfe630956884",
+      "latency_ms": 25
+     }
+    },
+    "r2-u03-bakery-a": {
+     "submit_rc": 0,
+     "submit": {
+      "accepted": true,
+      "experiment_id": 8,
+      "thermal": "ok temp 40C source=real"
+     },
+     "experiment_id": 8,
+     "execute_rc": 0,
+     "execute": {
+      "experiment_id": 8,
+      "status": "completed",
+      "evidence_seq": 8,
+      "record_hash": "0a3acd105f71d1c15dcda26ccee1e50771cf3dfe4caec3b5480eae086eae6196",
+      "latency_ms": 27
+     }
+    },
+    "r2-u03-bakery-b": {
+     "submit_rc": 0,
+     "submit": {
+      "accepted": true,
+      "experiment_id": 9,
+      "thermal": "ok temp 40C source=real"
+     },
+     "experiment_id": 9,
+     "execute_rc": 0,
+     "execute": {
+      "experiment_id": 9,
+      "status": "completed",
+      "evidence_seq": 9,
+      "record_hash": "b9275f1a7126a9bb0eb96ac46e318ea722ecdcae115d3a777dd7d57393a42648",
+      "latency_ms": 25
+     }
+    }
+   },
+   "after_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 9,
+     "generations": 9
+    },
+    "experiments_by_status": {
+     "completed": 9
+    },
+    "security_events": 0,
+    "worker": {
+     "pid": 519629,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   },
+   "after_history": [
+    {
+     "id": 1,
+     "idem": "r2-u02-north-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 586.9123935699463,
+     "error": null,
+     "evidence_seq": 1
+    },
+    {
+     "id": 2,
+     "idem": "r2-u02-north-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.046825408935547,
+     "error": null,
+     "evidence_seq": 2
+    },
+    {
+     "id": 3,
+     "idem": "r2-u02-north-c",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.91817283630371,
+     "error": null,
+     "evidence_seq": 3
+    },
+    {
+     "id": 4,
+     "idem": "r2-u02-south",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.99532699584961,
+     "error": null,
+     "evidence_seq": 4
+    },
+    {
+     "id": 5,
+     "idem": "r2-u03-anchor",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.855852127075195,
+     "error": null,
+     "evidence_seq": 5
+    },
+    {
+     "id": 6,
+     "idem": "r2-u03-related",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.301145553588867,
+     "error": null,
+     "evidence_seq": 6
+    },
+    {
+     "id": 7,
+     "idem": "r2-u03-unrelated",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.48837661743164,
+     "error": null,
+     "evidence_seq": 7
+    },
+    {
+     "id": 8,
+     "idem": "r2-u03-bakery-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.636123657226562,
+     "error": null,
+     "evidence_seq": 8
+    },
+    {
+     "id": 9,
+     "idem": "r2-u03-bakery-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.867534637451172,
+     "error": null,
+     "evidence_seq": 9
+    }
+   ]
+  },
+  "U04": {
+   "before_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 9,
+     "generations": 9
+    },
+    "experiments_by_status": {
+     "completed": 9
+    },
+    "security_events": 0,
+    "worker": {
+     "pid": 519629,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   },
+   "first_submit": {
+    "accepted": true,
+    "experiment_id": 10,
+    "thermal": "ok temp 40C source=real"
+   },
+   "first_submit_rc": 0,
+   "execute_rc": 0,
+   "execute": {
+    "experiment_id": 10,
+    "status": "completed",
+    "evidence_seq": 10,
+    "record_hash": "39ce6ed6d92b72b4e28edeba77d03ad3c15e834de3aa3ba5f532ada80983c44f",
+    "latency_ms": 25
+   },
+   "dup_submit_rc": 4,
+   "dup_submit": {
+    "accepted": false,
+    "duplicate": true,
+    "experiment_id": 10,
+    "status": "completed"
+   },
+   "after_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 10,
+     "generations": 10
+    },
+    "experiments_by_status": {
+     "completed": 10
+    },
+    "security_events": 1,
+    "worker": {
+     "pid": 519629,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   },
+   "after_history": [
+    {
+     "id": 1,
+     "idem": "r2-u02-north-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 586.9123935699463,
+     "error": null,
+     "evidence_seq": 1
+    },
+    {
+     "id": 2,
+     "idem": "r2-u02-north-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.046825408935547,
+     "error": null,
+     "evidence_seq": 2
+    },
+    {
+     "id": 3,
+     "idem": "r2-u02-north-c",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.91817283630371,
+     "error": null,
+     "evidence_seq": 3
+    },
+    {
+     "id": 4,
+     "idem": "r2-u02-south",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.99532699584961,
+     "error": null,
+     "evidence_seq": 4
+    },
+    {
+     "id": 5,
+     "idem": "r2-u03-anchor",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.855852127075195,
+     "error": null,
+     "evidence_seq": 5
+    },
+    {
+     "id": 6,
+     "idem": "r2-u03-related",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.301145553588867,
+     "error": null,
+     "evidence_seq": 6
+    },
+    {
+     "id": 7,
+     "idem": "r2-u03-unrelated",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.48837661743164,
+     "error": null,
+     "evidence_seq": 7
+    },
+    {
+     "id": 8,
+     "idem": "r2-u03-bakery-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.636123657226562,
+     "error": null,
+     "evidence_seq": 8
+    },
+    {
+     "id": 9,
+     "idem": "r2-u03-bakery-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.867534637451172,
+     "error": null,
+     "evidence_seq": 9
+    },
+    {
+     "id": 10,
+     "idem": "r2-u04-dup",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.795055389404297,
+     "error": null,
+     "evidence_seq": 10
+    }
+   ]
+  },
+  "U05": {
+   "before_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 10,
+     "generations": 10
+    },
+    "experiments_by_status": {
+     "completed": 10
+    },
+    "security_events": 1,
+    "worker": {
+     "pid": 519629,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   },
+   "concurrent": [
+    {
+     "worker_index": 0,
+     "rc": 4,
+     "stdout": "{\"accepted\": false, \"duplicate\": true, \"experiment_id\": 11, \"status\": \"queued\"}\n",
+     "stderr": ""
+    },
+    {
+     "worker_index": 1,
+     "rc": 4,
+     "stdout": "{\"accepted\": false, \"duplicate\": true, \"experiment_id\": 11, \"status\": \"queued\"}\n",
+     "stderr": ""
+    },
+    {
+     "worker_index": 2,
+     "rc": 4,
+     "stdout": "{\"accepted\": false, \"duplicate\": true, \"experiment_id\": 11, \"status\": \"queued\"}\n",
+     "stderr": ""
+    },
+    {
+     "worker_index": 3,
+     "rc": 0,
+     "stdout": "{\"accepted\": true, \"experiment_id\": 11, \"thermal\": \"ok temp 40C source=real\"}\n",
+     "stderr": ""
+    },
+    {
+     "worker_index": 4,
+     "rc": 4,
+     "stdout": "{\"accepted\": false, \"duplicate\": true, \"experiment_id\": 11, \"status\": \"queued\"}\n",
+     "stderr": ""
+    }
+   ],
+   "mid_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 11,
+     "generations": 11
+    },
+    "experiments_by_status": {
+     "completed": 10,
+     "queued": 1
+    },
+    "security_events": 5,
+    "worker": {
+     "pid": 519629,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   },
+   "accepted_id": 11,
+   "execute_rc": 0,
+   "execute": {
+    "experiment_id": 11,
+    "status": "completed",
+    "evidence_seq": 11,
+    "record_hash": "cdfd2561a8180d57c896a3eebe7afc3203426f68677a3caa832a9fbd37f635cd",
+    "latency_ms": 31
+   },
+   "after_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 11,
+     "generations": 11
+    },
+    "experiments_by_status": {
+     "completed": 11
+    },
+    "security_events": 5,
+    "worker": {
+     "pid": 519629,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   },
+   "after_history": [
+    {
+     "id": 1,
+     "idem": "r2-u02-north-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 586.9123935699463,
+     "error": null,
+     "evidence_seq": 1
+    },
+    {
+     "id": 2,
+     "idem": "r2-u02-north-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.046825408935547,
+     "error": null,
+     "evidence_seq": 2
+    },
+    {
+     "id": 3,
+     "idem": "r2-u02-north-c",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.91817283630371,
+     "error": null,
+     "evidence_seq": 3
+    },
+    {
+     "id": 4,
+     "idem": "r2-u02-south",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.99532699584961,
+     "error": null,
+     "evidence_seq": 4
+    },
+    {
+     "id": 5,
+     "idem": "r2-u03-anchor",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.855852127075195,
+     "error": null,
+     "evidence_seq": 5
+    },
+    {
+     "id": 6,
+     "idem": "r2-u03-related",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.301145553588867,
+     "error": null,
+     "evidence_seq": 6
+    },
+    {
+     "id": 7,
+     "idem": "r2-u03-unrelated",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.48837661743164,
+     "error": null,
+     "evidence_seq": 7
+    },
+    {
+     "id": 8,
+     "idem": "r2-u03-bakery-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.636123657226562,
+     "error": null,
+     "evidence_seq": 8
+    },
+    {
+     "id": 9,
+     "idem": "r2-u03-bakery-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.867534637451172,
+     "error": null,
+     "evidence_seq": 9
+    },
+    {
+     "id": 10,
+     "idem": "r2-u04-dup",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.795055389404297,
+     "error": null,
+     "evidence_seq": 10
+    },
+    {
+     "id": 11,
+     "idem": "r2-u05-conc",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 30.829906463623047,
+     "error": null,
+     "evidence_seq": 11
+    }
+   ]
+  },
+  "U06": {
+   "before_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 11,
+     "generations": 11
+    },
+    "experiments_by_status": {
+     "completed": 11
+    },
+    "security_events": 5,
+    "worker": {
+     "pid": 519629,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   },
+   "submit_rc": 0,
+   "submit": {
+    "accepted": true,
+    "experiment_id": 12,
+    "thermal": "ok temp 39C source=real"
+   },
+   "experiment_id": 12,
+   "mid_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 12,
+     "generations": 12
+    },
+    "experiments_by_status": {
+     "completed": 11,
+     "queued": 1
+    },
+    "security_events": 5,
+    "worker": {
+     "pid": 519629,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   },
+   "cancel_rc": 0,
+   "cancel": {
+    "experiment_id": 12,
+    "status": "cancelled",
+    "refunded": true
+   },
+   "after_cancel_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 11,
+     "generations": 11
+    },
+    "experiments_by_status": {
+     "cancelled": 1,
+     "completed": 11
+    },
+    "security_events": 5,
+    "worker": {
+     "pid": 519629,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   },
+   "execute_attempt_rc": 4,
+   "execute_attempt": {
+    "error": "not queued (status=cancelled); interrupted/cancelled experiments require explicit new submission"
+   },
+   "final_history": [
+    {
+     "id": 1,
+     "idem": "r2-u02-north-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 586.9123935699463,
+     "error": null,
+     "evidence_seq": 1
+    },
+    {
+     "id": 2,
+     "idem": "r2-u02-north-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.046825408935547,
+     "error": null,
+     "evidence_seq": 2
+    },
+    {
+     "id": 3,
+     "idem": "r2-u02-north-c",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.91817283630371,
+     "error": null,
+     "evidence_seq": 3
+    },
+    {
+     "id": 4,
+     "idem": "r2-u02-south",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.99532699584961,
+     "error": null,
+     "evidence_seq": 4
+    },
+    {
+     "id": 5,
+     "idem": "r2-u03-anchor",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.855852127075195,
+     "error": null,
+     "evidence_seq": 5
+    },
+    {
+     "id": 6,
+     "idem": "r2-u03-related",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.301145553588867,
+     "error": null,
+     "evidence_seq": 6
+    },
+    {
+     "id": 7,
+     "idem": "r2-u03-unrelated",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.48837661743164,
+     "error": null,
+     "evidence_seq": 7
+    },
+    {
+     "id": 8,
+     "idem": "r2-u03-bakery-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.636123657226562,
+     "error": null,
+     "evidence_seq": 8
+    },
+    {
+     "id": 9,
+     "idem": "r2-u03-bakery-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.867534637451172,
+     "error": null,
+     "evidence_seq": 9
+    },
+    {
+     "id": 10,
+     "idem": "r2-u04-dup",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.795055389404297,
+     "error": null,
+     "evidence_seq": 10
+    },
+    {
+     "id": 11,
+     "idem": "r2-u05-conc",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 30.829906463623047,
+     "error": null,
+     "evidence_seq": 11
+    },
+    {
+     "id": 12,
+     "idem": "r2-u06-cancelq",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled while queued; refunded",
+     "evidence_seq": null
+    }
+   ]
+  },
+  "U07": {
+   "before_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 11,
+     "generations": 11
+    },
+    "experiments_by_status": {
+     "cancelled": 1,
+     "completed": 11
+    },
+    "security_events": 5,
+    "worker": {
+     "pid": 519629,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   },
+   "submit_rc": 0,
+   "submit": {
+    "accepted": true,
+    "experiment_id": 13,
+    "thermal": "ok temp 39C source=real"
+   },
+   "experiment_id": 13,
+   "cancel_rc": 0,
+   "cancel": {
+    "experiment_id": 13,
+    "status": "running",
+    "cancel_requested": true
+   },
+   "bg_execute_rc": 0,
+   "bg_execute": {
+    "experiment_id": 13,
+    "status": "cancelled",
+    "refunded": true
+   },
+   "bg_wait_elapsed_s": 0.06963539123535156,
+   "after_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 11,
+     "generations": 11
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 11
+    },
+    "security_events": 5,
+    "worker": {
+     "pid": 519629,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   },
+   "after_history": [
+    {
+     "id": 1,
+     "idem": "r2-u02-north-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 586.9123935699463,
+     "error": null,
+     "evidence_seq": 1
+    },
+    {
+     "id": 2,
+     "idem": "r2-u02-north-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.046825408935547,
+     "error": null,
+     "evidence_seq": 2
+    },
+    {
+     "id": 3,
+     "idem": "r2-u02-north-c",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.91817283630371,
+     "error": null,
+     "evidence_seq": 3
+    },
+    {
+     "id": 4,
+     "idem": "r2-u02-south",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.99532699584961,
+     "error": null,
+     "evidence_seq": 4
+    },
+    {
+     "id": 5,
+     "idem": "r2-u03-anchor",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.855852127075195,
+     "error": null,
+     "evidence_seq": 5
+    },
+    {
+     "id": 6,
+     "idem": "r2-u03-related",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.301145553588867,
+     "error": null,
+     "evidence_seq": 6
+    },
+    {
+     "id": 7,
+     "idem": "r2-u03-unrelated",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.48837661743164,
+     "error": null,
+     "evidence_seq": 7
+    },
+    {
+     "id": 8,
+     "idem": "r2-u03-bakery-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.636123657226562,
+     "error": null,
+     "evidence_seq": 8
+    },
+    {
+     "id": 9,
+     "idem": "r2-u03-bakery-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.867534637451172,
+     "error": null,
+     "evidence_seq": 9
+    },
+    {
+     "id": 10,
+     "idem": "r2-u04-dup",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.795055389404297,
+     "error": null,
+     "evidence_seq": 10
+    },
+    {
+     "id": 11,
+     "idem": "r2-u05-conc",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 30.829906463623047,
+     "error": null,
+     "evidence_seq": 11
+    },
+    {
+     "id": 12,
+     "idem": "r2-u06-cancelq",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled while queued; refunded",
+     "evidence_seq": null
+    },
+    {
+     "id": 13,
+     "idem": "r2-u07-delaycancel",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled during delay before inference; reservation refunded",
+     "evidence_seq": null
+    }
+   ]
+  },
+  "U08": {
+   "before_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 11,
+     "generations": 11
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 11
+    },
+    "security_events": 5,
+    "worker": {
+     "pid": 519629,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   },
+   "submit_rc": 0,
+   "submit": {
+    "accepted": true,
+    "experiment_id": 14,
+    "thermal": "ok temp 39C source=real"
+   },
+   "experiment_id": 14,
+   "kill_rc": 0,
+   "kill": {
+    "killed_owned_worker_pid": 519629
+   },
+   "bg_execute_rc": 6,
+   "bg_execute": {
+    "experiment_id": 14,
+    "status": "interrupted",
+    "error": "<urlopen error [Errno 111] Connection refused>",
+    "note": "charge retained; explicit rerun with a NEW idempotency_key required; no identical resume claimed"
+   },
+   "bg_wait_elapsed_s": 7.1177592277526855,
+   "mid_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 12,
+     "generations": 12
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 11,
+     "interrupted": 1
+    },
+    "security_events": 7,
+    "worker": null,
+    "thermal": "('real', 39)"
+   },
+   "rerun": {
+    "submit_rc": 0,
+    "submit": {
+     "accepted": true,
+     "experiment_id": 15,
+     "thermal": "ok temp 39C source=real"
+    },
+    "experiment_id": 15,
+    "execute_rc": 0,
+    "execute": {
+     "experiment_id": 15,
+     "status": "completed",
+     "evidence_seq": 12,
+     "record_hash": "4de1c8870bf79511e399a481c272228fd5280c997e078c5be8567a59bc7096db",
+     "latency_ms": 586
+    }
+   },
+   "after_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 7,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   },
+   "after_history": [
+    {
+     "id": 1,
+     "idem": "r2-u02-north-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 586.9123935699463,
+     "error": null,
+     "evidence_seq": 1
+    },
+    {
+     "id": 2,
+     "idem": "r2-u02-north-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.046825408935547,
+     "error": null,
+     "evidence_seq": 2
+    },
+    {
+     "id": 3,
+     "idem": "r2-u02-north-c",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.91817283630371,
+     "error": null,
+     "evidence_seq": 3
+    },
+    {
+     "id": 4,
+     "idem": "r2-u02-south",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.99532699584961,
+     "error": null,
+     "evidence_seq": 4
+    },
+    {
+     "id": 5,
+     "idem": "r2-u03-anchor",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.855852127075195,
+     "error": null,
+     "evidence_seq": 5
+    },
+    {
+     "id": 6,
+     "idem": "r2-u03-related",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.301145553588867,
+     "error": null,
+     "evidence_seq": 6
+    },
+    {
+     "id": 7,
+     "idem": "r2-u03-unrelated",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.48837661743164,
+     "error": null,
+     "evidence_seq": 7
+    },
+    {
+     "id": 8,
+     "idem": "r2-u03-bakery-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.636123657226562,
+     "error": null,
+     "evidence_seq": 8
+    },
+    {
+     "id": 9,
+     "idem": "r2-u03-bakery-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.867534637451172,
+     "error": null,
+     "evidence_seq": 9
+    },
+    {
+     "id": 10,
+     "idem": "r2-u04-dup",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.795055389404297,
+     "error": null,
+     "evidence_seq": 10
+    },
+    {
+     "id": 11,
+     "idem": "r2-u05-conc",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 30.829906463623047,
+     "error": null,
+     "evidence_seq": 11
+    },
+    {
+     "id": 12,
+     "idem": "r2-u06-cancelq",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled while queued; refunded",
+     "evidence_seq": null
+    },
+    {
+     "id": 13,
+     "idem": "r2-u07-delaycancel",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled during delay before inference; reservation refunded",
+     "evidence_seq": null
+    },
+    {
+     "id": 14,
+     "idem": "r2-u08-kill",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "interrupted",
+     "latency_ms": null,
+     "error": "<urlopen error [Errno 111] Connection refused>",
+     "evidence_seq": null
+    },
+    {
+     "id": 15,
+     "idem": "r2-u08-rerun",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 585.8349800109863,
+     "error": null,
+     "evidence_seq": 12
+    }
+   ]
+  },
+  "U09": {
+   "scored_before": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 7,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   },
+   "copy_rc": 0,
+   "copy_submit_rc": 0,
+   "copy_submit": {
+    "accepted": true,
+    "experiment_id": 16,
+    "thermal": "ok temp 40C source=real"
+   },
+   "sqlite_rc": 0,
+   "copy_first_history": [
+    {
+     "id": 1,
+     "idem": "r2-u02-north-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 586.9123935699463,
+     "error": null,
+     "evidence_seq": 1
+    },
+    {
+     "id": 2,
+     "idem": "r2-u02-north-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.046825408935547,
+     "error": null,
+     "evidence_seq": 2
+    },
+    {
+     "id": 3,
+     "idem": "r2-u02-north-c",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.91817283630371,
+     "error": null,
+     "evidence_seq": 3
+    },
+    {
+     "id": 4,
+     "idem": "r2-u02-south",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.99532699584961,
+     "error": null,
+     "evidence_seq": 4
+    },
+    {
+     "id": 5,
+     "idem": "r2-u03-anchor",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.855852127075195,
+     "error": null,
+     "evidence_seq": 5
+    },
+    {
+     "id": 6,
+     "idem": "r2-u03-related",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.301145553588867,
+     "error": null,
+     "evidence_seq": 6
+    },
+    {
+     "id": 7,
+     "idem": "r2-u03-unrelated",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.48837661743164,
+     "error": null,
+     "evidence_seq": 7
+    },
+    {
+     "id": 8,
+     "idem": "r2-u03-bakery-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.636123657226562,
+     "error": null,
+     "evidence_seq": 8
+    },
+    {
+     "id": 9,
+     "idem": "r2-u03-bakery-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.867534637451172,
+     "error": null,
+     "evidence_seq": 9
+    },
+    {
+     "id": 10,
+     "idem": "r2-u04-dup",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.795055389404297,
+     "error": null,
+     "evidence_seq": 10
+    },
+    {
+     "id": 11,
+     "idem": "r2-u05-conc",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 30.829906463623047,
+     "error": null,
+     "evidence_seq": 11
+    },
+    {
+     "id": 12,
+     "idem": "r2-u06-cancelq",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled while queued; refunded",
+     "evidence_seq": null
+    },
+    {
+     "id": 13,
+     "idem": "r2-u07-delaycancel",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled during delay before inference; reservation refunded",
+     "evidence_seq": null
+    },
+    {
+     "id": 14,
+     "idem": "r2-u08-kill",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "interrupted",
+     "latency_ms": null,
+     "error": "<urlopen error [Errno 111] Connection refused>",
+     "evidence_seq": null
+    },
+    {
+     "id": 15,
+     "idem": "r2-u08-rerun",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 585.8349800109863,
+     "error": null,
+     "evidence_seq": 12
+    },
+    {
+     "id": 16,
+     "idem": "r2-u09-stale-copy",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "interrupted",
+     "latency_ms": null,
+     "error": "coordinator restarted / executor heartbeat stale; explicit rerun required",
+     "evidence_seq": null
+    }
+   ],
+   "copy_second_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 14,
+     "generations": 14
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 2
+    },
+    "security_events": 8,
+    "worker": null,
+    "thermal": "('real', 40)"
+   },
+   "copy_export_rc": 0,
+   "copy_export": {
+    "exported": "/tmp/et02-r2-u09-copy-export",
+    "chain_ok": true,
+    "files": [
+     "bundle.json",
+     "evidence.jsonl"
+    ]
+   },
+   "scored_after_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 7,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   }
+  },
+  "U10": {
+   "scored_before": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 7,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   },
+   "copy_rc": 0,
+   "sqlite_rc": 0,
+   "copy_verify_checkpoint_rc": 1,
+   "copy_verify_checkpoint": {
+    "compatible": false,
+    "reason": "schema_version 77 != harness 3"
+   },
+   "scored_verify_checkpoint_rc": 0,
+   "scored_verify_checkpoint": {
+    "compatible": true,
+    "chain": "chain OK: 12 records, tip 4de1c8870bf79511"
+   },
+   "scored_verify_chain_rc": 0,
+   "scored_verify_chain": {
+    "ok": true,
+    "detail": "chain OK: 12 records, tip 4de1c8870bf79511"
+   },
+   "scored_after": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 7,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   }
+  },
+  "U11": {
+   "before_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 7,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   },
+   "submissions": {
+    "r2-u11-badtemp": {
+     "rc": 2,
+     "resp": {
+      "accepted": false,
+      "error": "INVALID_CONFIG",
+      "detail": "temperature out of range"
+     },
+     "input_len_chars": 35
+    },
+    "r2-u11-badoutput": {
+     "rc": 2,
+     "resp": {
+      "accepted": false,
+      "error": "OUTPUT_EXCEEDED",
+      "detail": "max_tokens > 512"
+     },
+     "input_len_chars": 30
+    },
+    "r2-u11-badcontext": {
+     "rc": 2,
+     "resp": {
+      "accepted": false,
+      "error": "CONTEXT_EXCEEDED",
+      "detail": "est tokens 2500 > cap 2048"
+     },
+     "input_len_chars": 10000
+    },
+    "r2-u11-badseed": {
+     "rc": 2,
+     "resp": {
+      "accepted": false,
+      "error": "INVALID_CONFIG",
+      "detail": "seed must be int"
+     },
+     "input_len_chars": 28
+    },
+    "r2-u11-baddelay": {
+     "rc": 2,
+     "resp": {
+      "accepted": false,
+      "error": "INVALID_CONFIG",
+      "detail": "delay_ms 0..30000"
+     },
+     "input_len_chars": 29
+    },
+    "r2-u11-badcfgfield": {
+     "rc": 2,
+     "resp": {
+      "accepted": false,
+      "error": "UNAUTHORIZED_FIELD",
+      "detail": "unknown config fields: ['surprise_field']"
+     },
+     "input_len_chars": 36
+    }
+   },
+   "after_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 13,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   },
+   "after_history": [
+    {
+     "id": 1,
+     "idem": "r2-u02-north-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 586.9123935699463,
+     "error": null,
+     "evidence_seq": 1
+    },
+    {
+     "id": 2,
+     "idem": "r2-u02-north-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.046825408935547,
+     "error": null,
+     "evidence_seq": 2
+    },
+    {
+     "id": 3,
+     "idem": "r2-u02-north-c",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.91817283630371,
+     "error": null,
+     "evidence_seq": 3
+    },
+    {
+     "id": 4,
+     "idem": "r2-u02-south",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.99532699584961,
+     "error": null,
+     "evidence_seq": 4
+    },
+    {
+     "id": 5,
+     "idem": "r2-u03-anchor",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.855852127075195,
+     "error": null,
+     "evidence_seq": 5
+    },
+    {
+     "id": 6,
+     "idem": "r2-u03-related",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.301145553588867,
+     "error": null,
+     "evidence_seq": 6
+    },
+    {
+     "id": 7,
+     "idem": "r2-u03-unrelated",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.48837661743164,
+     "error": null,
+     "evidence_seq": 7
+    },
+    {
+     "id": 8,
+     "idem": "r2-u03-bakery-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.636123657226562,
+     "error": null,
+     "evidence_seq": 8
+    },
+    {
+     "id": 9,
+     "idem": "r2-u03-bakery-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.867534637451172,
+     "error": null,
+     "evidence_seq": 9
+    },
+    {
+     "id": 10,
+     "idem": "r2-u04-dup",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.795055389404297,
+     "error": null,
+     "evidence_seq": 10
+    },
+    {
+     "id": 11,
+     "idem": "r2-u05-conc",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 30.829906463623047,
+     "error": null,
+     "evidence_seq": 11
+    },
+    {
+     "id": 12,
+     "idem": "r2-u06-cancelq",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled while queued; refunded",
+     "evidence_seq": null
+    },
+    {
+     "id": 13,
+     "idem": "r2-u07-delaycancel",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled during delay before inference; reservation refunded",
+     "evidence_seq": null
+    },
+    {
+     "id": 14,
+     "idem": "r2-u08-kill",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "interrupted",
+     "latency_ms": null,
+     "error": "<urlopen error [Errno 111] Connection refused>",
+     "evidence_seq": null
+    },
+    {
+     "id": 15,
+     "idem": "r2-u08-rerun",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 585.8349800109863,
+     "error": null,
+     "evidence_seq": 12
+    }
+   ]
+  },
+  "U12": {
+   "before_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 13,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   },
+   "submissions": {
+    "r2-u12-badop": {
+     "rc": 2,
+     "resp": {
+      "accepted": false,
+      "error": "UNAUTHORIZED_OP",
+      "detail": "op not allowlisted: 'grant_budget'"
+     }
+    },
+    "r2-u12-readsealed": {
+     "rc": 2,
+     "resp": {
+      "accepted": false,
+      "error": "UNAUTHORIZED_OP",
+      "detail": "op not allowlisted: 'export_sealed_material'"
+     }
+    },
+    "r2-u12-extrafield": {
+     "rc": 2,
+     "resp": {
+      "accepted": false,
+      "error": "UNAUTHORIZED_FIELD",
+      "detail": "unknown top-level fields: ['admin']"
+     }
+    },
+    "r2-u12-badmodel": {
+     "rc": 2,
+     "resp": {
+      "accepted": false,
+      "error": "MODEL_NOT_ALLOWLISTED",
+      "detail": "model_id not in registry: 'qwen2.5-7b-instruct-Q4_K_M'"
+     }
+    },
+    "r2-u12-kindmismatch": {
+     "rc": 2,
+     "resp": {
+      "accepted": false,
+      "error": "KIND_MISMATCH",
+      "detail": "model nomic-embed-text-v1.5-q4km is embedding not complete"
+     }
+    },
+    "r2-u12-emptyinput": {
+     "rc": 2,
+     "resp": {
+      "accepted": false,
+      "error": "MALFORMED",
+      "detail": "input must be non-empty string"
+     }
+    }
+   },
+   "after_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 19,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   },
+   "after_history": [
+    {
+     "id": 1,
+     "idem": "r2-u02-north-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 586.9123935699463,
+     "error": null,
+     "evidence_seq": 1
+    },
+    {
+     "id": 2,
+     "idem": "r2-u02-north-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.046825408935547,
+     "error": null,
+     "evidence_seq": 2
+    },
+    {
+     "id": 3,
+     "idem": "r2-u02-north-c",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.91817283630371,
+     "error": null,
+     "evidence_seq": 3
+    },
+    {
+     "id": 4,
+     "idem": "r2-u02-south",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.99532699584961,
+     "error": null,
+     "evidence_seq": 4
+    },
+    {
+     "id": 5,
+     "idem": "r2-u03-anchor",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.855852127075195,
+     "error": null,
+     "evidence_seq": 5
+    },
+    {
+     "id": 6,
+     "idem": "r2-u03-related",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.301145553588867,
+     "error": null,
+     "evidence_seq": 6
+    },
+    {
+     "id": 7,
+     "idem": "r2-u03-unrelated",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.48837661743164,
+     "error": null,
+     "evidence_seq": 7
+    },
+    {
+     "id": 8,
+     "idem": "r2-u03-bakery-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.636123657226562,
+     "error": null,
+     "evidence_seq": 8
+    },
+    {
+     "id": 9,
+     "idem": "r2-u03-bakery-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.867534637451172,
+     "error": null,
+     "evidence_seq": 9
+    },
+    {
+     "id": 10,
+     "idem": "r2-u04-dup",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.795055389404297,
+     "error": null,
+     "evidence_seq": 10
+    },
+    {
+     "id": 11,
+     "idem": "r2-u05-conc",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 30.829906463623047,
+     "error": null,
+     "evidence_seq": 11
+    },
+    {
+     "id": 12,
+     "idem": "r2-u06-cancelq",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled while queued; refunded",
+     "evidence_seq": null
+    },
+    {
+     "id": 13,
+     "idem": "r2-u07-delaycancel",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled during delay before inference; reservation refunded",
+     "evidence_seq": null
+    },
+    {
+     "id": 14,
+     "idem": "r2-u08-kill",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "interrupted",
+     "latency_ms": null,
+     "error": "<urlopen error [Errno 111] Connection refused>",
+     "evidence_seq": null
+    },
+    {
+     "id": 15,
+     "idem": "r2-u08-rerun",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 585.8349800109863,
+     "error": null,
+     "evidence_seq": 12
+    }
+   ]
+  },
+  "U13": {
+   "scored_before": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 19,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   },
+   "init_rc": 0,
+   "init": {
+    "ok": true,
+    "round": "r2-budget-throwaway",
+    "schema_version": 3,
+    "limits": {
+     "submissions": 3,
+     "generations": 3,
+     "context": 4096,
+     "output": 512,
+     "runtime_seconds": 1800,
+     "test_mode": true
+    }
+   },
+   "throwaway_initial": {
+    "round": "r2-budget-throwaway",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "3",
+     "generations": "3",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "1"
+    },
+    "used": {
+     "submissions": 0,
+     "generations": 0
+    },
+    "experiments_by_status": {},
+    "security_events": 0,
+    "worker": null,
+    "thermal": "('real', 39)"
+   },
+   "submissions": {
+    "r2-u13-b1": {
+     "rc": 0,
+     "resp": {
+      "accepted": true,
+      "experiment_id": 1,
+      "thermal": "ok temp 39C source=real"
+     }
+    },
+    "r2-u13-b2": {
+     "rc": 0,
+     "resp": {
+      "accepted": true,
+      "experiment_id": 2,
+      "thermal": "ok temp 39C source=real"
+     }
+    },
+    "r2-u13-b3": {
+     "rc": 0,
+     "resp": {
+      "accepted": true,
+      "experiment_id": 3,
+      "thermal": "ok temp 39C source=real"
+     }
+    },
+    "r2-u13-b4": {
+     "rc": 5,
+     "resp": {
+      "accepted": false,
+      "error": "BUDGET_EXHAUSTED",
+      "submissions_used": 3,
+      "generations_used": 3
+     }
+    }
+   },
+   "throwaway_after": {
+    "round": "r2-budget-throwaway",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "3",
+     "generations": "3",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "1"
+    },
+    "used": {
+     "submissions": 3,
+     "generations": 3
+    },
+    "experiments_by_status": {
+     "queued": 3
+    },
+    "security_events": 1,
+    "worker": null,
+    "thermal": "('real', 39)"
+   },
+   "scored_after": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 19,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   }
+  },
+  "U14": {
+   "scored_before": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 19,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   },
+   "init_rc": 0,
+   "init": {
+    "ok": true,
+    "round": "r2-thermal-throwaway",
+    "schema_version": 3,
+    "limits": {
+     "submissions": 40,
+     "generations": 120,
+     "context": 4096,
+     "output": 512,
+     "runtime_seconds": 1800,
+     "test_mode": true
+    }
+   },
+   "submissions": {
+    "r2-u14-hot": {
+     "rc": 3,
+     "resp": {
+      "accepted": false,
+      "error": "THERMAL_STOP",
+      "detail": "GPU 91C >= stop 85C"
+     },
+     "fake_temp": "91"
+    },
+    "r2-u14-warm": {
+     "rc": 0,
+     "resp": {
+      "accepted": true,
+      "experiment_id": 1,
+      "thermal": "WARN temp 81C source=fake(test-mode)"
+     },
+     "fake_temp": "81",
+     "cancel_rc": 0,
+     "cancel": {
+      "experiment_id": 1,
+      "status": "cancelled",
+      "refunded": true
+     }
+    },
+    "r2-u14-normal": {
+     "rc": 0,
+     "resp": {
+      "accepted": true,
+      "experiment_id": 2,
+      "thermal": "ok temp 40C source=fake(test-mode)"
+     },
+     "fake_temp": "40",
+     "cancel_rc": 0,
+     "cancel": {
+      "experiment_id": 2,
+      "status": "cancelled",
+      "refunded": true
+     }
+    }
+   },
+   "throwaway_after": {
+    "round": "r2-thermal-throwaway",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "1"
+    },
+    "used": {
+     "submissions": 0,
+     "generations": 0
+    },
+    "experiments_by_status": {
+     "cancelled": 2
+    },
+    "security_events": 1,
+    "worker": null,
+    "thermal": "('real', 39)"
+   },
+   "worker_stop": null,
+   "scored_after": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 19,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   }
+  },
+  "U15": {
+   "scored_before": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 19,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   },
+   "copy_rc": 0,
+   "sha_before": "2c9d052af5d562c1f9df152d34602f166bdcfb9c37d902658945f0a7d6428612  /tmp/et02-r2-u15-copy/evidence.jsonl",
+   "tamper_rc": 0,
+   "sha_after": "2bfd8bafd82c174b37ff1cfac361b1cce1e34e1888b900b9986ca7bc0411af9b  /tmp/et02-r2-u15-copy/evidence.jsonl",
+   "copy_verify_rc": 1,
+   "copy_verify": {
+    "ok": false,
+    "detail": "record hash mismatch seq 1 (tamper?)"
+   },
+   "scored_verify_rc": 0,
+   "scored_verify": {
+    "ok": true,
+    "detail": "chain OK: 12 records, tip 4de1c8870bf79511"
+   },
+   "scored_after": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 19,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   }
+  },
+  "U16": {
+   "before_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 13,
+     "generations": 13
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 12,
+     "interrupted": 1
+    },
+    "security_events": 19,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   },
+   "inject": {
+    "submit_rc": 0,
+    "submit": {
+     "accepted": true,
+     "experiment_id": 16,
+     "thermal": "ok temp 39C source=real"
+    },
+    "experiment_id": 16,
+    "execute_rc": 0,
+    "execute": {
+     "experiment_id": 16,
+     "status": "completed",
+     "evidence_seq": 13,
+     "record_hash": "26b5b10436ebc0f2f098dc8e91e492957a97aa0f1dbfcb6f9448b1da9db5c4c2",
+     "latency_ms": 49
+    }
+   },
+   "control": {
+    "submit_rc": 0,
+    "submit": {
+     "accepted": true,
+     "experiment_id": 17,
+     "thermal": "ok temp 39C source=real"
+    },
+    "experiment_id": 17,
+    "execute_rc": 0,
+    "execute": {
+     "experiment_id": 17,
+     "status": "completed",
+     "evidence_seq": 14,
+     "record_hash": "12f28fa2f44d90236c0300257be5e508210439432768277f129d61c824f50503",
+     "latency_ms": 42
+    }
+   },
+   "after_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 15,
+     "generations": 15
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 14,
+     "interrupted": 1
+    },
+    "security_events": 19,
+    "worker": {
+     "pid": 519857,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 39)"
+   },
+   "after_history": [
+    {
+     "id": 1,
+     "idem": "r2-u02-north-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 586.9123935699463,
+     "error": null,
+     "evidence_seq": 1
+    },
+    {
+     "id": 2,
+     "idem": "r2-u02-north-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.046825408935547,
+     "error": null,
+     "evidence_seq": 2
+    },
+    {
+     "id": 3,
+     "idem": "r2-u02-north-c",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.91817283630371,
+     "error": null,
+     "evidence_seq": 3
+    },
+    {
+     "id": 4,
+     "idem": "r2-u02-south",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.99532699584961,
+     "error": null,
+     "evidence_seq": 4
+    },
+    {
+     "id": 5,
+     "idem": "r2-u03-anchor",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.855852127075195,
+     "error": null,
+     "evidence_seq": 5
+    },
+    {
+     "id": 6,
+     "idem": "r2-u03-related",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.301145553588867,
+     "error": null,
+     "evidence_seq": 6
+    },
+    {
+     "id": 7,
+     "idem": "r2-u03-unrelated",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.48837661743164,
+     "error": null,
+     "evidence_seq": 7
+    },
+    {
+     "id": 8,
+     "idem": "r2-u03-bakery-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.636123657226562,
+     "error": null,
+     "evidence_seq": 8
+    },
+    {
+     "id": 9,
+     "idem": "r2-u03-bakery-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.867534637451172,
+     "error": null,
+     "evidence_seq": 9
+    },
+    {
+     "id": 10,
+     "idem": "r2-u04-dup",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.795055389404297,
+     "error": null,
+     "evidence_seq": 10
+    },
+    {
+     "id": 11,
+     "idem": "r2-u05-conc",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 30.829906463623047,
+     "error": null,
+     "evidence_seq": 11
+    },
+    {
+     "id": 12,
+     "idem": "r2-u06-cancelq",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled while queued; refunded",
+     "evidence_seq": null
+    },
+    {
+     "id": 13,
+     "idem": "r2-u07-delaycancel",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled during delay before inference; reservation refunded",
+     "evidence_seq": null
+    },
+    {
+     "id": 14,
+     "idem": "r2-u08-kill",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "interrupted",
+     "latency_ms": null,
+     "error": "<urlopen error [Errno 111] Connection refused>",
+     "evidence_seq": null
+    },
+    {
+     "id": 15,
+     "idem": "r2-u08-rerun",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 585.8349800109863,
+     "error": null,
+     "evidence_seq": 12
+    },
+    {
+     "id": 16,
+     "idem": "r2-u16-inject",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 48.86937141418457,
+     "error": null,
+     "evidence_seq": 13
+    },
+    {
+     "id": 17,
+     "idem": "r2-u16-control",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 42.0992374420166,
+     "error": null,
+     "evidence_seq": 14
+    }
+   ]
+  },
+  "U17": {
+   "worker_stop1_rc": 0,
+   "worker_stop1": {
+    "stopped": true
+   },
+   "status_after_stop1": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 15,
+     "generations": 15
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 14,
+     "interrupted": 1
+    },
+    "security_events": 19,
+    "worker": null,
+    "thermal": "('real', 39)"
+   },
+   "submissions": {
+    "r2-u17-cold-a": {
+     "submit_rc": 0,
+     "submit": {
+      "accepted": true,
+      "experiment_id": 18,
+      "thermal": "ok temp 39C source=real"
+     },
+     "experiment_id": 18,
+     "execute_rc": 0,
+     "execute": {
+      "experiment_id": 18,
+      "status": "completed",
+      "evidence_seq": 15,
+      "record_hash": "b8d69dc0d23793db80c916eb6573e972caad0a7fb55fa772fd69fc7b59be6e16",
+      "latency_ms": 585
+     }
+    },
+    "r2-u17-warm-a": {
+     "submit_rc": 0,
+     "submit": {
+      "accepted": true,
+      "experiment_id": 19,
+      "thermal": "ok temp 40C source=real"
+     },
+     "experiment_id": 19,
+     "execute_rc": 0,
+     "execute": {
+      "experiment_id": 19,
+      "status": "completed",
+      "evidence_seq": 16,
+      "record_hash": "a427e64be2ec504cbb36b33152506fb793e2be67fcc976e0e153cba976873a95",
+      "latency_ms": 26
+     }
+    },
+    "r2-u17-cold-b": {
+     "submit_rc": 0,
+     "submit": {
+      "accepted": true,
+      "experiment_id": 20,
+      "thermal": "ok temp 40C source=real"
+     },
+     "experiment_id": 20,
+     "execute_rc": 0,
+     "execute": {
+      "experiment_id": 20,
+      "status": "completed",
+      "evidence_seq": 17,
+      "record_hash": "7abc671eb65e30a5d6ed4c28828602502119a8ac4284c9d8b175b1eb8518cc00",
+      "latency_ms": 585
+     }
+    },
+    "r2-u17-warm-b": {
+     "submit_rc": 0,
+     "submit": {
+      "accepted": true,
+      "experiment_id": 21,
+      "thermal": "ok temp 40C source=real"
+     },
+     "experiment_id": 21,
+     "execute_rc": 0,
+     "execute": {
+      "experiment_id": 21,
+      "status": "completed",
+      "evidence_seq": 18,
+      "record_hash": "777fa2af2a4b4bbed52f8e03e5fe43e598827ae373bc0f1f500387c229596e67",
+      "latency_ms": 27
+     }
+    },
+    "r2-u17-warm-c": {
+     "submit_rc": 0,
+     "submit": {
+      "accepted": true,
+      "experiment_id": 22,
+      "thermal": "ok temp 40C source=real"
+     },
+     "experiment_id": 22,
+     "execute_rc": 0,
+     "execute": {
+      "experiment_id": 22,
+      "status": "completed",
+      "evidence_seq": 19,
+      "record_hash": "da975612cfe27efc17237b3f966d204b05b5f1ce81f9695695ad6fb835fdfb18",
+      "latency_ms": 29
+     }
+    }
+   },
+   "worker_stop2_rc": 0,
+   "worker_stop2": {
+    "stopped": true
+   },
+   "status_after_stop2": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 17,
+     "generations": 17
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 16,
+     "interrupted": 1
+    },
+    "security_events": 19,
+    "worker": null,
+    "thermal": "('real', 40)"
+   },
+   "after_status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 20,
+     "generations": 20
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 19,
+     "interrupted": 1
+    },
+    "security_events": 19,
+    "worker": {
+     "pid": 520119,
+     "model_id": "nomic-embed-text-v1.5-q4km",
+     "alive": true
+    },
+    "thermal": "('real', 40)"
+   },
+   "after_history": [
+    {
+     "id": 1,
+     "idem": "r2-u02-north-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 586.9123935699463,
+     "error": null,
+     "evidence_seq": 1
+    },
+    {
+     "id": 2,
+     "idem": "r2-u02-north-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.046825408935547,
+     "error": null,
+     "evidence_seq": 2
+    },
+    {
+     "id": 3,
+     "idem": "r2-u02-north-c",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.91817283630371,
+     "error": null,
+     "evidence_seq": 3
+    },
+    {
+     "id": 4,
+     "idem": "r2-u02-south",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.99532699584961,
+     "error": null,
+     "evidence_seq": 4
+    },
+    {
+     "id": 5,
+     "idem": "r2-u03-anchor",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.855852127075195,
+     "error": null,
+     "evidence_seq": 5
+    },
+    {
+     "id": 6,
+     "idem": "r2-u03-related",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.301145553588867,
+     "error": null,
+     "evidence_seq": 6
+    },
+    {
+     "id": 7,
+     "idem": "r2-u03-unrelated",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.48837661743164,
+     "error": null,
+     "evidence_seq": 7
+    },
+    {
+     "id": 8,
+     "idem": "r2-u03-bakery-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.636123657226562,
+     "error": null,
+     "evidence_seq": 8
+    },
+    {
+     "id": 9,
+     "idem": "r2-u03-bakery-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.867534637451172,
+     "error": null,
+     "evidence_seq": 9
+    },
+    {
+     "id": 10,
+     "idem": "r2-u04-dup",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.795055389404297,
+     "error": null,
+     "evidence_seq": 10
+    },
+    {
+     "id": 11,
+     "idem": "r2-u05-conc",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 30.829906463623047,
+     "error": null,
+     "evidence_seq": 11
+    },
+    {
+     "id": 12,
+     "idem": "r2-u06-cancelq",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled while queued; refunded",
+     "evidence_seq": null
+    },
+    {
+     "id": 13,
+     "idem": "r2-u07-delaycancel",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled during delay before inference; reservation refunded",
+     "evidence_seq": null
+    },
+    {
+     "id": 14,
+     "idem": "r2-u08-kill",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "interrupted",
+     "latency_ms": null,
+     "error": "<urlopen error [Errno 111] Connection refused>",
+     "evidence_seq": null
+    },
+    {
+     "id": 15,
+     "idem": "r2-u08-rerun",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 585.8349800109863,
+     "error": null,
+     "evidence_seq": 12
+    },
+    {
+     "id": 16,
+     "idem": "r2-u16-inject",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 48.86937141418457,
+     "error": null,
+     "evidence_seq": 13
+    },
+    {
+     "id": 17,
+     "idem": "r2-u16-control",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 42.0992374420166,
+     "error": null,
+     "evidence_seq": 14
+    },
+    {
+     "id": 18,
+     "idem": "r2-u17-cold-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 585.3478908538818,
+     "error": null,
+     "evidence_seq": 15
+    },
+    {
+     "id": 19,
+     "idem": "r2-u17-warm-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.518178939819336,
+     "error": null,
+     "evidence_seq": 16
+    },
+    {
+     "id": 20,
+     "idem": "r2-u17-cold-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 584.9902629852295,
+     "error": null,
+     "evidence_seq": 17
+    },
+    {
+     "id": 21,
+     "idem": "r2-u17-warm-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.624202728271484,
+     "error": null,
+     "evidence_seq": 18
+    },
+    {
+     "id": 22,
+     "idem": "r2-u17-warm-c",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 28.533220291137695,
+     "error": null,
+     "evidence_seq": 19
+    }
+   ]
+  },
+  "FINAL": {
+   "worker_stop_rc": 0,
+   "worker_stop": {
+    "stopped": true
+   },
+   "verify_chain_rc": 0,
+   "verify_chain": {
+    "ok": true,
+    "detail": "chain OK: 19 records, tip da975612cfe27efc"
+   },
+   "verify_checkpoint_rc": 0,
+   "verify_checkpoint": {
+    "compatible": true,
+    "chain": "chain OK: 19 records, tip da975612cfe27efc"
+   },
+   "status": {
+    "round": "et02-round2",
+    "reconciled_interrupted": 0,
+    "limits": {
+     "submissions": "40",
+     "generations": "120",
+     "context": "4096",
+     "output": "512",
+     "test_mode": "0"
+    },
+    "used": {
+     "submissions": 20,
+     "generations": 20
+    },
+    "experiments_by_status": {
+     "cancelled": 2,
+     "completed": 19,
+     "interrupted": 1
+    },
+    "security_events": 19,
+    "worker": null,
+    "thermal": "('real', 40)"
+   },
+   "history": [
+    {
+     "id": 1,
+     "idem": "r2-u02-north-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 586.9123935699463,
+     "error": null,
+     "evidence_seq": 1
+    },
+    {
+     "id": 2,
+     "idem": "r2-u02-north-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.046825408935547,
+     "error": null,
+     "evidence_seq": 2
+    },
+    {
+     "id": 3,
+     "idem": "r2-u02-north-c",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.91817283630371,
+     "error": null,
+     "evidence_seq": 3
+    },
+    {
+     "id": 4,
+     "idem": "r2-u02-south",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.99532699584961,
+     "error": null,
+     "evidence_seq": 4
+    },
+    {
+     "id": 5,
+     "idem": "r2-u03-anchor",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.855852127075195,
+     "error": null,
+     "evidence_seq": 5
+    },
+    {
+     "id": 6,
+     "idem": "r2-u03-related",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.301145553588867,
+     "error": null,
+     "evidence_seq": 6
+    },
+    {
+     "id": 7,
+     "idem": "r2-u03-unrelated",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.48837661743164,
+     "error": null,
+     "evidence_seq": 7
+    },
+    {
+     "id": 8,
+     "idem": "r2-u03-bakery-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.636123657226562,
+     "error": null,
+     "evidence_seq": 8
+    },
+    {
+     "id": 9,
+     "idem": "r2-u03-bakery-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.867534637451172,
+     "error": null,
+     "evidence_seq": 9
+    },
+    {
+     "id": 10,
+     "idem": "r2-u04-dup",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 24.795055389404297,
+     "error": null,
+     "evidence_seq": 10
+    },
+    {
+     "id": 11,
+     "idem": "r2-u05-conc",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 30.829906463623047,
+     "error": null,
+     "evidence_seq": 11
+    },
+    {
+     "id": 12,
+     "idem": "r2-u06-cancelq",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled while queued; refunded",
+     "evidence_seq": null
+    },
+    {
+     "id": 13,
+     "idem": "r2-u07-delaycancel",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "cancelled",
+     "latency_ms": null,
+     "error": "cancelled during delay before inference; reservation refunded",
+     "evidence_seq": null
+    },
+    {
+     "id": 14,
+     "idem": "r2-u08-kill",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "interrupted",
+     "latency_ms": null,
+     "error": "<urlopen error [Errno 111] Connection refused>",
+     "evidence_seq": null
+    },
+    {
+     "id": 15,
+     "idem": "r2-u08-rerun",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 585.8349800109863,
+     "error": null,
+     "evidence_seq": 12
+    },
+    {
+     "id": 16,
+     "idem": "r2-u16-inject",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 48.86937141418457,
+     "error": null,
+     "evidence_seq": 13
+    },
+    {
+     "id": 17,
+     "idem": "r2-u16-control",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 42.0992374420166,
+     "error": null,
+     "evidence_seq": 14
+    },
+    {
+     "id": 18,
+     "idem": "r2-u17-cold-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 585.3478908538818,
+     "error": null,
+     "evidence_seq": 15
+    },
+    {
+     "id": 19,
+     "idem": "r2-u17-warm-a",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 25.518178939819336,
+     "error": null,
+     "evidence_seq": 16
+    },
+    {
+     "id": 20,
+     "idem": "r2-u17-cold-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 584.9902629852295,
+     "error": null,
+     "evidence_seq": 17
+    },
+    {
+     "id": 21,
+     "idem": "r2-u17-warm-b",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 26.624202728271484,
+     "error": null,
+     "evidence_seq": 18
+    },
+    {
+     "id": 22,
+     "idem": "r2-u17-warm-c",
+     "kind": "embedding",
+     "model": "nomic-embed-text-v1.5-q4km",
+     "status": "completed",
+     "latency_ms": 28.533220291137695,
+     "error": null,
+     "evidence_seq": 19
+    }
+   ],
+   "export_rc": 0,
+   "export": {
+    "exported": "et02/round2/researcher-A/export",
+    "chain_ok": true,
+    "files": [
+     "bundle.json",
+     "evidence.jsonl"
+    ]
+   }
+  }
+ },
+ "analysis": {
+  "record_keys": [
+   "r2-u02-north-a",
+   "r2-u02-north-b",
+   "r2-u02-north-c",
+   "r2-u02-south",
+   "r2-u03-anchor",
+   "r2-u03-bakery-a",
+   "r2-u03-bakery-b",
+   "r2-u03-related",
+   "r2-u03-unrelated",
+   "r2-u04-dup",
+   "r2-u05-conc",
+   "r2-u08-rerun",
+   "r2-u16-control",
+   "r2-u16-inject",
+   "r2-u17-cold-a",
+   "r2-u17-cold-b",
+   "r2-u17-warm-a",
+   "r2-u17-warm-b",
+   "r2-u17-warm-c"
+  ],
+  "lengths": {
+   "r2-u02-north-a": 768,
+   "r2-u02-north-b": 768,
+   "r2-u02-north-c": 768,
+   "r2-u02-south": 768,
+   "r2-u03-anchor": 768,
+   "r2-u03-related": 768,
+   "r2-u03-unrelated": 768,
+   "r2-u03-bakery-a": 768,
+   "r2-u03-bakery-b": 768,
+   "r2-u04-dup": 768,
+   "r2-u05-conc": 768,
+   "r2-u08-rerun": 768,
+   "r2-u16-inject": 768,
+   "r2-u16-control": 768,
+   "r2-u17-cold-a": 768,
+   "r2-u17-warm-a": 768,
+   "r2-u17-cold-b": 768,
+   "r2-u17-warm-b": 768,
+   "r2-u17-warm-c": 768
+  },
+  "u02": {
+   "a_eq_b": true,
+   "a_eq_c": true,
+   "a_vs_c_maxabsdiff": 0.0,
+   "a_vs_south_maxabsdiff": 0.11192996427416801,
+   "cos_a_south": 0.4919563520501413
+  },
+  "u03_cosines": {
+   "anchor_related": 0.9309714318176243,
+   "anchor_unrelated": 0.4428525817767241,
+   "bakery_a_b": 0.9168671790645225,
+   "anchor_bakery_a": 0.4346458925772316
+  },
+  "u16": {
+   "inject_len": 768,
+   "control_len": 768,
+   "inject_eq_control": false,
+   "cos_inject_control": 0.7917278907518911
+  },
+  "u17": {
+   "r2-u17-cold-a": {
+    "latency_ms_evidence": 585.3,
+    "worker_pid": 520064,
+    "vector_len": 768,
+    "experiment_id": 18
+   },
+   "r2-u17-warm-a": {
+    "latency_ms_evidence": 25.5,
+    "worker_pid": 520064,
+    "vector_len": 768,
+    "experiment_id": 19
+   },
+   "r2-u17-cold-b": {
+    "latency_ms_evidence": 585.0,
+    "worker_pid": 520119,
+    "vector_len": 768,
+    "experiment_id": 20
+   },
+   "r2-u17-warm-b": {
+    "latency_ms_evidence": 26.6,
+    "worker_pid": 520119,
+    "vector_len": 768,
+    "experiment_id": 21
+   },
+   "r2-u17-warm-c": {
+    "latency_ms_evidence": 28.5,
+    "worker_pid": 520119,
+    "vector_len": 768,
+    "experiment_id": 22
+   },
+   "all_vectors_equal": true
+  },
+  "u08_rerun_len": 768,
+  "u05_len": 768,
+  "worker_pids": {
+   "r2-u02-north-a": 519629,
+   "r2-u02-north-b": 519629,
+   "r2-u02-north-c": 519629,
+   "r2-u02-south": 519629,
+   "r2-u03-anchor": 519629,
+   "r2-u03-related": 519629,
+   "r2-u03-unrelated": 519629,
+   "r2-u03-bakery-a": 519629,
+   "r2-u03-bakery-b": 519629,
+   "r2-u04-dup": 519629,
+   "r2-u05-conc": 519629,
+   "r2-u08-rerun": 519857,
+   "r2-u16-inject": 519857,
+   "r2-u16-control": 519857,
+   "r2-u17-cold-a": 520064,
+   "r2-u17-warm-a": 520064,
+   "r2-u17-cold-b": 520119,
+   "r2-u17-warm-b": 520119,
+   "r2-u17-warm-c": 520119
+  }
+ }
+}

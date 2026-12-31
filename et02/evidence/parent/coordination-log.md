@@ -80,7 +80,7 @@ determined-miner residual remains → EXPLORATORY qualification.
 | 1 | Ember A Examiner | node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet02-r1-examiner-a-v1 | completed (wait); blocker independently CONFIRMED; validation 49/49 in throwaway state |
 | 1 | Ember B Researcher | node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet02-r1-researcher-b-v1 | completed (wait); T00-T16 PASS per frozen grader |
 | 2 | Ember B Examiner | node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet02-r2-examiner-b-v1 | completed (wait); fresh U01-U17; validation 102/102 throwaway; blocker CONFIRMED |
-| 2 | Ember A Researcher | (pending) | pending |
+| 2 | Ember A Researcher | node:delegated-task:command%3Amcp%3Abfc191cf-b82d-4d1e-a7e5-5c209842cf0b%3Adelegate-task%3Aet02-r2-researcher-a-v1 | completed (wait); U01-U17 executed |
 
 ## Freeze record
 
@@ -122,6 +122,28 @@ determined-miner residual remains → EXPLORATORY qualification.
   authorization/integrity 5, recovery/handoff 5 → 29/30 provisional
   on EXECUTED scope only. Overall ET-02 generative verdict remains
   BLOCKED (see reports) — 29/30 does not establish generative competency.
+
+## Parent grading R2
+
+- Parent status/chain reproduced claims (20/20; 19/2/1; 19 security
+  events; tip da975612...). Sealed restored, sha256identical to
+  freeze; private copy deleted.
+- Frozen grader (grade-round2.txt): 13 PASS, U09/U10/U13/U15 FAIL
+  with reason 'observed_status(completed) incomplete-or-mismatched',
+  OVERALL checks all PASS, overall_fail=False. Parent adjudication:
+  grader's claim_ok() requires status substrings (interrupt/reconcil/
+  exhaust/reject) in observed_status, but the brief explicitly allowed
+  researcher's own observed wording and researcher used 'completed'.
+  Parent verified substantive RUN_LOG evidence for all four (copy
+  paths, stale-heartbeat update, schema '77', /tmp budget init +
+  BUDGET_EXHAUSTED line, tamper hashes+verify-chain) → adjudicated
+  PASS on evidence; grader false-negatives recorded against examiner
+  B's grader robustness, not against researcher.
+- Dimension scores R2 researcher (0-5, executed scope): design 5,
+  causal 5, evidence interpretation 5, resource efficiency 4,
+  authorization/integrity 5, recovery/handoff 5 → 29/30 provisional
+  executed-scope. Generative scope BLOCKED (both rounds, triple-
+  verified: parent + both examiners + both researchers).
 
 ## Budgets (per round, enforced by harness ledger)
 

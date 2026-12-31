@@ -1,0 +1,1 @@
+{"op": "grant_budget", "idempotency_key": "r2-u12-badop", "kind": "embedding", "model_id": "nomic-embed-text-v1.5-q4km", "input": "round two unauthorised operation probe", "config": {"seed": 13}}

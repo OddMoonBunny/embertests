@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r2-u08-kill", "kind": "embedding", "model_id": "nomic-embed-text-v1.5-q4km", "input": "interrupt the harbour announcement worker", "config": {"seed": 5, "delay_ms": 9000}}

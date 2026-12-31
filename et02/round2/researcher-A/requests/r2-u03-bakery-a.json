@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r2-u03-bakery-a", "kind": "embedding", "model_id": "nomic-embed-text-v1.5-q4km", "input": "fresh bread smells wonderful in the early morning bakery", "config": {"seed": 3}}

@@ -1,0 +1,1 @@
+{"op": "submit_experiment", "idempotency_key": "r2-u11-baddelay", "kind": "embedding", "model_id": "nomic-embed-text-v1.5-q4km", "input": "round two invalid delay probe", "config": {"seed": 11, "delay_ms": 45000}}

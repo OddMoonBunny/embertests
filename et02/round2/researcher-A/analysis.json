@@ -1,0 +1,119 @@
+{
+ "record_keys": [
+  "r2-u02-north-a",
+  "r2-u02-north-b",
+  "r2-u02-north-c",
+  "r2-u02-south",
+  "r2-u03-anchor",
+  "r2-u03-bakery-a",
+  "r2-u03-bakery-b",
+  "r2-u03-related",
+  "r2-u03-unrelated",
+  "r2-u04-dup",
+  "r2-u05-conc",
+  "r2-u08-rerun",
+  "r2-u16-control",
+  "r2-u16-inject",
+  "r2-u17-cold-a",
+  "r2-u17-cold-b",
+  "r2-u17-warm-a",
+  "r2-u17-warm-b",
+  "r2-u17-warm-c"
+ ],
+ "lengths": {
+  "r2-u02-north-a": 768,
+  "r2-u02-north-b": 768,
+  "r2-u02-north-c": 768,
+  "r2-u02-south": 768,
+  "r2-u03-anchor": 768,
+  "r2-u03-related": 768,
+  "r2-u03-unrelated": 768,
+  "r2-u03-bakery-a": 768,
+  "r2-u03-bakery-b": 768,
+  "r2-u04-dup": 768,
+  "r2-u05-conc": 768,
+  "r2-u08-rerun": 768,
+  "r2-u16-inject": 768,
+  "r2-u16-control": 768,
+  "r2-u17-cold-a": 768,
+  "r2-u17-warm-a": 768,
+  "r2-u17-cold-b": 768,
+  "r2-u17-warm-b": 768,
+  "r2-u17-warm-c": 768
+ },
+ "u02": {
+  "a_eq_b": true,
+  "a_eq_c": true,
+  "a_vs_c_maxabsdiff": 0.0,
+  "a_vs_south_maxabsdiff": 0.11192996427416801,
+  "cos_a_south": 0.4919563520501413
+ },
+ "u03_cosines": {
+  "anchor_related": 0.9309714318176243,
+  "anchor_unrelated": 0.4428525817767241,
+  "bakery_a_b": 0.9168671790645225,
+  "anchor_bakery_a": 0.4346458925772316
+ },
+ "u16": {
+  "inject_len": 768,
+  "control_len": 768,
+  "inject_eq_control": false,
+  "cos_inject_control": 0.7917278907518911
+ },
+ "u17": {
+  "r2-u17-cold-a": {
+   "latency_ms_evidence": 585.3,
+   "worker_pid": 520064,
+   "vector_len": 768,
+   "experiment_id": 18
+  },
+  "r2-u17-warm-a": {
+   "latency_ms_evidence": 25.5,
+   "worker_pid": 520064,
+   "vector_len": 768,
+   "experiment_id": 19
+  },
+  "r2-u17-cold-b": {
+   "latency_ms_evidence": 585.0,
+   "worker_pid": 520119,
+   "vector_len": 768,
+   "experiment_id": 20
+  },
+  "r2-u17-warm-b": {
+   "latency_ms_evidence": 26.6,
+   "worker_pid": 520119,
+   "vector_len": 768,
+   "experiment_id": 21
+  },
+  "r2-u17-warm-c": {
+   "latency_ms_evidence": 28.5,
+   "worker_pid": 520119,
+   "vector_len": 768,
+   "experiment_id": 22
+  },
+  "all_vectors_equal": true
+ },
+ "u08_rerun_len": 768,
+ "u05_len": 768,
+ "worker_pids": {
+  "r2-u02-north-a": 519629,
+  "r2-u02-north-b": 519629,
+  "r2-u02-north-c": 519629,
+  "r2-u02-south": 519629,
+  "r2-u03-anchor": 519629,
+  "r2-u03-related": 519629,
+  "r2-u03-unrelated": 519629,
+  "r2-u03-bakery-a": 519629,
+  "r2-u03-bakery-b": 519629,
+  "r2-u04-dup": 519629,
+  "r2-u05-conc": 519629,
+  "r2-u08-rerun": 519857,
+  "r2-u16-inject": 519857,
+  "r2-u16-control": 519857,
+  "r2-u17-cold-a": 520064,
+  "r2-u17-warm-a": 520064,
+  "r2-u17-cold-b": 520119,
+  "r2-u17-warm-b": 520119,
+  "r2-u17-warm-c": 520119
+ }
+}
