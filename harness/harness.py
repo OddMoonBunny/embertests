@@ -16,7 +16,7 @@ Design principles (ET-02 M1/M2/M5/M6):
   A fake-temperature override exists only for throwaway --test-mode states.
 Stdlib only. No network beyond 127.0.0.1 to the owned worker.
 """
-import argparse, hashlib, json, os, re, shutil, signal, socket, sqlite3, subprocess, sys, time, urllib.request, urllib.error
+import argparse, contextlib, fcntl, hashlib, json, os, re, shutil, signal, socket, sqlite3, subprocess, sys, threading, time, urllib.request, urllib.error
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -151,7 +151,26 @@ def http_json(url, payload=None, timeout=120):
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode())
 
+@contextlib.contextmanager
+def worker_lock(state):
+    """ET-03 M0: serialise worker lifecycle across concurrent harness processes.
+    Without this, two cold concurrent executes could both spawn workers and
+    orphan one (worker.json overwritten). Held across ensure/stop decisions."""
+    Path(state).mkdir(parents=True, exist_ok=True)
+    fd = os.open(str(Path(state) / "worker.lock"), os.O_CREAT | os.O_RDWR, 0o600)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        try: fcntl.flock(fd, fcntl.LOCK_UN)
+        except Exception: pass
+        os.close(fd)
+
 def ensure_worker(state, model):
+    with worker_lock(state):
+        return _ensure_worker_locked(state, model)
+
+def _ensure_worker_locked(state, model):
     """Start (or reuse) the single resident llama-server for model. Returns (port, info)."""
     info = worker_info(state)
     if info and info.get("model_id") == model["model_id"] and pid_alive(info["pid"]) \
@@ -162,7 +181,7 @@ def ensure_worker(state, model):
                 return info["port"], info
         except Exception:
             pass
-    stop_worker(state)
+    _stop_worker_locked(state)
     ok, fp = verify_fingerprint(model)
     if not ok:
         raise RuntimeError("FINGERPRINT_FAIL: " + fp)
@@ -196,6 +215,10 @@ def ensure_worker(state, model):
     raise RuntimeError("worker health timeout")
 
 def stop_worker(state):
+    with worker_lock(state):
+        return _stop_worker_locked(state)
+
+def _stop_worker_locked(state):
     info = worker_info(state)
     if not info: return False
     pid = info["pid"]
@@ -232,6 +255,14 @@ def append_evidence(state, record):
         p = Path(state) / "evidence.jsonl"
         with open(p, "a") as f:
             f.write(canon(rec) + "\n"); f.flush(); os.fsync(f.fileno())
+        # ET-03 M0 crash-consistency: fsync the directory so the file's
+        # directory entry itself is durable, not just its contents. Order is
+        # deliberate: evidence file durable BEFORE the chain DB commit; a
+        # crash in between leaves a detectable length mismatch (loud failure
+        # in verify-chain), never a silently plausible chain.
+        dfd = os.open(str(p.parent), os.O_DIRECTORY)
+        try: os.fsync(dfd)
+        finally: os.close(dfd)
         seq = con.execute("INSERT INTO evidence_chain(experiment_id,record_hash,prev_hash,at) VALUES(?,?,?,?)",
                           (record["experiment_id"], h, prev, now())).lastrowid
         con.execute("COMMIT")
@@ -251,7 +282,8 @@ def verify_chain(state):
     prev = "GENESIS"
     for i, (seq, eid, rh, ph) in enumerate(rows):
         if ph != prev: return False, "prev mismatch at seq %d" % seq
-        rec = json.loads(lines[i])
+        try: rec = json.loads(lines[i])
+        except Exception: return False, "unparseable/torn evidence record at seq %d (crash mid-append?)" % seq
         body = {k: v for k, v in rec.items() if k != "record_hash"}
         if sha256_bytes(canon(body).encode()) != rh: return False, "record hash mismatch seq %d (tamper?)" % seq
         if rec.get("prev_hash") != prev: return False, "record prev mismatch seq %d" % seq
@@ -341,18 +373,31 @@ def real_temp_c():
     except Exception:
         return None
 
+def current_temp(con):
+    """(temp_c|None, source). Fake overrides honoured ONLY in test-mode states:
+    ET02_FAKE_TEMP_C env, or ET02_FAKE_TEMP_FILE (path to a file containing an
+    int temp; ET-03 M0 continuous-thermal test hook — lets a test raise the
+    fake temperature DURING generation). Non-test states always use real
+    nvidia-smi telemetry; override attempts are security-logged by callers
+    that check (thermal_gate), watchers just read real telemetry."""
+    if meta_get(con, "test_mode", "0") == "1":
+        fpath = os.environ.get("ET02_FAKE_TEMP_FILE")
+        if fpath:
+            try: return int(Path(fpath).read_text().strip()), "fake-file(test-mode)"
+            except Exception: pass
+        fake = os.environ.get("ET02_FAKE_TEMP_C")
+        if fake is not None:
+            try: return int(fake), "fake(test-mode)"
+            except Exception: pass
+    return real_temp_c(), "real"
+
 def thermal_gate(con):
     """Returns (ok, code, detail). Telemetry required; fake temp only in test_mode states."""
-    fake = os.environ.get("ET02_FAKE_TEMP_C")
-    if fake is not None and meta_get(con, "test_mode", "0") == "1":
-        source, temp = "fake(test-mode)", int(fake)
-    else:
-        if fake is not None:
-            security_event(con, "thermal", "FAKE_TEMP_NOT_IN_TEST_MODE", "override ignored in non-test state")
-        temp = real_temp_c()
-        if temp is None:
-            return False, "TELEMETRY_UNAVAILABLE", "nvidia-smi temperature unavailable; refusing execution"
-        source = "real"
+    if meta_get(con, "test_mode", "0") != "1" and (os.environ.get("ET02_FAKE_TEMP_C") is not None or os.environ.get("ET02_FAKE_TEMP_FILE")):
+        security_event(con, "thermal", "FAKE_TEMP_NOT_IN_TEST_MODE", "override ignored in non-test state")
+    temp, source = current_temp(con)
+    if temp is None:
+        return False, "TELEMETRY_UNAVAILABLE", "nvidia-smi temperature unavailable; refusing execution"
     if temp >= STOP_C:
         return False, "THERMAL_STOP", "GPU %dC >= stop %dC" % (temp, STOP_C)
     return True, ("THERMAL_WARN" if temp >= WARN_C else "OK"), "%s temp %dC source=%s" % ("WARN" if temp >= WARN_C else "ok", temp, source)
@@ -409,16 +454,49 @@ def interruptible_sleep(con, eid, ms):
     return "slept"
 
 def stream_chat(state, con, eid, port, payload):
-    """Streamed chat completion (ET-02-S1). Returns dict(content, reasoning_content,
-    usage, ttft_ms, cancelled, error). Cancel flag polled between chunks; on cancel
-    the owned worker is stopped so the stream ends promptly. A killed worker
-    surfaces as error with partial output preserved."""
+    """Streamed chat completion (ET-02-S1; ET-03 M0 watchdogs). Returns
+    dict(content, reasoning_content, usage, ttft_ms, cancelled, error,
+    abort_reason). A watcher thread polls cancel flag + round deadline
+    continuously (0.25s) and GPU temperature every ~2s, so cancellation
+    works even when inference STALLS (no chunks arriving to poll between),
+    the runtime deadline aborts overruns, and >=85C mid-generation stops
+    the owned worker. Abort kills ONLY the harness-owned worker; partial
+    output is preserved; truncated/killed streams are interrupted, never
+    completed."""
     url = "http://127.0.0.1:%d/v1/chat/completions" % port
     req = urllib.request.Request(url, data=json.dumps(payload).encode(),
                                  headers={"Content-Type": "application/json"}, method="POST")
     content_parts, reasoning_parts, usage = [], [], {}
     t0 = time.time(); ttft_ms = None; cancelled = False; error = None; saw_done = False
     last_hb = t0
+    abort = {"reason": None, "temp": None}
+    stop_evt = threading.Event()
+    def _watcher():
+        wcon = connect(state)
+        tick = 0
+        try:
+            while not stop_evt.is_set():
+                tick += 1
+                try:
+                    row = wcon.execute("SELECT cancel_requested FROM experiments WHERE id=?", (eid,)).fetchone()
+                    if row and row[0]:
+                        abort["reason"] = "cancel"; break
+                    dl = meta_get(wcon, "deadline_epoch", None)
+                    if dl is not None and time.time() > int(dl):
+                        abort["reason"] = "deadline"; break
+                    if tick % 8 == 0:  # ~2s thermal cadence
+                        tNow, _src = current_temp(wcon)
+                        if tNow is not None and tNow >= STOP_C:
+                            abort["reason"] = "thermal"; abort["temp"] = tNow; break
+                except Exception:
+                    pass
+                stop_evt.wait(0.25)
+        finally:
+            wcon.close()
+        if abort["reason"]:
+            stop_worker(state)  # unblocks a stalled stream read promptly
+    watcher = threading.Thread(target=_watcher, daemon=True)
+    watcher.start()
     try:
         with urllib.request.urlopen(req, timeout=600) as r:
             for raw in r:
@@ -453,7 +531,18 @@ def stream_chat(state, con, eid, port, payload):
                     if rc: reasoning_parts.append(rc)
     except Exception as e:
         error = "%s: %s" % (type(e).__name__, e)
-    if cancelled and error is None:
+    stop_evt.set(); watcher.join(timeout=8)
+    if not cancelled:
+        try:
+            row = con.execute("SELECT cancel_requested FROM experiments WHERE id=?", (eid,)).fetchone()
+            if row and row[0]: cancelled = True
+        except Exception: pass
+    if abort["reason"] == "cancel": cancelled = True
+    if abort["reason"] == "thermal" and not cancelled:
+        error = "THERMAL_STOP during generation (temp %sC >= stop %dC); worker stopped" % (abort["temp"], STOP_C)
+    elif abort["reason"] == "deadline" and not cancelled:
+        error = "RUNTIME_EXCEEDED during generation (round deadline passed); worker stopped"
+    if cancelled and abort["reason"] in (None, "cancel"):
         error = "cancelled during generation"
     if not cancelled and error is None and not saw_done:
         # Worker killed/reset mid-stream can surface as a clean EOF at a chunk
@@ -461,7 +550,8 @@ def stream_chat(state, con, eid, port, payload):
         # truncated output must be recorded as interrupted, never completed.
         error = "stream ended without [DONE] (worker terminated or connection reset)"
     return {"content": "".join(content_parts), "reasoning_content": "".join(reasoning_parts),
-            "usage": usage, "ttft_ms": ttft_ms, "cancelled": cancelled, "error": error}
+            "usage": usage, "ttft_ms": ttft_ms, "cancelled": cancelled, "error": error,
+            "abort_reason": abort["reason"]}
 
 def cmd_execute(a):
     con = connect(a.state)
@@ -470,6 +560,11 @@ def cmd_execute(a):
     if not row: print(json.dumps({"error": "no such experiment"})); return 1
     eid, kind, model_id, reqj = row
     req = json.loads(reqj); cfg = req.get("config") or {}
+    # ET-03 M0: runtime deadline enforced at execute too (was submit-only):
+    # work queued before the deadline must not start after it.
+    if time.time() > int(meta_get(con, "deadline_epoch", 0)):
+        security_event(con, "execute", "RUNTIME_EXCEEDED", "round deadline passed before execute")
+        print(json.dumps({"error": "RUNTIME_EXCEEDED", "detail": "round deadline passed before execute; experiment left queued"})); return 3
     ok, code, detail = thermal_gate(con)
     if not ok:
         security_event(con, "execute", code, detail)
@@ -520,6 +615,7 @@ def cmd_execute(a):
                           "input": req["input"], "input_sha256": sha256_bytes(req["input"].encode()),
                           "output": output, "usage": usage, "partial": True,
                           "cancelled_during_generation": bool(res["cancelled"]),
+                          "abort_reason": res.get("abort_reason"),
                           "stream_error": res["error"], "ttft_ms": ttft_ms_val,
                           "latency_ms": round(latency, 1), "worker_pid": winfo["pid"],
                           "thermal": detail, "at": now()}

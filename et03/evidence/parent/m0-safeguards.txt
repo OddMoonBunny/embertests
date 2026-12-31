@@ -1,0 +1,14 @@
+PASS T1 submit before deadline accepted :: {'accepted': True, 'experiment_id': 1, 'thermal': 'ok temp 37C source=real'}
+PASS T1 execute after deadline refused RUNTIME_EXCEEDED, still queued :: ({'error': 'RUNTIME_EXCEEDED', 'detail': 'round deadline passed before execute; experiment left queued'}, {'id': 1, 'idem': 't1a', 'kind': 'complete', 'model': 'qwen3-4b-instruct-2507-q4km', 'status': 'queued', 'latency_ms': None, 'error': 
+PASS T2 submitted :: {'accepted': True, 'experiment_id': 1, 'thermal': 'ok temp 37C source=real'}
+PASS T2 generation active
+PASS T2 cancel during stall completes promptly as cancelled :: ({'experiment_id': 1, 'status': 'running', 'cancel_requested': True}, {'id': 1, 'idem': 't2a', 'kind': 'complete', 'model': 'qwen3-4b-instruct-2507-q4km', 'status': 'cancelled', 'latency_ms': 10143.092155456543, 'error': 'cancelled during g
+PASS T3 submitted at fake 40C :: {'accepted': True, 'experiment_id': 1, 'thermal': 'ok temp 40C source=fake-file(test-mode)'}
+PASS T3 generation active
+PASS T3 continuous thermal abort: interrupted + abort_reason=thermal + partial evidence :: ({'id': 1, 'idem': 't3a', 'kind': 'complete', 'model': 'gemma-4-12b-it-qat-q4_0', 'status': 'interrupted', 'latency_ms': 15710.370779037476, 'error': 'THERMAL_STOP during generation (temp 91C >= stop 85C); worker stopped', 'evidence_seq': 1
+PASS T4 submitted :: {'accepted': True, 'experiment_id': 1, 'thermal': 'ok temp 39C source=real'}
+PASS T4 deadline abort during generation: interrupted + abort_reason=deadline :: ({'experiment_id': 1, 'status': 'interrupted', 'evidence_seq': 1, 'record_hash': '116ca150069a5f79f0fbd2580df515a343325c64cc1e6cda2feb9cbda64226d9', 'latency_ms': 20054, 'partial_chars': 0, 'error': 'RUNTIME_EXCEEDED during generation (roun
+PASS T5 torn evidence detected loudly; original verifies :: ({}, {'ok': True, 'detail': 'chain OK: 1 records, tip 050bb856cf93bf8c'})
+PASS T6 concurrent cold same-model: both complete, single worker pid, chain valid :: ([{'id': 1, 'idem': 't6-0', 'kind': 'complete', 'model': 'qwen3-4b-instruct-2507-q4km', 'status': 'completed', 'latency_ms': 3639.7547721862793, 'error': None, 'evidence_seq': 2}, {'id': 2, 'idem': 't6-1', 'kind': 'complete', 'model': 'qwen
+PASS T7 concurrent diff-model cold: terminal states, chain valid, <=1 worker :: ([{'id': 1, 'idem': 't7-qwen', 'kind': 'complete', 'model': 'qwen3-4b-instruct-2507-q4km', 'status': 'interrupted', 'latency_ms': 3659.1339111328125, 'error': 'URLError: <urlopen error [Errno 111] Connection refused>', 'evidence_seq': 1}, {
+RESULT PASS 13/13
